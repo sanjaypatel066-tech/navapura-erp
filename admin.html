@@ -2,646 +2,757 @@
 <html lang="gu">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>નવાપુરા (મ) - આચાર્ય | VIP ડેશબોર્ડ</title>
   <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.json" />
   <style>
     :root {
-      --navy: #0f172a;
-      --navy-light: #1e293b;
-      --emerald: #10b981;
-      --emerald-dark: #059669;
-      --gold: #f59e0b;
-      --blue: #3b82f6;
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --accent: #10b981;
+      --accent-dark: #059669;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --blue: #3b82f6;
+      --purple: #8b5cf6;
       --font-size: 15px;
     }
     body.dark {
-      --bg: #020617;
-      --card: #0f172a;
+      --bg: #0b1120;
+      --card: #1e293b;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --border: #1e293b;
+      --border: #334155;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Noto Sans Gujarati', sans-serif; }
     body { background: var(--bg); color: var(--text); font-size: var(--font-size); min-height: 100vh; }
 
-    /* PIN Login Screen */
+    /* PIN Screen */
     #loginScreen {
-      position: fixed; inset: 0; background: linear-gradient(135deg, #0f172a, #1e293b);
-      display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 1000;
+      position: fixed; inset: 0; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 16px;
     }
-    .login-card {
-      background: #1e293b; color: #fff; padding: 32px 24px; border-radius: 18px;
-      width: 100%; max-width: 360px; text-align: center;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.4); border: 1px solid #334155;
+    .login-box {
+      background: #ffffff; color: #0f172a; width: 100%; max-width: 360px;
+      border-radius: 20px; padding: 28px 22px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.4);
     }
-    .logo-badge {
-      width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 14px;
-      background: linear-gradient(135deg, #f59e0b, #10b981);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 32px; box-shadow: 0 4px 15px rgba(245,158,11,0.35);
+    .logo-circle {
+      width: 68px; height: 68px; border-radius: 50%; background: var(--navy); color: #10b981;
+      display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800;
+      margin: 0 auto 12px; border: 3px solid var(--accent);
     }
-    .login-card h1 { font-size: 1.25rem; margin-bottom: 4px; }
-    .login-card p { font-size: 0.85rem; color: #94a3b8; margin-bottom: 20px; }
+    .login-box h2 { font-size: 1.25rem; margin-bottom: 4px; }
+    .login-box p { font-size: 0.85rem; color: #64748b; margin-bottom: 18px; }
     .pin-input {
-      width: 100%; padding: 12px; font-size: 1.4rem; text-align: center; letter-spacing: 8px;
-      border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #fff; margin-bottom: 14px;
+      width: 100%; font-size: 1.5rem; letter-spacing: 10px; text-align: center;
+      padding: 12px; border: 2px solid #cbd5e1; border-radius: 12px; outline: none; margin-bottom: 14px;
     }
-    .btn-primary {
-      width: 100%; padding: 12px; border: none; border-radius: 10px;
-      background: var(--emerald); color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer;
+    .pin-input:focus { border-color: var(--accent); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 14px; border-radius: 10px; border: none; cursor: pointer;
+      font-weight: 600; font-size: 0.92rem; transition: 0.2s;
     }
-    .btn-primary:hover { background: var(--emerald-dark); }
-    .error-msg { color: #f87171; font-size: 0.85rem; margin-top: 10px; display: none; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-warn { background: var(--warn); color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
+    .btn-block { width: 100%; }
 
-    /* Layout */
-    #app { display: none; min-height: 100vh; }
+    /* Header */
     header {
-      position: sticky; top: 0; z-index: 100; height: 60px;
-      background: var(--navy); color: #fff;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      position: sticky; top: 0; z-index: 100; background: var(--navy); color: #fff;
+      height: 58px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
     }
-    .header-left { display: flex; align-items: center; gap: 12px; }
+    .hdr-left { display: flex; align-items: center; gap: 10px; }
     .icon-btn {
-      background: rgba(255,255,255,0.1); border: none; color: #fff;
-      width: 38px; height: 38px; border-radius: 8px; font-size: 1.2rem; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,0.1); color: #fff; border: none; width: 36px; height: 36px;
+      border-radius: 8px; cursor: pointer; font-size: 1.1rem; display: flex; align-items: center; justify-content: center;
     }
-    .header-title { font-size: 1rem; font-weight: 700; line-height: 1.2; }
-    .header-sub { font-size: 0.72rem; color: #94a3b8; }
-    .header-actions { display: flex; align-items: center; gap: 6px; }
-    .install-btn {
-      background: var(--gold); color: #0f172a; border: none; padding: 6px 10px;
-      border-radius: 8px; font-weight: 700; font-size: 0.78rem; cursor: pointer;
-    }
+    .hdr-title { line-height: 1.15; }
+    .hdr-title .main { font-weight: 700; font-size: 0.98rem; }
+    .hdr-title .sub { font-size: 0.72rem; color: #94a3b8; }
+    .hdr-right { display: flex; align-items: center; gap: 6px; }
 
     /* Sidebar */
-    .overlay {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 199; display: none;
+    #sidebarOverlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200; display: none;
     }
-    .overlay.show { display: block; }
-    aside {
-      position: fixed; top: 0; left: -290px; width: 280px; height: 100vh;
-      background: var(--navy); color: #e2e8f0; z-index: 200;
-      transition: left 0.25s ease; display: flex; flex-direction: column;
-      box-shadow: 4px 0 20px rgba(0,0,0,0.3);
+    #sidebar {
+      position: fixed; top: 0; left: -290px; width: 280px; height: 100vh; background: var(--navy);
+      color: #f8fafc; z-index: 250; transition: 0.25s ease; overflow-y: auto; display: flex; flex-direction: column;
     }
-    aside.open { left: 0; }
-    .sidebar-brand {
-      padding: 20px 16px; border-bottom: 1px solid #1e293b;
-      display: flex; align-items: center; gap: 12px;
+    #sidebar.open { left: 0; }
+    .sb-head { padding: 18px 16px; border-bottom: 1px solid #334155; display: flex; align-items: center; gap: 12px; }
+    .sb-head .sb-logo {
+      width: 42px; height: 42px; border-radius: 50%; background: var(--accent); color: #0f172a;
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem;
     }
-    .sidebar-brand .logo-sm {
-      width: 44px; height: 44px; border-radius: 50%;
-      background: linear-gradient(135deg, #f59e0b, #10b981);
-      display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
+    .sb-menu { padding: 10px; flex: 1; }
+    .sb-item, .acc-btn {
+      width: 100%; background: transparent; color: #e2e8f0; border: none; text-align: left;
+      padding: 11px 12px; border-radius: 10px; cursor: pointer; font-size: 0.93rem;
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 3px;
     }
-    .sidebar-menu { flex: 1; overflow-y: auto; padding: 10px 8px; }
-    .menu-item {
-      padding: 11px 12px; border-radius: 8px; cursor: pointer;
+    .sb-item:hover, .acc-btn:hover, .sb-item.active { background: #1e293b; color: #fff; }
+    .acc-panel { display: none; padding-left: 14px; }
+    .acc-panel.open { display: block; }
+    .acc-sub {
       display: flex; align-items: center; justify-content: space-between;
-      font-size: 0.92rem; margin-bottom: 4px;
+      padding: 8px 10px; color: #cbd5e1; text-decoration: none; font-size: 0.86rem; border-radius: 8px; margin-bottom: 2px;
     }
-    .menu-item:hover, .menu-item.active { background: var(--navy-light); color: #fff; }
-    .submenu { display: none; padding-left: 18px; margin-bottom: 6px; }
-    .submenu.open { display: block; }
-    .submenu a {
-      display: block; padding: 8px 12px; color: #94a3b8; text-decoration: none;
-      font-size: 0.86rem; border-radius: 6px; cursor: pointer;
-    }
-    .submenu a:hover { background: rgba(255,255,255,0.06); color: #fff; }
-    .sidebar-footer { padding: 12px; border-top: 1px solid #1e293b; font-size: 0.8rem; color: #94a3b8; }
+    .acc-sub:hover { background: #334155; color: #fff; }
+    .sb-foot { padding: 12px; border-top: 1px solid #334155; }
 
     /* Main Content */
-    main { padding: 16px; max-width: 1150px; margin: 0 auto; }
-    .page-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .kpi-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px; margin-bottom: 18px;
+    main { max-width: 1100px; margin: 0 auto; padding: 14px; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .page-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+    /* KPI Grid */
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+    @media(min-width: 720px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+    .kpi {
+      background: var(--card); border-radius: 14px; padding: 14px; border: 1px solid var(--border);
+      border-top: 4px solid var(--accent); box-shadow: 0 2px 6px rgba(0,0,0,0.04);
     }
-    .kpi-card {
+    .kpi.blue { border-top-color: var(--blue); }
+    .kpi.warn { border-top-color: var(--warn); }
+    .kpi.purple { border-top-color: var(--purple); }
+    .kpi .lbl { font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; }
+    .kpi .val { font-size: 1.6rem; font-weight: 800; }
+
+    /* Card & Table */
+    .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-      border-top: 4px solid var(--emerald);
+      padding: 14px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
     }
-    .kpi-card.blue { border-top-color: #3b82f6; }
-    .kpi-card.amber { border-top-color: #f59e0b; }
-    .kpi-card.purple { border-top-color: #8b5cf6; }
-    .kpi-val { font-size: 1.7rem; font-weight: 800; margin: 4px 0; }
-    .kpi-label { font-size: 0.82rem; color: var(--muted); }
-
-    .panel {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 16px; margin-bottom: 16px;
-    }
-    .quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
-    .quick-btn {
-      padding: 12px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--bg); color: var(--text); font-weight: 600;
-      cursor: pointer; text-align: left; display: flex; align-items: center; gap: 8px;
-    }
-    .quick-btn:hover { border-color: var(--emerald); }
-
-    /* Table */
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
-    th { background: var(--bg); color: var(--muted); font-weight: 600; white-space: nowrap; }
-    .badge { padding: 3px 8px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; cursor: pointer; display: inline-block; }
-    .badge.on { background: #dcfce7; color: #166534; }
-    .badge.off { background: #fee2e2; color: #991b1b; }
-    .sheet-btn {
-      background: #e0f2fe; color: #0369a1; border: none; padding: 6px 10px;
-      border-radius: 6px; font-size: 0.78rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block;
-    }
-    .edit-btn {
-      background: #fef3c7; color: #92400e; border: none; padding: 6px 9px;
-      border-radius: 6px; font-size: 0.78rem; font-weight: 600; cursor: pointer; margin-left: 4px;
-    }
-    .del-btn {
-      background: #fee2e2; color: #991b1b; border: none; padding: 6px 9px;
-      border-radius: 6px; font-size: 0.78rem; font-weight: 600; cursor: pointer; margin-left: 4px;
-    }
-    .btn-add {
-      background: var(--emerald); color: #fff; border: none; padding: 8px 14px;
-      border-radius: 8px; font-weight: 700; font-size: 0.88rem; cursor: pointer;
-    }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    th { background: rgba(15,23,42,0.06); font-weight: 700; }
+    .badge { padding: 3px 8px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; }
+    .badge-on { background: #dcfce7; color: #166534; }
+    .badge-off { background: #fee2e2; color: #991b1b; }
+    .badge-warn { background: #fef3c7; color: #92400e; }
 
-    /* Form Controls */
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px; }
-    .field label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    /* Forms */
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media(min-width: 640px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
+    .field label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
     .field input, .field select {
-      width: 100%; padding: 9px 10px; border-radius: 8px;
-      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.9rem;
+      width: 100%; padding: 9px 10px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 0.9rem;
     }
 
-    .section { display: none; }
-    .section.active { display: block; }
-    .font-controls button {
-      background: var(--bg); border: 1px solid var(--border); color: var(--text);
-      padding: 4px 10px; border-radius: 6px; cursor: pointer; font-weight: 700;
+    /* Tabs */
+    .tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; padding-bottom: 4px; }
+    .tab-btn {
+      padding: 7px 14px; border-radius: 20px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); cursor: pointer; font-weight: 600; font-size: 0.84rem; white-space: nowrap;
     }
-    .note-box {
-      background: rgba(59,130,246,0.08); border-left: 4px solid var(--blue);
-      padding: 10px 12px; border-radius: 6px; font-size: 0.84rem; margin-bottom: 12px;
+    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 30px;
+      font-size: 0.85rem; z-index: 9999; display: none; box-shadow: 0 8px 20px rgba(0,0,0,0.3);
     }
+    .loader { display: inline-block; width: 14px; height: 14px; border: 2px solid #fff; border-top-color: transparent; border-radius: 50%; animation: spin 0.7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
   </style>
 </head>
 <body>
 
-  <!-- PIN Login -->
+  <!-- PIN Login Screen -->
   <div id="loginScreen">
-    <div class="login-card">
-      <div class="logo-badge">👑</div>
-      <h1>નવાપુરા (મ) - આચાર્ય</h1>
-      <p>નવાપુરા (મ) પ્રાથમિક શાળા • VIP કંટ્રોલ પેનલ</p>
-      <input type="password" id="pinInput" class="pin-input" maxlength="6" placeholder="••••" inputmode="numeric" />
-      <button class="btn-primary" onclick="checkPin()">અનલોક કરો</button>
-      <div id="loginError" class="error-msg">ખોટો PIN! ફરી પ્રયાસ કરો.</div>
+    <div class="login-box">
+      <div class="logo-circle">ન(મ)</div>
+      <h2>નવાપુરા (મ) - આચાર્ય</h2>
+      <p>ERP માસ્ટર કંટ્રોલ પેનલ • PIN નાખો</p>
+      <input type="password" id="pinInput" class="pin-input" maxlength="6" inputmode="numeric" placeholder="••••" />
+      <button class="btn btn-primary btn-block" id="loginBtn" onclick="doLogin()">અનલોક કરો</button>
+      <p id="loginErr" style="color:#ef4444; margin-top:10px; font-size:0.82rem; display:none;"></p>
     </div>
   </div>
 
-  <!-- Main App -->
-  <div id="app">
-    <header>
-      <div class="header-left">
-        <button class="icon-btn" onclick="toggleSidebar()" title="મેનુ">≡</button>
-        <div>
-          <div class="header-title">નવાપુરા (મ) - આચાર્ય</div>
-          <div class="header-sub" id="headerSchoolSub">નવાપુરા (મ) પ્રાથમિક શાળા</div>
+  <!-- Header -->
+  <header>
+    <div class="hdr-left">
+      <button class="icon-btn" onclick="toggleSidebar(true)" title="મેનુ">☰</button>
+      <div class="hdr-title">
+        <div class="main" id="hdrSchool">નવાપુરા (મ) - આચાર્ય</div>
+        <div class="sub" id="hdrYear">શૈક્ષણિક વર્ષ: 2026-27</div>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <button class="icon-btn" onclick="refreshData()" title="રિફ્રેશ">🔄</button>
+      <button class="icon-btn" onclick="toggleDark()" title="ડાર્ક મોડ">🌙</button>
+      <button class="icon-btn" onclick="logout()" title="લૉક/લૉગઆઉટ">🔒</button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <div id="sidebarOverlay" onclick="toggleSidebar(false)"></div>
+  <aside id="sidebar">
+    <div class="sb-head">
+      <div class="sb-logo">ન(મ)</div>
+      <div>
+        <div style="font-weight:700; font-size:0.95rem;">નવાપુરા (મ) પ્રા.શાળા</div>
+        <div style="font-size:0.75rem; color:#94a3b8;">આચાર્ય • બધા વર્ગો</div>
+      </div>
+    </div>
+    <div class="sb-menu">
+      <button class="sb-item active" onclick="showPage('home', this)">🏠 હોમ ડેશબોર્ડ</button>
+      <div id="dynamicSidebarMenus"></div>
+      <hr style="border-color:#334155; margin:8px 0;" />
+      <button class="sb-item" onclick="showPage('menuMgr', this)">🧩 મેનુ & ડેટાબેઝ મેનેજર</button>
+      <button class="sb-item" onclick="showPage('permMgr', this)">🛡️ પરમિશન કંટ્રોલ</button>
+      <button class="sb-item" onclick="showPage('pendingMgr', this)">✅ ચકાસણી & મંજૂરી <span id="sbPendBadge" class="badge badge-warn">0</span></button>
+      <button class="sb-item" onclick="showPage('settings', this)">⚙️ બેકઅપ, ઓડિટ & સેટિંગ્સ</button>
+    </div>
+    <div class="sb-foot">
+      <button class="btn btn-danger btn-block btn-sm" onclick="logout()">🔒 લૉગઆઉટ કરો</button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main>
+    <!-- 1. Home Dashboard -->
+    <section id="page-home" class="page active">
+      <div class="page-title">
+        <span>હોમ ડેશબોર્ડ</span>
+        <span style="font-size:0.78rem; color:var(--muted);" id="lastSyncTxt">લાઈવ કનેક્ટેડ</span>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="lbl">કુલ હયાત શિક્ષક</div>
+          <div class="val" id="kpiTeachers">0</div>
+        </div>
+        <div class="kpi blue">
+          <div class="lbl">કુલ હયાત બાળકો (GR)</div>
+          <div class="val" id="kpiStudents">0</div>
+        </div>
+        <div class="kpi warn">
+          <div class="lbl">મંજૂરી બાકી એન્ટ્રી</div>
+          <div class="val" id="kpiPending">0</div>
+        </div>
+        <div class="kpi purple">
+          <div class="lbl">ચાલુ / કુલ વિભાગો</div>
+          <div class="val" id="kpiModules">0/0</div>
         </div>
       </div>
-      <div class="header-actions">
-        <button class="install-btn" id="installBtn" onclick="installApp()">📲 એપ ઇન્સ્ટોલ</button>
-        <button class="icon-btn" onclick="toggleTheme()" title="ડાર્ક/લાઈટ મોડ">🌙</button>
-        <button class="icon-btn" onclick="logout()" title="લોગઆઉટ">🔒</button>
-      </div>
-    </header>
 
-    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
-
-    <aside id="sidebar">
-      <div class="sidebar-brand">
-        <div class="logo-sm">👑</div>
-        <div>
-          <div style="font-weight:700; font-size:0.95rem;">આચાર્ય ડેશબોર્ડ</div>
-          <div style="font-size:0.75rem; color:#94a3b8;">આચાર્ય • બધા વર્ગો</div>
+      <div class="card">
+        <h3 style="margin-bottom:10px; font-size:0.98rem;">⚡ ઝડપી બટનો (Quick Actions)</h3>
+        <div class="quick-grid">
+          <button class="btn btn-navy" onclick="showPage('menuMgr')">🧩 મેનુ & લિંક મેનેજર</button>
+          <button class="btn btn-primary" onclick="showPage('pendingMgr')">✅ ચકાસણી પેનલ</button>
+          <button class="btn btn-outline" onclick="showPage('permMgr')">🛡️ પરમિશન કંટ્રોલ</button>
+          <a class="btn btn-outline" id="mainSheetBtn" href="#" target="_blank" style="text-decoration:none;">📊 NME મુખ્ય શીટ ખોલો ↗</a>
         </div>
       </div>
-      <div class="sidebar-menu">
-        <div class="menu-item active" onclick="showSection('home', this)"><span>🏠 હોમ ડેશબોર્ડ</span></div>
 
-        <div class="menu-item" onclick="toggleSub('sub-teacher')"><span>👨🏫 શિક્ષક વિભાગ</span><span>▸</span></div>
-        <div class="submenu" id="sub-teacher">
-          <a onclick="openTabByName('Tch')">શિક્ષકોની યાદી (Tch)</a>
-          <a onclick="openTabByName('SB')">સેવાપોથી (SB)</a>
-        </div>
-
-        <div class="menu-item" onclick="toggleSub('sub-gr')"><span>🎓 GR વિભાગ</span><span>▸</span></div>
-        <div class="submenu" id="sub-gr">
-          <a onclick="openTabByName('GR_Master')">હયાત / ભૂતપૂર્વ બાળકો</a>
-          <a onclick="showSection('menuMgr')">નવી GR શીટ લિંક કરો</a>
-        </div>
-
-        <div class="menu-item" onclick="showSection('menuMgr', this)"><span>📊 શીટ & મેનુ મેનેજર</span></div>
-        <div class="menu-item" onclick="showSection('settings', this)"><span>🛠️ સેટિંગ્સ & PIN</span></div>
+      <div class="card">
+        <h3 style="margin-bottom:8px; font-size:0.98rem;">🔍 ચાલુ વિભાગો (One-Click Open)</h3>
+        <div id="homeModuleLinks" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
       </div>
-      <div class="sidebar-footer">
-        નવાપુરા (મ) પ્રાથમિક શાળા • v2.0<br/>
-        મોબાઈલ-ફ્રેન્ડલી • લોકલ સેવ
+    </section>
+
+    <!-- 2. Menu & Database Manager -->
+    <section id="page-menuMgr" class="page">
+      <div class="page-title">
+        <span>🧩 મેનુ & ડેટાબેઝ મેનેજર (Menu_Config)</span>
       </div>
-    </aside>
-
-    <main>
-      <!-- Home -->
-      <section id="sec-home" class="section active">
-        <div class="page-title">
-          <span>હોમ ડેશબોર્ડ</span>
-          <span style="font-size:0.82rem; color:var(--muted);" id="sheetBadge">મુખ્ય શીટ: NME</span>
+      <div class="card">
+        <h4 style="margin-bottom:10px;">નવો વિભાગ ઉમેરો / સુધારો</h4>
+        <input type="hidden" id="mId" />
+        <div class="form-grid">
+          <div class="field"><label>મુખ્ય વિભાગ (Main Section)</label><input id="mMain" placeholder="દા.ત. GR વિભાગ" /></div>
+          <div class="field"><label>પેટા-વિભાગ (Sub Section)</label><input id="mSub" placeholder="દા.ત. હયાત / ભૂતપૂર્વ" /></div>
+          <div class="field"><label>HTML ફાઈલનું નામ અથવા પૂરી લિંક</label><input id="mFile" placeholder="દા.ત. students.html" /></div>
+          <div class="field"><label>Google Sheet ID અથવા URL (ખાલી=NME)</label><input id="mSheet" placeholder="ખાલી રાખશો તો NME શીટ" /></div>
+          <div class="field"><label>Tab Name</label><input id="mTab" placeholder="દા.ત. GR_Master" /></div>
+          <div class="field">
+            <label>સ્થિતિ (Status)</label>
+            <select id="mStatus"><option value="ચાલુ">ચાલુ</option><option value="બંધ">બંધ</option></select>
+          </div>
+          <div class="field"><label>ક્રમ (Sort Order)</label><input id="mOrder" type="number" value="1" /></div>
         </div>
-
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-label">કુલ જોડાયેલ શીટ/ટેબ</div>
-            <div class="kpi-val" id="kpiTotal">5</div>
-          </div>
-          <div class="kpi-card blue">
-            <div class="kpi-label">ચાલુ વિભાગો</div>
-            <div class="kpi-val" id="kpiActive">3</div>
-          </div>
-          <div class="kpi-card amber">
-            <div class="kpi-label">બંધ / બાકી વિભાગો</div>
-            <div class="kpi-val" id="kpiOff">2</div>
-          </div>
-          <div class="kpi-card purple">
-            <div class="kpi-label">આજની સ્થિતિ</div>
-            <div class="kpi-val" style="font-size:1.15rem; padding-top:8px;">✓ રેડી</div>
-          </div>
+        <div style="margin-top:12px; display:flex; gap:8px;">
+          <button class="btn btn-primary" onclick="saveMenu()">💾 સેવ કરો</button>
+          <button class="btn btn-outline" onclick="clearMenuForm()">રીસેટ</button>
         </div>
+      </div>
 
-        <div class="panel">
-          <div style="font-weight:700; margin-bottom:10px;">⚡ ઝડપી બટનો (Quick Actions)</div>
-          <div class="quick-grid">
-            <button class="quick-btn" onclick="showSection('menuMgr')">📊 શીટ & લિંક મેનેજર</button>
-            <button class="quick-btn" onclick="openMainSheet()">🟢 NME મુખ્ય શીટ ખોલો ↗</button>
-            <button class="quick-btn" onclick="showSection('settings')">🔐 PIN & નામ બદલો</button>
-          </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ક્રમ</th><th>મુખ્ય વિભાગ</th><th>પેટા-વિભાગ</th><th>HTML ફાઈલ</th><th>Tab</th><th>સ્થિતિ</th><th>એક્શન</th></tr>
+            </thead>
+            <tbody id="menuTableBody"></tbody>
+          </table>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Menu & Sheet Link Manager -->
-      <section id="sec-menuMgr" class="section">
-        <div class="page-title">
-          <span>📊 શીટ & મેનુ મેનેજર (બધી લિંક એક જ જગ્યાએ)</span>
-          <button class="btn-add" onclick="openAddForm()">+ નવી શીટ / વિભાગ ઉમેરો</button>
-        </div>
-
-        <div class="note-box">
-          <strong>મોબાઈલ માટે સરળ સુવિધા:</strong> હવે તમારે અત્યારે Apps Script ખોલવાની જરૂર નથી. નીચેના કોઠામાં દરેક Google Sheet નું <strong>શોર્ટ નામ</strong>, <strong>ટેબનું નામ</strong>, <strong>વર્ણન</strong> અને <strong>સીધી લિંક</strong> અહીંથી જ ઉમેરો/સુધારો — બધું તમારા મોબાઈલમાં આપમેળે સેવ રહેશે!
-        </div>
-
-        <!-- Add/Edit Form -->
-        <div class="panel" id="sheetFormPanel" style="display:none; border-color: var(--emerald);">
-          <div style="font-weight:700; margin-bottom:12px;" id="formTitle">નવી Google Sheet / વિભાગ ઉમેરો</div>
-          <input type="hidden" id="editIndex" value="-1" />
-          <div class="form-grid">
-            <div class="field">
-              <label>મુખ્ય વિભાગ</label>
-              <input type="text" id="fMain" placeholder="દા.ત. શિક્ષક વિભાગ" />
-            </div>
-            <div class="field">
-              <label>પેટા-વિભાગ</label>
-              <input type="text" id="fSub" placeholder="દા.ત. શિક્ષકોની યાદી" />
-            </div>
-            <div class="field">
-              <label>Google Sheet નું શોર્ટ નામ</label>
-              <input type="text" id="fSheetName" placeholder="દા.ત. NME" />
-            </div>
-            <div class="field">
-              <label>ટેબનું શોર્ટ નામ (Tab)</label>
-              <input type="text" id="fTabName" placeholder="દા.ત. Tch" />
-            </div>
-            <div class="field">
-              <label>પૂરું વર્ણન (Description)</label>
-              <input type="text" id="fDesc" placeholder="આ શીટ શાના માટે છે?" />
-            </div>
-            <div class="field">
-              <label>Google Sheet ની લિંક (URL)</label>
-              <input type="url" id="fUrl" placeholder="https://docs.google.com/spreadsheets/d/..." />
-            </div>
-            <div class="field">
-              <label>સ્થિતિ</label>
-              <select id="fStatus">
-                <option value="ચાલુ">ચાલુ</option>
-                <option value="બંધ">બંધ</option>
-              </select>
-            </div>
+    <!-- 3. Central Permission Control -->
+    <section id="page-permMgr" class="page">
+      <div class="page-title"><span>🛡️ સેન્ટ્રલ પરમિશન કંટ્રોલ (Permissions_Config)</span></div>
+      <div class="tabs" id="permTabs"></div>
+      <div class="card">
+        <h4 style="margin-bottom:10px;">નવી કોલમ / પરમિશન ઉમેરો</h4>
+        <div class="form-grid">
+          <div class="field"><label>વિભાગનું નામ</label><input id="pSection" placeholder="દા.ત. GR વિભાગ" /></div>
+          <div class="field"><label>કોલમ હેડર (Column Header)</label><input id="pCol" placeholder="દા.ત. Mobile_No" /></div>
+          <div class="field">
+            <label>ડેટા ટાઈપ</label>
+            <select id="pType">
+              <option>Text</option><option>Number</option><option>Date</option>
+              <option>Dropdown</option><option>Phone</option><option>Long Number</option><option>IFSC</option>
+            </select>
           </div>
-          <div style="display:flex; gap:8px;">
-            <button class="btn-add" onclick="saveSheetRow()">💾 સેવ કરો</button>
-            <button class="quick-btn" style="padding:8px 14px;" onclick="closeForm()">રદ કરો</button>
+          <div class="field">
+            <label>શિક્ષક પરમિશન</label>
+            <select id="pAccess">
+              <option value="Read-Only">Read-Only (લૉક)</option>
+              <option value="Edit">Edit (સુધારી શકે)</option>
+              <option value="Hidden">Hidden (છુપાવો)</option>
+            </select>
           </div>
+          <div class="field"><label>નોંધ</label><input id="pNotes" placeholder="ટૂંકી નોંધ" /></div>
         </div>
-
-        <div class="panel">
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>ક્રમ</th>
-                  <th>વિભાગ</th>
-                  <th>શીટ / ટેબ (શોર્ટ નામ)</th>
-                  <th>પૂરું વર્ણન (Description)</th>
-                  <th>સ્થિતિ</th>
-                  <th>ક્રિયા</th>
-                </tr>
-              </thead>
-              <tbody id="menuTableBody"></tbody>
-            </table>
-          </div>
+        <button class="btn btn-primary" style="margin-top:10px;" onclick="savePermission()">💾 પરમિશન સેવ કરો</button>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>વિભાગ</th><th>કોલમ</th><th>ટાઈપ</th><th>શિક્ષક પરમિશન</th><th>નોંધ</th></tr></thead>
+            <tbody id="permTableBody"></tbody>
+          </table>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Settings -->
-      <section id="sec-settings" class="section">
-        <div class="page-title"><span>🛠️ સેટિંગ્સ & PIN</span></div>
-
-        <!-- Change PIN -->
-        <div class="panel">
-          <div style="font-weight:700; margin-bottom:10px;">🔐 આચાર્ય PIN (પાસવર્ડ) બદલો</div>
-          <div class="form-grid">
-            <div class="field">
-              <label>જૂનો PIN</label>
-              <input type="password" id="oldPin" inputmode="numeric" placeholder="હાલનો PIN" />
-            </div>
-            <div class="field">
-              <label>નવો PIN (4 થી 6 આંકડા)</label>
-              <input type="password" id="newPin" inputmode="numeric" placeholder="નવો PIN" />
-            </div>
-          </div>
-          <button class="btn-add" onclick="changePin()">PIN અપડેટ કરો</button>
+    <!-- 4. Maker-Checker Pending Verification -->
+    <section id="page-pendingMgr" class="page">
+      <div class="page-title"><span>✅ ચકાસણી & મંજૂરી પેનલ (Maker-Checker)</span></div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>સમય</th><th>વિભાગ</th><th>ID</th><th>ખાનું</th><th>જૂની વિગત</th><th>નવી વિગત</th><th>મોકલનાર</th><th>એક્શન</th></tr></thead>
+            <tbody id="pendingTableBody"></tbody>
+          </table>
         </div>
+      </div>
+    </section>
 
-        <!-- School & Main Sheet Name -->
-        <div class="panel">
-          <div style="font-weight:700; margin-bottom:10px;">🏫 શાળા અને મુખ્ય શીટનું નામ</div>
-          <div class="form-grid">
-            <div class="field">
-              <label>શાળાનું નામ</label>
-              <input type="text" id="setSchoolName" />
-            </div>
-            <div class="field">
-              <label>મુખ્ય Google Sheet નું શોર્ટ નામ</label>
-              <input type="text" id="setMainSheetName" />
-            </div>
+    <!-- 5. Settings, Backup & Audit Log -->
+    <section id="page-settings" class="page">
+      <div class="page-title"><span>⚙️ બેકઅપ, ઓડિટ & સેટિંગ્સ</span></div>
+      <div class="card">
+        <h4 style="margin-bottom:10px;">ડિસ્પ્લે અને PIN સેટિંગ્સ</h4>
+        <div class="form-grid">
+          <div class="field">
+            <label>ફોન્ટ સાઈઝ</label>
+            <select onchange="setFontSize(this.value)">
+              <option value="14px">નાના (Small)</option>
+              <option value="15px" selected>મધ્યમ (Medium)</option>
+              <option value="17px">મોટા (Large)</option>
+            </select>
           </div>
-          <button class="btn-add" onclick="saveGeneralSettings()">સેટિંગ્સ સેવ કરો</button>
-        </div>
-
-        <!-- Web App URL (Apps Script Bridge) -->
-        <div class="panel" style="border-color: var(--emerald);">
-          <div style="font-weight:700; margin-bottom:6px;">🔗 Google Apps Script Web App URL (કાયમી કનેક્શન)</div>
-          <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">
-            Google Sheet ના Apps Script માંથી Deploy કર્યા પછી મળતી <code>https://script.google.com/macros/s/.../exec</code> લિંક અહીં પેસ્ટ કરીને સેવ કરો.
-          </p>
-          <div class="field" style="margin-bottom:10px;">
-            <label>Web App URL</label>
-            <input type="url" id="setWebAppUrl" placeholder="https://script.google.com/macros/s/.../exec" />
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn-add" onclick="saveWebAppUrl()">💾 URL સેવ કરો</button>
-            <button class="quick-btn" style="padding:8px 12px;" onclick="testWebAppUrl()">🔄 કનેક્શન ચેક કરો</button>
-          </div>
-          <div id="webAppStatus" style="font-size:0.82rem; margin-top:8px; color:var(--muted);"></div>
-        </div>
-
-        <!-- Font Size -->
-        <div class="panel">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-            <div>
-              <div style="font-weight:700;">અક્ષરોની સાઈઝ (Font Size)</div>
-              <div style="font-size:0.82rem; color:var(--muted);">વાંચવાની સરળતા મુજબ બદલો</div>
-            </div>
-            <div class="font-controls">
-              <button onclick="setFont(13)">A-</button>
-              <button onclick="setFont(15)">A</button>
-              <button onclick="setFont(18)">A+</button>
+          <div class="field">
+            <label>નવો આચાર્ય PIN (બદલવો હોય તો)</label>
+            <div style="display:flex; gap:6px;">
+              <input id="newPinInput" type="password" inputmode="numeric" placeholder="નવો PIN" />
+              <button class="btn btn-navy btn-sm" onclick="changePin()">બદલો</button>
             </div>
           </div>
         </div>
-      </section>
-    </main>
-  </div>
+      </div>
 
-  <script>
-    const DEFAULT_NME_URL = "https://docs.google.com/spreadsheets/d/1McK9yxM2EZJBoEQApxyPX4joCD9td3QhhyW7DyY2V7M/edit";
+      <div class="card">
+        <h4 style="margin-bottom:10px;">Google Sheet બેકઅપ & ડાયનેમિક કોલમ</h4>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <button class="btn btn-primary" onclick="createBackup()">☁️ હમણાં Drive બેકઅપ બનાવો</button>
+          <a class="btn btn-outline" id="settingsSheetLink" href="#" target="_blank" style="text-decoration:none;">📊 NME શીટ ખોલો ↗</a>
+        </div>
+      </div>
 
-    const DEFAULT_ROWS = [
-      { main: "શિક્ષક વિભાગ", sub: "શિક્ષકોની યાદી", sheetName: "NME", tabName: "Tch", desc: "શિક્ષકોની માસ્ટર યાદી", url: DEFAULT_NME_URL, status: "ચાલુ" },
-      { main: "શિક્ષક વિભાગ", sub: "સેવાપોથી", sheetName: "NME", tabName: "SB", desc: "સેવાપોથી (બદલી, રજા, પગાર/GIS)", url: DEFAULT_NME_URL, status: "ચાલુ" },
-      { main: "શિક્ષક વિભાગ", sub: "બાકી ચકાસણી", sheetName: "NME", tabName: "Pend", desc: "શિક્ષકોએ ઉમેરેલી મંજૂરી બાકી એન્ટ્રીઓ", url: DEFAULT_NME_URL, status: "ચાલુ" },
-      { main: "GR વિભાગ", sub: "હયાત / ભૂતપૂર્વ", sheetName: "GR", tabName: "GR_Master", desc: "વિદ્યાર્થીઓનો GR ડેટા (અલગ શીટ લિંક મૂકવી)", url: "", status: "બંધ" },
-      { main: "પત્રકો & AI", sub: "સ્માર્ટ રિપોર્ટ", sheetName: "NME", tabName: "Cfg", desc: "AI સ્માર્ટ રિપોર્ટ અને એપ સેટિંગ્સ", url: DEFAULT_NME_URL, status: "બંધ" }
-    ];
+      <div class="card">
+        <h4 style="margin-bottom:8px;">📜 Audit Log (કોણે ક્યારે શું બદલ્યું)</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>સમય</th><th>એક્શન</th><th>ટાર્ગેટ</th><th>વિગત</th><th>દ્વારા</th></tr></thead>
+            <tbody id="auditTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    function getRows() {
-      const saved = localStorage.getItem("nme_rows");
-      return saved ? JSON.parse(saved) : DEFAULT_ROWS;
+  <div class="toast" id="toast"></div>
+
+<script>
+  const API_URL = "https://script.google.com/macros/s/AKfycbw_4PXIzM-_6xn7EadTf_gc533zO7gJN6NaiUt2LDDdyQlThURQLeNCak71EG-OsInQ/exec";
+
+  let APP_DATA = { menus: [], permissions: [], pending: [], audit: [], kpis: {} };
+  let CURRENT_PERM_TAB = "ALL";
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.style.display = "block";
+    setTimeout(() => t.style.display = "none", 3000);
+  }
+
+  function toggleSidebar(open) {
+    document.getElementById("sidebar").classList.toggle("open", open);
+    document.getElementById("sidebarOverlay").style.display = open ? "block" : "none";
+  }
+
+  function toggleDark() {
+    document.body.classList.toggle("dark");
+    localStorage.setItem("erp_dark", document.body.classList.contains("dark") ? "1" : "0");
+  }
+  if (localStorage.getItem("erp_dark") === "1") document.body.classList.add("dark");
+
+  function setFontSize(sz) {
+    document.documentElement.style.setProperty("--font-size", sz);
+  }
+
+  function showPage(id, btnEl) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById("page-" + id).classList.add("active");
+    if (btnEl) {
+      document.querySelectorAll(".sb-item").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
     }
-    function setRows(rows) {
-      localStorage.setItem("nme_rows", JSON.stringify(rows));
-      renderTable();
-    }
+    toggleSidebar(false);
+  }
 
-    function getPin() { return localStorage.getItem("nme_pin") || "1984"; }
-    function checkPin() {
-      const val = document.getElementById("pinInput").value.trim();
-      if (val === getPin()) {
+  async function apiGet(params) {
+    const qs = new URLSearchParams(params).toString();
+    const res = await fetch(API_URL + "?" + qs);
+    return await res.json();
+  }
+
+  async function apiPost(payload) {
+    const res = await fetch(API_URL, {
+      method: "POST",
+      body: JSON.stringify(payload)
+    });
+    return await res.json();
+  }
+
+  async function doLogin() {
+    const pin = document.getElementById("pinInput").value.trim();
+    const err = document.getElementById("loginErr");
+    const btn = document.getElementById("loginBtn");
+    err.style.display = "none";
+    btn.innerHTML = '<span class="loader"></span> તપાસ થઈ રહી છે...';
+    btn.disabled = true;
+    try {
+      const res = await apiPost({ action: "verifyPin", pin });
+      if (res.ok) {
+        APP_DATA = res.data;
+        sessionStorage.setItem("erp_unlocked", "1");
         document.getElementById("loginScreen").style.display = "none";
-        document.getElementById("app").style.display = "block";
-        loadSettingsUI();
-        renderTable();
+        renderAll();
+        showToast("સ્વાગત છે! લાઈવ ડેટા લોડ થઈ ગયો.");
       } else {
-        document.getElementById("loginError").style.display = "block";
+        err.textContent = res.error || "ખોટો PIN!";
+        err.style.display = "block";
       }
+    } catch (e) {
+      err.textContent = "કનેક્શન એરર: ઈન્ટરનેટ અથવા URL ચેક કરો.";
+      err.style.display = "block";
     }
-    document.getElementById("pinInput").addEventListener("keyup", e => { if (e.key === "Enter") checkPin(); });
+    btn.innerHTML = "અનલોક કરો";
+    btn.disabled = false;
+  }
 
-    function changePin() {
-      const oldP = document.getElementById("oldPin").value.trim();
-      const newP = document.getElementById("newPin").value.trim();
-      if (oldP !== getPin()) return alert("જૂનો PIN ખોટો છે!");
-      if (newP.length < 4) return alert("નવો PIN ઓછામાં ઓછો 4 આંકડાનો રાખો.");
-      localStorage.setItem("nme_pin", newP);
-      document.getElementById("oldPin").value = "";
-      document.getElementById("newPin").value = "";
-      alert("PIN સફળતાપૂર્વક બદલાઈ ગયો છે!");
+  function logout() {
+    sessionStorage.removeItem("erp_unlocked");
+    document.getElementById("pinInput").value = "";
+    document.getElementById("loginScreen").style.display = "flex";
+    toggleSidebar(false);
+  }
+
+  async function refreshData() {
+    showToast("ડેટા રિફ્રેશ થઈ રહ્યો છે...");
+    try {
+      const res = await apiGet({ action: "bootstrap" });
+      if (res.ok) {
+        APP_DATA = res;
+        renderAll();
+        showToast("ડેટા અપડેટ થઈ ગયો ✓");
+      }
+    } catch (e) {
+      showToast("રિફ્રેશમાં ભૂલ આવી.");
+    }
+  }
+
+  function renderAll() {
+    document.getElementById("hdrSchool").textContent = (APP_DATA.schoolName || "નવાપુરા (મ)") + " - આચાર્ય";
+    document.getElementById("hdrYear").textContent = "શૈક્ષણિક વર્ષ: " + (APP_DATA.academicYear || "2026-27");
+    if (APP_DATA.sheetUrl) {
+      document.getElementById("mainSheetBtn").href = APP_DATA.sheetUrl;
+      document.getElementById("settingsSheetLink").href = APP_DATA.sheetUrl;
     }
 
-    function loadSettingsUI() {
-      const school = localStorage.getItem("nme_school") || "નવાપુરા (મ) પ્રાથમિક શાળા";
-      const mainSheet = localStorage.getItem("nme_main_sheet") || "NME";
-      document.getElementById("setSchoolName").value = school;
-      document.getElementById("setMainSheetName").value = mainSheet;
-      document.getElementById("headerSchoolSub").textContent = school;
-      document.getElementById("sheetBadge").textContent = "મુખ્ય શીટ: " + mainSheet;
-      const savedUrl = localStorage.getItem("nme_webapp_url") || "";
-      const urlInput = document.getElementById("setWebAppUrl");
-      if (urlInput) urlInput.value = savedUrl;
-      const st = document.getElementById("webAppStatus");
-      if (st) st.textContent = savedUrl ? "✓ Web App URL સેવ કરેલી છે." : "હજુ Web App URL મૂકેલી નથી.";
-    }
+    const k = APP_DATA.kpis || {};
+    document.getElementById("kpiTeachers").textContent = k.teachers ?? 0;
+    document.getElementById("kpiStudents").textContent = k.students ?? 0;
+    document.getElementById("kpiPending").textContent = k.pending ?? 0;
+    document.getElementById("kpiModules").textContent = (k.activeModules ?? 0) + "/" + (k.totalModules ?? 0);
+    document.getElementById("sbPendBadge").textContent = k.pending ?? 0;
 
-    function saveGeneralSettings() {
-      const school = document.getElementById("setSchoolName").value.trim() || "નવાપુરા (મ) પ્રાથમિક શાળા";
-      const mainSheet = document.getElementById("setMainSheetName").value.trim() || "NME";
-      localStorage.setItem("nme_school", school);
-      localStorage.setItem("nme_main_sheet", mainSheet);
-      loadSettingsUI();
-      alert("સેટિંગ્સ સેવ થઈ ગયા છે!");
-    }
+    renderSidebarMenus();
+    renderHomeLinks();
+    renderMenuTable();
+    renderPermissions();
+    renderPending();
+    renderAudit();
+  }
 
-    function renderTable() {
-      const rows = getRows();
-      const tbody = document.getElementById("menuTableBody");
-      tbody.innerHTML = "";
-      let activeCount = 0;
-      rows.forEach((r, i) => {
-        if (r.status === "ચાલુ") activeCount++;
-        const tr = document.createElement("tr");
-        const openBtn = r.url
-          ? `<a class="sheet-btn" href="${r.url}" target="_blank">📊 ખોલો ↗</a>`
-          : `<span style="color:var(--muted); font-size:0.78rem;">લિંક બાકી</span>`;
-        tr.innerHTML = `
-          <td>${i + 1}</td>
-          <td><strong>${r.main}</strong><br/><span style="font-size:0.78rem; color:var(--muted);">${r.sub}</span></td>
-          <td><code>${r.sheetName}</code> / <code>${r.tabName}</code></td>
-          <td style="min-width:160px;">${r.desc || "-"}</td>
-          <td><span class="badge ${r.status === 'ચાલુ' ? 'on' : 'off'}" onclick="toggleStatus(${i})">${r.status}</span></td>
-          <td style="white-space:nowrap;">
-            ${openBtn}
-            <button class="edit-btn" onclick="editRow(${i})">✏️</button>
-            <button class="del-btn" onclick="deleteRow(${i})">🗑️</button>
-          </td>
-        `;
-        tbody.appendChild(tr);
+  function renderSidebarMenus() {
+    const container = document.getElementById("dynamicSidebarMenus");
+    container.innerHTML = "";
+    const groups = {};
+    (APP_DATA.menus || []).filter(m => m.Status === "ચાલુ").forEach(m => {
+      if (!groups[m.Main_Section]) groups[m.Main_Section] = [];
+      groups[m.Main_Section].push(m);
+    });
+    Object.keys(groups).forEach((sec, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "acc-btn";
+      btn.innerHTML = `<span>📁 ${sec}</span><span>▸</span>`;
+      const panel = document.createElement("div");
+      panel.className = "acc-panel" + (idx === 0 ? " open" : "");
+      btn.onclick = () => panel.classList.toggle("open");
+      groups[sec].forEach(item => {
+        const a = document.createElement("a");
+        a.className = "acc-sub";
+        a.href = item.HTML_File || "#";
+        a.target = "_blank";
+        a.innerHTML = `<span>${item.Sub_Section}</span><span>↗</span>`;
+        panel.appendChild(a);
       });
-      document.getElementById("kpiTotal").textContent = rows.length;
-      document.getElementById("kpiActive").textContent = activeCount;
-      document.getElementById("kpiOff").textContent = rows.length - activeCount;
-    }
+      container.appendChild(btn);
+      container.appendChild(panel);
+    });
+  }
 
-    function openAddForm() {
-      document.getElementById("formTitle").textContent = "નવી Google Sheet / વિભાગ ઉમેરો";
-      document.getElementById("editIndex").value = "-1";
-      ["fMain","fSub","fSheetName","fTabName","fDesc","fUrl"].forEach(id => document.getElementById(id).value = "");
-      document.getElementById("fStatus").value = "ચાલુ";
-      document.getElementById("sheetFormPanel").style.display = "block";
-    }
+  function renderHomeLinks() {
+    const box = document.getElementById("homeModuleLinks");
+    box.innerHTML = "";
+    (APP_DATA.menus || []).filter(m => m.Status === "ચાલુ").forEach(m => {
+      const a = document.createElement("a");
+      a.className = "btn btn-outline btn-sm";
+      a.href = m.HTML_File || "#";
+      a.target = "_blank";
+      a.style.textDecoration = "none";
+      a.textContent = `${m.Sub_Section} ↗`;
+      box.appendChild(a);
+    });
+  }
 
-    function editRow(i) {
-      const r = getRows()[i];
-      document.getElementById("formTitle").textContent = "વિગત સુધારો (નામ / લિંક બદલો)";
-      document.getElementById("editIndex").value = i;
-      document.getElementById("fMain").value = r.main;
-      document.getElementById("fSub").value = r.sub;
-      document.getElementById("fSheetName").value = r.sheetName;
-      document.getElementById("fTabName").value = r.tabName;
-      document.getElementById("fDesc").value = r.desc;
-      document.getElementById("fUrl").value = r.url;
-      document.getElementById("fStatus").value = r.status;
-      document.getElementById("sheetFormPanel").style.display = "block";
-    }
+  function renderMenuTable() {
+    const tb = document.getElementById("menuTableBody");
+    tb.innerHTML = "";
+    (APP_DATA.menus || []).forEach(m => {
+      const sheetLink = m.Sheet_ID_or_URL
+        ? (m.Sheet_ID_or_URL.startsWith("http") ? m.Sheet_ID_or_URL : `https://docs.google.com/spreadsheets/d/${m.Sheet_ID_or_URL}/edit`)
+        : (APP_DATA.sheetUrl || "#");
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${m.Sort_Order}</td>
+        <td>${m.Main_Section}</td>
+        <td>${m.Sub_Section}</td>
+        <td>${m.HTML_File || "-"}</td>
+        <td>${m.Tab_Name || "-"}</td>
+        <td><span class="badge ${m.Status === 'ચાલુ' ? 'badge-on' : 'badge-off'}">${m.Status}</span></td>
+        <td>
+          <button class="btn btn-outline btn-sm" onclick='editMenu(${JSON.stringify(m).replace(/'/g,"&#39;")})'>✏️</button>
+          <a class="btn btn-outline btn-sm" href="${sheetLink}" target="_blank" style="text-decoration:none;">Sheet ↗</a>
+          <button class="btn btn-danger btn-sm" onclick="deleteMenu('${m.ID}')">🗑️</button>
+        </td>
+      `;
+      tb.appendChild(tr);
+    });
+  }
 
-    function closeForm() { document.getElementById("sheetFormPanel").style.display = "none"; }
+  function editMenu(m) {
+    document.getElementById("mId").value = m.ID || "";
+    document.getElementById("mMain").value = m.Main_Section || "";
+    document.getElementById("mSub").value = m.Sub_Section || "";
+    document.getElementById("mFile").value = m.HTML_File || "";
+    document.getElementById("mSheet").value = m.Sheet_ID_or_URL || "";
+    document.getElementById("mTab").value = m.Tab_Name || "";
+    document.getElementById("mStatus").value = m.Status || "ચાલુ";
+    document.getElementById("mOrder").value = m.Sort_Order || 1;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 
-    function saveSheetRow() {
-      const rows = getRows();
-      const idx = parseInt(document.getElementById("editIndex").value, 10);
-      const item = {
-        main: document.getElementById("fMain").value.trim() || "અન્ય",
-        sub: document.getElementById("fSub").value.trim() || "નવો વિભાગ",
-        sheetName: document.getElementById("fSheetName").value.trim() || "NME",
-        tabName: document.getElementById("fTabName").value.trim() || "Tab",
-        desc: document.getElementById("fDesc").value.trim(),
-        url: document.getElementById("fUrl").value.trim(),
-        status: document.getElementById("fStatus").value
-      };
-      if (idx >= 0) rows[idx] = item;
-      else rows.push(item);
-      setRows(rows);
-      closeForm();
-    }
+  function clearMenuForm() {
+    ["mId","mMain","mSub","mFile","mSheet","mTab"].forEach(id => document.getElementById(id).value = "");
+    document.getElementById("mStatus").value = "ચાલુ";
+    document.getElementById("mOrder").value = (APP_DATA.menus.length + 1);
+  }
 
-    function toggleStatus(i) {
-      const rows = getRows();
-      rows[i].status = rows[i].status === "ચાલુ" ? "બંધ" : "ચાલુ";
-      setRows(rows);
-    }
+  async function saveMenu() {
+    const item = {
+      ID: document.getElementById("mId").value,
+      Main_Section: document.getElementById("mMain").value,
+      Sub_Section: document.getElementById("mSub").value,
+      HTML_File: document.getElementById("mFile").value,
+      Sheet_ID_or_URL: document.getElementById("mSheet").value,
+      Tab_Name: document.getElementById("mTab").value,
+      Status: document.getElementById("mStatus").value,
+      Sort_Order: document.getElementById("mOrder").value
+    };
+    if (!item.Main_Section || !item.Sub_Section) return showToast("મુખ્ય અને પેટા વિભાગનું નામ લખો.");
+    const res = await apiPost({ action: "saveMenu", item });
+    if (res.ok) { showToast(res.message); clearMenuForm(); refreshData(); }
+    else showToast(res.error || "ભૂલ આવી.");
+  }
 
-    function deleteRow(i) {
-      if (!confirm("આ વિભાગ કાઢી નાખવો છે?")) return;
-      const rows = getRows();
-      rows.splice(i, 1);
-      setRows(rows);
-    }
+  async function deleteMenu(id) {
+    if (!confirm("આ વિભાગ કાઢી નાખવો છે?")) return;
+    const res = await apiPost({ action: "deleteMenu", id });
+    if (res.ok) { showToast(res.message); refreshData(); }
+  }
 
-    function saveWebAppUrl() {
-      const url = document.getElementById("setWebAppUrl").value.trim();
-      localStorage.setItem("nme_webapp_url", url);
-      document.getElementById("webAppStatus").textContent = url
-        ? "✓ Web App URL સફળતાપૂર્વક સેવ થઈ ગઈ છે!"
-        : "URL ખાલી કરી દેવામાં આવી છે.";
-      alert(url ? "Web App URL સેવ થઈ ગઈ છે!" : "URL દૂર કરવામાં આવી છે.");
-    }
+  function renderPermissions() {
+    const perms = APP_DATA.permissions || [];
+    const sections = ["ALL", ...new Set(perms.map(p => p.Section_Name).filter(Boolean))];
+    const tabs = document.getElementById("permTabs");
+    tabs.innerHTML = "";
+    sections.forEach(sec => {
+      const b = document.createElement("button");
+      b.className = "tab-btn" + (CURRENT_PERM_TAB === sec ? " active" : "");
+      b.textContent = sec === "ALL" ? "બધા" : sec;
+      b.onclick = () => { CURRENT_PERM_TAB = sec; renderPermissions(); };
+      tabs.appendChild(b);
+    });
 
-    function testWebAppUrl() {
-      const url = (document.getElementById("setWebAppUrl").value || localStorage.getItem("nme_webapp_url") || "").trim();
-      if (!url) return alert("પહેલા Web App URL પેસ્ટ કરીને સેવ કરો.");
-      window.open(url + (url.includes("?") ? "&" : "?") + "action=getAll", "_blank");
-    }
+    const tb = document.getElementById("permTableBody");
+    tb.innerHTML = "";
+    perms.filter(p => CURRENT_PERM_TAB === "ALL" || p.Section_Name === CURRENT_PERM_TAB).forEach(p => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${p.Section_Name}</td>
+        <td><b>${p.Column_Header}</b></td>
+        <td>${p.Data_Type}</td>
+        <td>
+          <select onchange="quickUpdatePerm('${p.Section_Name}','${p.Column_Header}','${p.Data_Type}', this.value, '${p.Notes || ''}')">
+            <option value="Read-Only" ${p.Teacher_Access==='Read-Only'?'selected':''}>Read-Only</option>
+            <option value="Edit" ${p.Teacher_Access==='Edit'?'selected':''}>Edit</option>
+            <option value="Hidden" ${p.Teacher_Access==='Hidden'?'selected':''}>Hidden</option>
+          </select>
+        </td>
+        <td>${p.Notes || ""}</td>
+      `;
+      tb.appendChild(tr);
+    });
+  }
 
-    function openMainSheet() { window.open(DEFAULT_NME_URL, "_blank"); }
-    function openTabByName(tab) {
-      const row = getRows().find(r => r.tabName === tab);
-      if (row && row.url) window.open(row.url, "_blank");
-      else { showSection('menuMgr'); alert("આ વિભાગ માટે હજુ લિંક મૂકેલી નથી — અહીંથી ઉમેરી દો."); }
-    }
+  async function quickUpdatePerm(sec, col, type, access, notes) {
+    const res = await apiPost({ action: "savePermission", perm: { Section_Name: sec, Column_Header: col, Data_Type: type, Teacher_Access: access, Notes: notes } });
+    if (res.ok) showToast("પરમિશન અપડેટ થઈ ✓");
+  }
 
-    function logout() {
-      document.getElementById("pinInput").value = "";
-      document.getElementById("loginError").style.display = "none";
-      document.getElementById("app").style.display = "none";
-      document.getElementById("loginScreen").style.display = "flex";
+  async function savePermission() {
+    const perm = {
+      Section_Name: document.getElementById("pSection").value,
+      Column_Header: document.getElementById("pCol").value,
+      Data_Type: document.getElementById("pType").value,
+      Teacher_Access: document.getElementById("pAccess").value,
+      Notes: document.getElementById("pNotes").value
+    };
+    if (!perm.Section_Name || !perm.Column_Header) return showToast("વિભાગ અને કોલમ નામ લખો.");
+    const res = await apiPost({ action: "savePermission", perm });
+    if (res.ok) { showToast(res.message); refreshData(); }
+  }
+
+  function renderPending() {
+    const tb = document.getElementById("pendingTableBody");
+    tb.innerHTML = "";
+    const list = APP_DATA.pending || [];
+    if (!list.length) {
+      tb.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--muted);">હાલમાં કોઈ પેન્ડિંગ ચકાસણી બાકી નથી ✓</td></tr>`;
+      return;
     }
-    function toggleSidebar() {
-      document.getElementById("sidebar").classList.toggle("open");
-      document.getElementById("overlay").classList.toggle("show");
-    }
-    function toggleSub(id) { document.getElementById(id).classList.toggle("open"); }
-    function showSection(name, el) {
-      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-      document.getElementById("sec-" + name).classList.add("active");
-      if (el) {
-        document.querySelectorAll(".menu-item").forEach(m => m.classList.remove("active"));
-        el.classList.add("active");
-      }
-      if (window.innerWidth < 768) {
-        document.getElementById("sidebar").classList.remove("open");
-        document.getElementById("overlay").classList.remove("show");
-      }
-    }
-    function toggleTheme() { document.body.classList.toggle("dark"); }
-    function setFont(px) { document.documentElement.style.setProperty("--font-size", px + "px"); }
-    function installApp() {
-      alert("GitHub Pages પર અપલોડ કર્યા પછી Chrome ના ⋮ (ત્રણ ટપકા) → 'Add to Home screen' / 'Install app' પર ક્લિક કરીને 'નવાપુરા (મ) - આચાર્ય' એપ ઇન્સ્ટોલ કરી શકાશે.");
-    }
-  </script>
+    list.forEach(p => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${p.Timestamp}</td><td>${p.Section}</td><td>${p.Record_ID}</td><td>${p.Field_Name}</td>
+        <td>${p.Old_Value}</td><td><b>${p.New_Value}</b></td><td>${p.Submitted_By}</td>
+        <td>
+          <button class="btn btn-primary btn-sm" onclick="verifyItem('${p.Log_ID}','approve')">✔ મંજૂર</button>
+          <button class="btn btn-danger btn-sm" onclick="verifyItem('${p.Log_ID}','reject')">✖</button>
+        </td>
+      `;
+      tb.appendChild(tr);
+    });
+  }
+
+  async function verifyItem(logId, decision) {
+    const res = await apiPost({ action: "verifyPending", logId, decision });
+    if (res.ok) { showToast(res.message); refreshData(); }
+  }
+
+  function renderAudit() {
+    const tb = document.getElementById("auditTableBody");
+    tb.innerHTML = "";
+    (APP_DATA.audit || []).forEach(a => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${a.Timestamp}</td><td><b>${a.Action}</b></td><td>${a.Target}</td><td>${a.Details}</td><td>${a.By}</td>`;
+      tb.appendChild(tr);
+    });
+  }
+
+  async function changePin() {
+    const p = document.getElementById("newPinInput").value.trim();
+    if (p.length < 4) return showToast("ઓછામાં ઓછા 4 આંકડાનો PIN લખો.");
+    const res = await apiPost({ action: "updateSetting", key: "ADMIN_PIN", value: p });
+    if (res.ok) { showToast("નવો PIN સેવ થઈ ગયો!"); document.getElementById("newPinInput").value = ""; }
+  }
+
+  async function createBackup() {
+    showToast("બેકઅપ બની રહ્યો છે...");
+    const res = await apiPost({ action: "createBackup" });
+    if (res.ok) { showToast("બેકઅપ તૈયાર: " + res.backupName); refreshData(); }
+  }
+
+  // Enter key for login
+  document.getElementById("pinInput").addEventListener("keydown", e => {
+    if (e.key === "Enter") doLogin();
+  });
+
+  // Auto-load if already unlocked in this tab
+  if (sessionStorage.getItem("erp_unlocked") === "1") {
+    document.getElementById("loginScreen").style.display = "none";
+    refreshData();
+  }
+</script>
 </body>
 </html>
