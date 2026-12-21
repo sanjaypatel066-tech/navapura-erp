@@ -63,7 +63,7 @@
       background: transparent; border: 1px solid #334155; color: #fff;
       border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: 16px;
     }
-    .brand h1 { font-size: 16px; font-weight: 700; }
+    .brand h1 { font-size: 15px; font-weight: 700; }
     .brand p { font-size: 11px; color: #94a3b8; margin-top: 2px; }
     .topbar-actions { display: flex; gap: 8px; }
     .icon-btn {
@@ -77,7 +77,7 @@
 
     /* Sidebar */
     .sidebar {
-      width: 260px;
+      width: 265px;
       background: var(--sidebar);
       color: #e2e8f0;
       padding: 12px;
@@ -108,20 +108,19 @@
     /* Main Content */
     .main {
       flex: 1;
-      padding: 16px;
+      padding: 14px;
       max-width: 1100px;
       margin: 0 auto;
       width: 100%;
-      padding-bottom: 90px;
+      padding-bottom: 92px;
     }
 
-    /* Mode / Search Card */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     }
     .mode-bar {
@@ -130,7 +129,7 @@
     }
     .mode-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
     .tab-btn {
-      padding: 9px 16px; border-radius: 10px; border: 1px solid var(--border);
+      padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border);
       background: var(--bg); color: var(--text); font-family: inherit;
       font-size: 13px; font-weight: 600; cursor: pointer;
     }
@@ -164,12 +163,11 @@
       background: transparent; border: 1px solid var(--border); color: var(--text);
     }
 
-    /* Section Card */
     .section-head {
       display: flex; justify-content: space-between; align-items: center;
       border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
     }
-    .section-head h2 { font-size: 16px; font-weight: 700; }
+    .section-head h2 { font-size: 15px; font-weight: 700; }
     .section-head span { font-size: 12px; color: var(--muted); }
     .section-note {
       background: var(--note-bg);
@@ -191,8 +189,8 @@
       font-size: 12px; font-weight: 600; color: var(--muted);
     }
     .req { color: var(--danger); margin-left: 2px; }
-    .field input, .field select, .field textarea {
-      width: 100%; padding: 9px 11px; border: 1px solid var(--border);
+    .field input, .field select {
+      width: 100%; padding: 10px 11px; border: 1px solid var(--border);
       border-radius: 8px; font-family: inherit; font-size: 14px;
       background: var(--surface); color: var(--text);
     }
@@ -203,13 +201,13 @@
     .field input[readonly] {
       background: var(--bg); color: var(--muted); cursor: not-allowed;
     }
-    .date-triple { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 6px; }
+    .date-triple { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 6px; }
 
     /* Sticky Footer */
     .footer-bar {
       position: fixed; bottom: 0; left: 0; right: 0;
       background: var(--surface); border-top: 1px solid var(--border);
-      padding: 10px 20px; display: flex; justify-content: space-between;
+      padding: 10px 16px; display: flex; justify-content: space-between;
       align-items: center; z-index: 40;
       box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
     }
@@ -223,28 +221,30 @@
       border-radius: 99px; font-size: 13px; font-weight: 500;
       opacity: 0; pointer-events: none; transition: 0.25s; z-index: 100;
       box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+      max-width: 90%; text-align: center;
     }
-    .toast.show { opacity: 1; bottom: 80px; }
+    .toast.show { opacity: 1; bottom: 82px; }
 
     @media (max-width: 900px) {
       .form-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 640px) {
-      .sidebar { position: fixed; top: 58px; bottom: 0; left: 0; z-index: 60; }
+      .sidebar { position: fixed; top: 56px; bottom: 0; left: 0; z-index: 60; }
       .form-grid { grid-template-columns: 1fr; }
       .search-row { flex-direction: column; align-items: stretch; }
+      .footer-bar { flex-direction: column; gap: 8px; align-items: stretch; }
+      .footer-actions { justify-content: flex-end; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Bar -->
   <header class="topbar">
     <div class="topbar-left">
       <button class="menu-btn" onclick="toggleSidebar()" title="મેનુ">☰</button>
       <div class="brand">
         <h1>GR વિભાગ • નવાપુરા (મ) પ્રાથમિક શાળા</h1>
-        <p id="subStatus">જોડાઈ રહ્યું છે...</p>
+        <p id="subStatus">Entry of GR સાથે જોડાઈ રહ્યું છે...</p>
       </div>
     </div>
     <div class="topbar-actions">
@@ -255,15 +255,12 @@
   </header>
 
   <div class="layout">
-    <!-- Sidebar -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-title">GR ના વિભાગો</div>
       <div id="sectionNav"></div>
     </aside>
 
-    <!-- Main Content -->
     <main class="main">
-      <!-- Mode & Search -->
       <div class="card">
         <div class="mode-bar">
           <div class="mode-tabs">
@@ -277,15 +274,14 @@
         </div>
 
         <div class="search-row" id="searchBar" style="display:none;">
-          <input type="text" id="searchGrInput" placeholder="GR નંબર લખો (દા.ત. 2303)" onkeydown="if(event.key==='Enter') fetchByGR()" />
+          <input type="text" id="searchGrInput" inputmode="numeric" placeholder="GR નંબર લખો (દા.ત. 2303)" onkeydown="if(event.key==='Enter') fetchByGR()" />
           <button class="btn btn-accent" onclick="fetchByGR()">🔍 શોધો & ભરો</button>
         </div>
         <p id="searchHint" style="display:none; font-size:12px; color:var(--muted); margin-top:6px;">
-          ઉપર GR નંબર નાખીને <b>શોધો & ભરો</b> દબાવો — જૂની બધી માહિતી આપોઆપ ભરાઈ જશે.
+          ઉપર GR નંબર નાખીને <b>શોધો & ભરો</b> દબાવો — Entry of GR માંથી બધી માહિતી આપોઆપ ભરાઈ જશે.
         </p>
       </div>
 
-      <!-- Dynamic Form Area -->
       <div id="formContainer">
         <div class="card" style="text-align:center; color:var(--muted); padding:32px;">
           ડેટા લોડ થઈ રહ્યો છે...
@@ -294,7 +290,6 @@
     </main>
   </div>
 
-  <!-- Sticky Footer -->
   <footer class="footer-bar">
     <div class="save-info" id="saveInfo">તૈયાર</div>
     <div class="footer-actions">
@@ -306,16 +301,26 @@
   <div class="toast" id="toast"></div>
 
 <script>
-  // ==================== તમારી Google Apps Script Web App URL અહીં મૂકો ====================
-  const API_URL = "તમારી_WEB_APP_URL_અહીં_મૂકો";
+  // તમારી Google Apps Script Web App URL (GRO.xlsx ના Data ટેબમાંથી)
+  const API_URL = "https://script.google.com/macros/s/AKfycbxEbyos8Vl5Hv8-qmPO2Jj7UX_oOWT2iXEUIwFEEElAqWwa-GxKV0GinPIQifMEP1PH9Q/exec";
 
-  // State
   let CURRENT_MODE = "new";          // "new" | "edit"
-  let ACTIVE_SECTION = "__ALL__";    // "__ALL__" અથવા કોઈ ચોક્કસ Section નું નામ
-  let FORM_FIELDS = [];              // GR_Form_Config અથવા Entry of GR ના સીધા હેડર
-  let DROPDOWNS = {};                // Main શીટમાંથી આવતા ડ્રોપ-ડાઉન લિસ્ટ
-  let FORM_VALUES = {};              // હાલના ફોર્મની કિંમતો
-  let GR_HEADER_NAME = "GR_No";      // Entry of GR નું અસલી GR કોલમ નામ
+  let ACTIVE_SECTION = "__ALL__";
+  let FORM_FIELDS = [];              // C1..C58 યુનિક કી આધારિત
+  let DROPDOWNS = {};                // Main શીટ (Row 4-5) માંથી આવતા ડ્રોપ-ડાઉન
+  let FORM_VALUES = {};              // { C1: "2303", C2: "પરમાર", ... }
+
+  // Entry of GR ના 1..58 કોલમ માટે ડિફોલ્ટ વિભાગો (જો GR_Form_Config શીટ ખાલી હોય તો)
+  function getDefaultSection(colNo) {
+    if (colNo >= 1 && colNo <= 14) return "Part-1 (મૂળ ગુજરાતી વિગત)";
+    if (colNo >= 15 && colNo <= 20) return "Part-2 (તારીખ & કેટેગરી)";
+    if (colNo >= 21 && colNo <= 31) return "Part-3 (અંગ્રેજી & ઓળખ)";
+    if (colNo >= 32 && colNo <= 36) return "Part-4A (બાળકની બેંક ડીટેલ)";
+    if (colNo >= 37 && colNo <= 41) return "Part-4B (વાલીની બેંક ડીટેલ)";
+    if (colNo >= 42 && colNo <= 44) return "Part-5 (સરકારી ID)";
+    if (colNo >= 57 && colNo <= 58) return "Part-6 (ધોરણ & સ્થિતિ)";
+    return "વધારાના કોલમ (45–56)";
+  }
 
   function getActiveUser() {
     try {
@@ -366,13 +371,12 @@
     document.getElementById("searchBar").style.display = mode === "edit" ? "flex" : "none";
     document.getElementById("searchHint").style.display = mode === "edit" ? "block" : "none";
 
+    FORM_VALUES = {};
     if (mode === "new") {
-      FORM_VALUES = {};
       document.getElementById("activeRecordBadge").textContent = "નવો મોડ";
       document.getElementById("saveInfo").textContent = "નવી એન્ટ્રી માટે તૈયાર";
       fetchNextGR();
     } else {
-      FORM_VALUES = {};
       document.getElementById("activeRecordBadge").textContent = "એડિટ મોડ";
       document.getElementById("saveInfo").textContent = "GR નંબરથી શોધો";
       renderForm();
@@ -397,37 +401,56 @@
       const res = await apiGet({ action: "grConfig" });
       if (res.ok) {
         DROPDOWNS = res.dropdowns || {};
+        const cols = Array.isArray(res.columns) ? res.columns : [];
+        const cfgFields = Array.isArray(res.fields) ? res.fields : [];
 
-        if (Array.isArray(res.fields) && res.fields.length) {
-          FORM_FIELDS = res.fields;
-          document.getElementById("subStatus").textContent = "Config કનેક્ટેડ • " + FORM_FIELDS.length + " ખાના";
-        } else if (Array.isArray(res.sheetHeaders) && res.sheetHeaders.length) {
-          FORM_FIELDS = res.sheetHeaders.map((hdr) => {
-            const isDate = /date|dob|તારીખ/i.test(hdr);
-            const isPhone = /mobile|phone|મોબાઈલ/i.test(hdr);
-            const isGr = /g\.?\s*r\.?|જી\.?\s*આર|register|રજીસ્ટર/i.test(hdr);
-            const hasList = Array.isArray(DROPDOWNS[hdr]) && DROPDOWNS[hdr].length > 0;
+        if (cfgFields.length > 0) {
+          // GR_Form_Config શીટમાંથી વિભાગ/સૂચના/ક્રમ
+          FORM_FIELDS = cfgFields.map(f => {
+            const key = f.Key || (cols.find(c => c.header === f.Header)?.key) || f.Header;
+            const colObj = cols.find(c => c.key === key || c.header === f.Header);
+            const hdr = (colObj && colObj.header) || f.Header || key;
+            const isDate = /તારીખ|date|dob/i.test(hdr) || String(f.Type).toLowerCase() === "date";
+            const isPhone = /મોબાઈલ|મોબાઇલ|mobile|phone|આધાર|ખાતા|pen|appar|ડાયસ/i.test(hdr);
+            const hasList = (Array.isArray(DROPDOWNS[key]) && DROPDOWNS[key].length > 0) || (Array.isArray(DROPDOWNS[hdr]) && DROPDOWNS[hdr].length > 0);
             return {
-              Section: "Entry of GR (સીધા હેડર)",
+              Key: key,
               Header: hdr,
-              Label: hdr,
-              Type: hasList ? "Dropdown" : (isDate ? "Date" : (isPhone ? "Phone" : "Text")),
-              Required: isGr ? "Yes" : "No",
+              Label: f.Label || hdr,
+              Section: f.Section || (colObj ? getDefaultSection(colObj.colNo) : "સામાન્ય વિગત"),
+              Type: hasList ? "Dropdown" : (isDate ? "Date" : (isPhone ? "Number" : (f.Type || "Text"))),
+              Required: String(f.Required || (key === "C1" ? "Yes" : "No")),
+              Access: f.Access || "Edit",
+              Note: f.Note || ""
+            };
+          });
+          document.getElementById("subStatus").textContent = "GR_Form_Config કનેક્ટેડ • " + FORM_FIELDS.length + " ખાના";
+        } else if (cols.length > 0) {
+          // સીધા Entry of GR ના 1..58 કોલમ (જેમાં હેડર હોય તે બધા)
+          FORM_FIELDS = cols.filter(c => c.header !== "").map(c => {
+            const isDate = /તારીખ|date|dob/i.test(c.header);
+            const isPhone = /મોબાઈલ|મોબાઇલ|mobile|phone|આધાર|ખાતા|pen|appar|ડાયસ/i.test(c.header);
+            const hasList = (Array.isArray(DROPDOWNS[c.key]) && DROPDOWNS[c.key].length > 0) || (Array.isArray(DROPDOWNS[c.header]) && DROPDOWNS[c.header].length > 0);
+            return {
+              Key: c.key,
+              Header: c.header,
+              Label: c.header + " (" + c.colNo + ")",
+              Section: getDefaultSection(c.colNo),
+              Type: hasList ? "Dropdown" : (isDate ? "Date" : (isPhone ? "Number" : "Text")),
+              Required: c.colNo === 1 ? "Yes" : "No",
               Access: "Edit",
               Note: ""
             };
           });
           document.getElementById("subStatus").textContent = "Entry of GR કનેક્ટેડ • " + FORM_FIELDS.length + " ખાના";
+        } else {
+          document.getElementById("subStatus").textContent = "કોઈ હેડર મળ્યા નથી — GR.gs Deploy ચેક કરો";
         }
-
-        // અસલી GR હેડરનું નામ પકડી લો
-        const grField = FORM_FIELDS.find(f => /g\.?\s*r\.?|જી\.?\s*આર|register|રજીસ્ટર/i.test(f.Header));
-        if (grField) GR_HEADER_NAME = grField.Header;
       } else {
         document.getElementById("subStatus").textContent = res.error || "લોડ કરવામાં ભૂલ";
       }
     } catch (e) {
-      document.getElementById("subStatus").textContent = "શીટ કનેક્ટ થઈ શકી નથી (API_URL ચેક કરો)";
+      document.getElementById("subStatus").textContent = "શીટ કનેક્ટ થઈ શકી નથી";
     }
     renderSidebar();
     if (CURRENT_MODE === "new") fetchNextGR();
@@ -438,7 +461,7 @@
     try {
       const res = await apiGet({ action: "nextGR" });
       if (res.ok && res.nextGr) {
-        FORM_VALUES[GR_HEADER_NAME] = String(res.nextGr);
+        FORM_VALUES["C1"] = String(res.nextGr);
         document.getElementById("activeRecordBadge").textContent = "નવો GR #" + res.nextGr;
       }
     } catch {}
@@ -448,20 +471,17 @@
   async function fetchByGR() {
     const gr = document.getElementById("searchGrInput").value.trim();
     if (!gr) return showToast("કૃપા કરીને GR નંબર નાખો.");
-    showToast("GR નંબર " + gr + " શોધાઈ રહ્યો છે...");
+    showToast("GR #" + gr + " શોધાઈ રહ્યો છે...");
     try {
       const res = await apiGet({ action: "getGR", gr });
       if (res.ok && res.record) {
         FORM_VALUES = { ...res.record };
         document.getElementById("activeRecordBadge").textContent = "એડિટ: GR #" + gr;
-        const meta = [];
-        if (res.record.Entered_By) meta.push("એન્ટ્રી: " + res.record.Entered_By);
-        if (res.record.Updated_At) meta.push("સમય: " + res.record.Updated_At);
-        document.getElementById("saveInfo").textContent = meta.length ? meta.join(" | ") : "જૂની માહિતી લોડ થઈ ✓";
+        document.getElementById("saveInfo").textContent = "રો નં. " + (res.rowNumber || "") + " • માહિતી લોડ થઈ ✓";
         renderForm();
-        showToast("GR #" + gr + " ની માહિતી ભરાઈ ગઈ ✓");
+        showToast("GR #" + gr + " ની બધી માહિતી ભરાઈ ગઈ ✓");
       } else {
-        showToast(res.error || "આ GR નંબર મળ્યો નથી.");
+        showToast(res.error || "GR #" + gr + " મળ્યો નથી.");
       }
     } catch (e) {
       showToast("ડેટા લાવવામાં ભૂલ આવી. Deploy/New version ચેક કરો.");
@@ -482,7 +502,6 @@
     const nav = document.getElementById("sectionNav");
     const groups = getGroupedSections();
     let html = "";
-
     groups.forEach((fields, secName) => {
       const active = ACTIVE_SECTION === secName ? "active" : "";
       html += `<button class="nav-btn ${active}" onclick="selectSection('${secName.replace(/'/g, "\'")}')">
@@ -490,12 +509,10 @@
         <span class="badge-cnt">${fields.length}</span>
       </button>`;
     });
-
     html += `<button class="nav-btn ${ACTIVE_SECTION === '__ALL__' ? 'active' : ''}" style="margin-top:8px;" onclick="selectSection('__ALL__')">
       <span>📋 આખું ફોર્મ (બધા ભાગ)</span>
       <span class="badge-cnt">${FORM_FIELDS.length}</span>
     </button>`;
-
     nav.innerHTML = html;
   }
 
@@ -509,26 +526,20 @@
   function parseDateParts(val) {
     const s = String(val || "").trim();
     const m = s.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{4})$/);
-    if (m) return { d: m[1].padStart(2,"0"), m: m[2].padStart(2,"0"), y: m[3] };
+    if (m) return { d: m[1].padStart(2, "0"), m: m[2].padStart(2, "0"), y: m[3] };
     return { d: "", m: "", y: "" };
   }
 
-  function updateDateField(hdr, part, val) {
-    const cur = parseDateParts(FORM_VALUES[hdr]);
+  function updateDateField(key, part, val) {
+    const cur = parseDateParts(FORM_VALUES[key]);
     cur[part] = val;
-    if (cur.d && cur.m && cur.y) {
-      FORM_VALUES[hdr] = `${cur.d}/${cur.m}/${cur.y}`;
-    } else if (!cur.d && !cur.m && !cur.y) {
-      FORM_VALUES[hdr] = "";
-    } else {
-      FORM_VALUES[hdr] = `${cur.d}/${cur.m}/${cur.y}`;
-    }
+    FORM_VALUES[key] = (!cur.d && !cur.m && !cur.y) ? "" : `${cur.d}/${cur.m}/${cur.y}`;
   }
 
   function renderForm() {
     const container = document.getElementById("formContainer");
     if (!FORM_FIELDS.length) {
-      container.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">કોઈ હેડર મળ્યા નથી. કૃપા કરીને API_URL અને શીટ તપાસો.</div>`;
+      container.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">કોઈ હેડર મળ્યા નથી. કૃપા કરીને GR.gs અપડેટ કરી New Version Deploy કરો.</div>`;
       return;
     }
 
@@ -537,7 +548,6 @@
 
     groups.forEach((fields, secName) => {
       if (ACTIVE_SECTION !== "__ALL__" && ACTIVE_SECTION !== secName) return;
-
       const noteObj = fields.find(f => f.Note && f.Note.trim());
       const noteHtml = noteObj ? `<div class="section-note">📌 <b>સૂચના:</b> ${noteObj.Note}</div>` : "";
 
@@ -550,25 +560,24 @@
         <div class="form-grid">`;
 
       fields.forEach(f => {
+        const key = f.Key;
         const hdr = f.Header;
         const label = f.Label || hdr;
         const isReq = String(f.Required || "").toLowerCase() === "yes";
         const isView = String(f.Access || "").toLowerCase() === "view";
-        const val = FORM_VALUES[hdr] !== undefined ? String(FORM_VALUES[hdr]) : "";
+        const val = FORM_VALUES[key] !== undefined ? String(FORM_VALUES[key]) : (FORM_VALUES[hdr] !== undefined ? String(FORM_VALUES[hdr]) : "");
         const type = String(f.Type || "Text").toLowerCase();
-        const opts = DROPDOWNS[hdr] || [];
+        const opts = DROPDOWNS[key] || DROPDOWNS[hdr] || [];
 
         html += `<div class="field">
           <label>${label}${isReq ? '<span class="req">*</span>' : ''}</label>`;
 
         if (opts.length > 0 || type === "dropdown") {
-          html += `<select ${isView ? "disabled" : ""} onchange="FORM_VALUES['${hdr.replace(/'/g, "\'")}']=this.value">
+          html += `<select ${isView ? "disabled" : ""} onchange="FORM_VALUES['${key}']=this.value">
             <option value="">-- પસંદ કરો --</option>`;
           opts.forEach(o => {
-            const sel = val === o ? "selected" : "";
-            html += `<option value="${o.replace(/"/g, "&quot;")}" ${sel}>${o}</option>`;
+            html += `<option value="${o.replace(/"/g, "&quot;")}" ${val === o ? "selected" : ""}>${o}</option>`;
           });
-          // જો જૂના ડેટામાં એવી કિંમત હોય જે Main લિસ્ટમાં નથી, તો પણ દેખાડો
           if (val && opts.indexOf(val) === -1) {
             html += `<option value="${val.replace(/"/g, "&quot;")}" selected>${val}</option>`;
           }
@@ -591,16 +600,15 @@
             yOpts += `<option value="${y}" ${p.y === String(y) ? "selected" : ""}>${y}</option>`;
           }
           html += `<div class="date-triple">
-            <select ${isView ? "disabled" : ""} onchange="updateDateField('${hdr.replace(/'/g, "\'")}', 'd', this.value)">${dOpts}</select>
-            <select ${isView ? "disabled" : ""} onchange="updateDateField('${hdr.replace(/'/g, "\'")}', 'm', this.value)">${mOpts}</select>
-            <select ${isView ? "disabled" : ""} onchange="updateDateField('${hdr.replace(/'/g, "\'")}', 'y', this.value)">${yOpts}</select>
+            <select ${isView ? "disabled" : ""} onchange="updateDateField('${key}', 'd', this.value)">${dOpts}</select>
+            <select ${isView ? "disabled" : ""} onchange="updateDateField('${key}', 'm', this.value)">${mOpts}</select>
+            <select ${isView ? "disabled" : ""} onchange="updateDateField('${key}', 'y', this.value)">${yOpts}</select>
           </div>`;
-        } else if (type === "phone" || type === "number") {
-          html += `<input type="text" inputmode="numeric" value="${val.replace(/"/g, "&quot;")}" ${isView ? "readonly" : ""} oninput="FORM_VALUES['${hdr.replace(/'/g, "\'")}']=this.value" />`;
+        } else if (type === "number") {
+          html += `<input type="text" inputmode="numeric" value="${val.replace(/"/g, "&quot;")}" ${isView ? "readonly" : ""} oninput="FORM_VALUES['${key}']=this.value" />`;
         } else {
-          html += `<input type="text" value="${val.replace(/"/g, "&quot;")}" ${isView ? "readonly" : ""} oninput="FORM_VALUES['${hdr.replace(/'/g, "\'")}']=this.value" />`;
+          html += `<input type="text" value="${val.replace(/"/g, "&quot;")}" ${isView ? "readonly" : ""} oninput="FORM_VALUES['${key}']=this.value" />`;
         }
-
         html += `</div>`;
       });
 
@@ -611,10 +619,8 @@
   }
 
   async function saveForm() {
-    const grVal = String(FORM_VALUES[GR_HEADER_NAME] || "").trim();
-    if (!grVal) {
-      return showToast("GR નંબર ફરજિયાત છે!");
-    }
+    const grVal = String(FORM_VALUES["C1"] || "").trim();
+    if (!grVal) return showToast("GR નંબર ફરજિયાત છે!");
 
     const btn = document.getElementById("saveBtn");
     btn.disabled = true;
