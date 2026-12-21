@@ -45,7 +45,6 @@
       flex-direction: column;
     }
 
-    /* Header */
     .topbar {
       background: var(--sidebar);
       color: #fff;
@@ -72,10 +71,8 @@
     }
     .icon-btn:hover { background: #334155; }
 
-    /* Layout */
     .layout { display: flex; flex: 1; min-height: 0; }
 
-    /* Sidebar */
     .sidebar {
       width: 265px;
       background: var(--sidebar);
@@ -105,7 +102,6 @@
       padding: 2px 7px; border-radius: 99px;
     }
 
-    /* Main Content */
     .main {
       flex: 1;
       padding: 14px;
@@ -203,7 +199,6 @@
     }
     .date-triple { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 6px; }
 
-    /* Sticky Footer */
     .footer-bar {
       position: fixed; bottom: 0; left: 0; right: 0;
       background: var(--surface); border-top: 1px solid var(--border);
@@ -214,7 +209,6 @@
     .save-info { font-size: 12px; color: var(--muted); }
     .footer-actions { display: flex; gap: 10px; }
 
-    /* Toast */
     .toast {
       position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%);
       background: #0f172a; color: #fff; padding: 10px 20px;
@@ -250,7 +244,7 @@
     <div class="topbar-actions">
       <button class="icon-btn" onclick="loadConfig()" title="શીટમાંથી રિફ્રેશ કરો">🔄</button>
       <button class="icon-btn" onclick="toggleDark()" title="ડાર્ક મોડ">🌙</button>
-      <a class="icon-btn" href="index.html" style="text-decoration:none" title="હોમ">🏠</a>
+      <a class="icon-btn" href="admin.html" style="text-decoration:none" title="એડમિન">🏠</a>
     </div>
   </header>
 
@@ -301,16 +295,15 @@
   <div class="toast" id="toast"></div>
 
 <script>
-  // તમારી Google Apps Script Web App URL (GRO.xlsx ના Data ટેબમાંથી)
-  const API_URL = "https://script.google.com/macros/s/AKfycbxEbyos8Vl5Hv8-qmPO2Jj7UX_oOWT2iXEUIwFEEElAqWwa-GxKV0GinPIQifMEP1PH9Q/exec";
+  // admin.html માંથી લીધેલી સાચી NME Web App URL
+  const API_URL = "https://script.google.com/macros/s/AKfycbw_4PXIzM-_6xn7EadTf_gc533zO7gJN6NaiUt2LDDdyQlThURQLeNCak71EG-OsInQ/exec";
 
-  let CURRENT_MODE = "new";          // "new" | "edit"
+  let CURRENT_MODE = "new";
   let ACTIVE_SECTION = "__ALL__";
-  let FORM_FIELDS = [];              // C1..C58 યુનિક કી આધારિત
-  let DROPDOWNS = {};                // Main શીટ (Row 4-5) માંથી આવતા ડ્રોપ-ડાઉન
-  let FORM_VALUES = {};              // { C1: "2303", C2: "પરમાર", ... }
+  let FORM_FIELDS = [];
+  let DROPDOWNS = {};
+  let FORM_VALUES = {};
 
-  // Entry of GR ના 1..58 કોલમ માટે ડિફોલ્ટ વિભાગો (જો GR_Form_Config શીટ ખાલી હોય તો)
   function getDefaultSection(colNo) {
     if (colNo >= 1 && colNo <= 14) return "Part-1 (મૂળ ગુજરાતી વિગત)";
     if (colNo >= 15 && colNo <= 20) return "Part-2 (તારીખ & કેટેગરી)";
@@ -405,7 +398,6 @@
         const cfgFields = Array.isArray(res.fields) ? res.fields : [];
 
         if (cfgFields.length > 0) {
-          // GR_Form_Config શીટમાંથી વિભાગ/સૂચના/ક્રમ
           FORM_FIELDS = cfgFields.map(f => {
             const key = f.Key || (cols.find(c => c.header === f.Header)?.key) || f.Header;
             const colObj = cols.find(c => c.key === key || c.header === f.Header);
@@ -426,7 +418,6 @@
           });
           document.getElementById("subStatus").textContent = "GR_Form_Config કનેક્ટેડ • " + FORM_FIELDS.length + " ખાના";
         } else if (cols.length > 0) {
-          // સીધા Entry of GR ના 1..58 કોલમ (જેમાં હેડર હોય તે બધા)
           FORM_FIELDS = cols.filter(c => c.header !== "").map(c => {
             const isDate = /તારીખ|date|dob/i.test(c.header);
             const isPhone = /મોબાઈલ|મોબાઇલ|mobile|phone|આધાર|ખાતા|pen|appar|ડાયસ/i.test(c.header);
@@ -504,7 +495,7 @@
     let html = "";
     groups.forEach((fields, secName) => {
       const active = ACTIVE_SECTION === secName ? "active" : "";
-      html += `<button class="nav-btn ${active}" onclick="selectSection('${secName.replace(/'/g, "\'")}')">
+      html += `<button class="nav-btn ${active}" onclick="selectSection('${secName.replace(/'/g, "\\'")}')">
         <span>📁 ${secName}</span>
         <span class="badge-cnt">${fields.length}</span>
       </button>`;
