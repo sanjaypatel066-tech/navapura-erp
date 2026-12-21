@@ -48,7 +48,7 @@
     /* Layout: Sidebar + Main */
     .app-wrap { display: flex; min-height: calc(100vh - 58px); }
     aside {
-      width: 260px; background: var(--navy); color: #e2e8f0; flex-shrink: 0;
+      width: 265px; background: var(--navy); color: #e2e8f0; flex-shrink: 0;
       display: flex; flex-direction: column; padding: 12px 10px;
       transition: transform 0.25s ease;
     }
@@ -61,13 +61,13 @@
     .sb-label { font-size: 0.72rem; color: #94a3b8; padding: 8px 10px 4px; text-transform: uppercase; letter-spacing: 0.5px; }
     .sb-btn {
       width: 100%; background: transparent; color: #e2e8f0; border: none; text-align: left;
-      padding: 10px 12px; border-radius: 10px; cursor: pointer; font-size: 0.92rem;
+      padding: 9px 12px; border-radius: 10px; cursor: pointer; font-size: 0.89rem;
       display: flex; align-items: center; justify-content: space-between; margin-bottom: 3px;
     }
     .sb-btn:hover { background: #1e293b; color: #fff; }
     .sb-btn.active { background: var(--accent); color: #0f172a; font-weight: 700; }
 
-    main { flex: 1; padding: 14px; max-width: 960px; margin: 0 auto; width: 100%; }
+    main { flex: 1; padding: 14px; max-width: 980px; margin: 0 auto; width: 100%; }
 
     /* Mode / Search Bar */
     .card {
@@ -96,19 +96,18 @@
     }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-dark); }
-    .btn-navy { background: var(--navy); color: #fff; }
     .btn-blue { background: var(--blue); color: #fff; }
     .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
 
     /* Form Grid */
     .sec-title {
-      font-size: 1.02rem; font-weight: 700; margin-bottom: 10px; padding-bottom: 6px;
+      font-size: 1.01rem; font-weight: 700; margin-bottom: 10px; padding-bottom: 6px;
       border-bottom: 2px solid var(--accent); display: flex; align-items: center; justify-content: space-between;
     }
     .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
     @media(min-width: 640px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
-    .field label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    @media(min-width: 900px) { .form-grid { grid-template-columns: repeat(3, 1fr); } }
+    .field label { display: block; font-size: 0.79rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
     .field input, .field select, .field textarea {
       width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--border);
       background: var(--card); color: var(--text); font-size: 0.92rem; outline: none;
@@ -117,14 +116,14 @@
     .field input[readonly] { background: rgba(100,116,139,0.12); color: var(--muted); }
 
     /* 3-Dropdown Date Lock */
-    .date-lock { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 6px; }
-    .date-preview { font-size: 0.72rem; color: var(--accent-dark); margin-top: 2px; font-weight: 600; }
+    .date-lock { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 5px; }
+    .date-preview { font-size: 0.71rem; color: var(--accent-dark); margin-top: 2px; font-weight: 600; }
 
     /* Footer Action Bar */
     .save-bar {
       position: sticky; bottom: 0; background: var(--card); border-top: 1px solid var(--border);
       padding: 10px 14px; display: flex; gap: 10px; justify-content: space-between; align-items: center;
-      border-radius: 12px 12px 0 0; box-shadow: 0 -4px 12px rgba(0,0,0,0.06); margin-top: 10px;
+      border-radius: 12px 12px 0 0; box-shadow: 0 -4px 12px rgba(0,0,0,0.06); margin-top: 10px; flex-wrap: wrap;
     }
     .toast {
       position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%);
@@ -132,9 +131,10 @@
       font-size: 0.86rem; z-index: 9999; display: none; box-shadow: 0 8px 20px rgba(0,0,0,0.3);
     }
     .badge { padding: 3px 9px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; }
-    .badge-ok { background: #dcfce7; color: #166534; }
     .badge-info { background: #dbeafe; color: #1e40af; }
-    .hint { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
+    .badge-ok { background: #dcfce7; color: #166534; }
+    .hint { font-size: 0.76rem; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+    .user-chip { font-size: 0.76rem; background: rgba(16,185,129,0.16); color: #059669; padding: 4px 10px; border-radius: 20px; font-weight: 600; }
     .loader { display: inline-block; width: 14px; height: 14px; border: 2px solid #fff; border-top-color: transparent; border-radius: 50%; animation: spin 0.7s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
   </style>
@@ -146,7 +146,7 @@
     <button class="icon-btn" onclick="toggleSidebar()" title="મેનુ">☰</button>
     <div class="hdr-title">
       <div class="main">GR વિભાગ • નવાપુરા (મ)</div>
-      <div class="sub" id="subStatus">Sheet માંથી ડાયનેમિક ફોર્મ લોડ થઈ રહ્યું છે...</div>
+      <div class="sub" id="subStatus">લોડ થઈ રહ્યું છે...</div>
     </div>
   </div>
   <div class="hdr-right">
@@ -159,11 +159,11 @@
 <div id="overlay" onclick="toggleSidebar()"></div>
 <div class="app-wrap">
   <aside id="sidebar">
-    <div class="sb-label">વિભાગો (Sheet મુજબ)</div>
+    <div class="sb-label">GR ના વિભાગો</div>
     <div id="sectionNav"></div>
     <hr style="border-color:#334155; margin:10px 4px;" />
-    <button class="sb-btn" onclick="selectSection('ALL')">📋 આખું ફોર્મ (બધા ભાગ)</button>
-    <button class="sb-btn" onclick="openConfigInfo()">⚙️ Google Sheet માંથી બદલો</button>
+    <button class="sb-btn active" id="btnAllSec" onclick="selectSection('ALL')"><span>📋 આખું ફોર્મ (બધા ભાગ)</span></button>
+    <button class="sb-btn" onclick="openConfigInfo()"><span>⚙️ Sheet માંથી હેડર બદલો</span></button>
   </aside>
 
   <main>
@@ -174,14 +174,17 @@
           <button class="seg-btn active" id="modeNew" onclick="setMode('new')">➕ નવી એન્ટ્રી</button>
           <button class="seg-btn" id="modeEdit" onclick="setMode('edit')">✏️ એડિટ એન્ટ્રી (GR નંબરથી)</button>
         </div>
-        <span class="badge badge-info" id="activeRecordBadge">નવી એન્ટ્રી મોડ</span>
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <span class="user-chip" id="userChip">👤 Admin</span>
+          <span class="badge badge-info" id="activeRecordBadge">નવી એન્ટ્રી મોડ</span>
+        </div>
       </div>
 
       <div class="search-row" id="editSearchBar" style="display:none;">
-        <input type="text" id="searchGrInput" inputmode="numeric" placeholder="GR નંબર નાખો (દા.ત. 1250)" />
+        <input type="text" id="searchGrInput" inputmode="numeric" placeholder="GR નંબર નાખો (દા.ત. 1250)" onkeydown="if(event.key==='Enter') fetchByGR()" />
         <button class="btn btn-blue" onclick="fetchByGR()">🔍 શોધો & ભરો</button>
       </div>
-      <div class="hint" id="modeHint">નવી એન્ટ્રીમાં આગામી GR નંબર આપોઆપ આવી જશે. તારીખ હંમેશા <b>DD/MM/YYYY</b> માં જ સેવ થશે.</div>
+      <div class="hint" id="modeHint">નવી એન્ટ્રીમાં આગામી GR નંબર આપોઆપ આવી જશે. તારીખ હંમેશા <b>DD/MM/YYYY</b> માં જ સુરક્ષિત રહેશે.</div>
     </div>
 
     <!-- Dynamic Form Container -->
@@ -201,38 +204,89 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  // તમારી મુખ્ય NME Web App URL (અહીં પહેલેથી જોડેલી છે)
   const API_URL = "https://script.google.com/macros/s/AKfycbw_4PXIzM-_6xn7EadTf_gc533zO7gJN6NaiUt2LDDdyQlThURQLeNCak71EG-OsInQ/exec";
 
-  // Default fallback schema (Google Sheet માં GR_Form_Config ન હોય તો પણ તરત ચાલે)
+  // પૂરું માળખું: Part-1 થી Part-5 + બાળકની બેંક (5) + વાલીની બેંક (5) + LC વિભાગ + Result_Status (Re-Exam)
   let FORM_FIELDS = [
-    { Section: "Part-1 (મૂળ ગુજરાતી વિગત)", Header: "GR_No", Label: "જી.આર. નંબર", Type: "Number", Required: "Yes", Access: "Read-Only" },
+    // Part-1: મૂળ ગુજરાતી વિગત (1-13)
+    { Section: "Part-1 (મૂળ ગુજરાતી વિગત)", Header: "GR_No", Label: "જી.આર. નંબર", Type: "Number", Required: "Yes", Access: "Edit" },
     { Section: "Part-1 (મૂળ ગુજરાતી વિગત)", Header: "Surname_Guj", Label: "અટક (ગુજરાતી)", Type: "Text", Required: "Yes", Access: "Edit" },
     { Section: "Part-1 (મૂળ ગુજરાતી વિગત)", Header: "Student_Name_Guj", Label: "વિદ્યાર્થીનું નામ", Type: "Text", Required: "Yes", Access: "Edit" },
     { Section: "Part-1 (મૂળ ગુજરાતી વિગત)", Header: "Father_Name_Guj", Label: "પિતાનું નામ", Type: "Text", Required: "No", Access: "Edit" },
+    { Section: "Part-1 (મૂળ ગુજરાતી વિગત)", Header: "GrandFather_Name_Guj", Label: "દાદાનું નામ", Type: "Text", Required: "No", Access: "Edit" },
     { Section: "Part-1 (મૂળ ગુજરાતી વિગત)", Header: "Mother_Name_Guj", Label: "માતાનું નામ", Type: "Text", Required: "No", Access: "Edit" },
-    { Section: "Part-1 (મૂળ ગુજરાતી વિગત)", Header: "DOB", Label: "જન્મ તારીખ (DD/MM/YYYY)", Type: "Date", Required: "Yes", Access: "Edit" },
-    { Section: "Part-1 (મૂળ ગુજરાતી વિગત)", Header: "Admission_Date", Label: "શાળામાં દાખલ તારીખ (DD/MM/YYYY)", Type: "Date", Required: "Yes", Access: "Edit" },
-    { Section: "Part-2 (ધોરણ & કેટેગરી)", Header: "Standard", Label: "ધોરણ", Type: "Dropdown", Options: "BV,1,2,3,4,5,6,7,8", Required: "Yes", Access: "Edit" },
-    { Section: "Part-2 (ધોરણ & કેટેગરી)", Header: "Gender", Label: "જાતિ (કુમાર/કન્યા)", Type: "Dropdown", Options: "કુમાર,કન્યા", Required: "Yes", Access: "Edit" },
-    { Section: "Part-2 (ધોરણ & કેટેગરી)", Header: "Category", Label: "કેટેગરી", Type: "Dropdown", Options: "સામાન્ય,અ.જા.,અ.જ.જા.,બક્ષીપંચ,લઘુમતિ", Required: "No", Access: "Edit" },
-    { Section: "Part-2 (ધોરણ & કેટેગરી)", Header: "Status", Label: "સ્થિતિ (છે કે નહિં?)", Type: "Dropdown", Options: "હયાત,ભૂતપૂર્વ,LC લીધું", Required: "Yes", Access: "Edit" },
-    { Section: "Part-3 (અંગ્રેજી & ઓળખ)", Header: "Student_Name_Eng", Label: "NAME (English)", Type: "Text", Required: "No", Access: "Edit" },
+    { Section: "Part-1 (મૂળ ગુજરાતી વિગત)", Header: "Subcast_Guj", Label: "પેટાજાતિ", Type: "Text", Required: "No", Access: "Edit" },
+    { Section: "Part-1 (મૂળ ગુજરાતી વિગત)", Header: "Birth_Place", Label: "જન્મભૂમિ", Type: "Text", Required: "No", Access: "Edit" },
+    { Section: "Part-1 (મૂળ ગુજરાતી વિગત)", Header: "Native_Place", Label: "વતન", Type: "Text", Required: "No", Access: "Edit" },
+    { Section: "Part-1 (મૂળ ગુજરાતી વિગત)", Header: "Village", Label: "ગામ (હાલનું સરનામું)", Type: "Text", Required: "No", Access: "Edit" },
+    { Section: "Part-1 (મૂળ ગુજરાતી વિગત)", Header: "Faliyu", Label: "ફળીયું", Type: "Text", Required: "No", Access: "Edit" },
+    { Section: "Part-1 (મૂળ ગુજરાતી વિગત)", Header: "Peta_Faliyu", Label: "પેટાફળીયું", Type: "Text", Required: "No", Access: "Edit" },
+    { Section: "Part-1 (મૂળ ગુજરાતી વિગત)", Header: "Prev_School", Label: "કઈ નિશાળમાંથી / ધોરણમાં દાખલ", Type: "Text", Required: "No", Access: "Edit" },
+
+    // Part-2: તારીખ, ધોરણ અને કેટેગરી (14-20)
+    { Section: "Part-2 (તારીખ & કેટેગરી)", Header: "DOB", Label: "જન્મ તારીખ (DD/MM/YYYY)", Type: "Date", Required: "Yes", Access: "Edit" },
+    { Section: "Part-2 (તારીખ & કેટેગરી)", Header: "Admission_Date", Label: "શાળામાં દાખલ તારીખ (DD/MM/YYYY)", Type: "Date", Required: "Yes", Access: "Edit" },
+    { Section: "Part-2 (તારીખ & કેટેગરી)", Header: "Gender", Label: "કુમાર / કન્યા", Type: "Dropdown", Options: "કુમાર,કન્યા", Required: "Yes", Access: "Edit" },
+    { Section: "Part-2 (તારીખ & કેટેગરી)", Header: "Category", Label: "કેટેગરી (જાતિ)", Type: "Dropdown", Options: "સામાન્ય,અ.જા.,અ.જ.જા.,બક્ષીપંચ,EWS", Required: "No", Access: "Edit" },
+    { Section: "Part-2 (તારીખ & કેટેગરી)", Header: "Minority", Label: "લઘુમતિ", Type: "Dropdown", Options: "ના,હા (મુસ્લિમ),હા (ખ્રિસ્તી),હા (શીખ),હા (બૌદ્ધ),હા (જૈન),હા (પારસી)", Required: "No", Access: "Edit" },
+    { Section: "Part-2 (તારીખ & કેટેગરી)", Header: "CWSN", Label: "દિવ્યાંગ (CWSN)", Type: "Dropdown", Options: "ના,હા", Required: "No", Access: "Edit" },
+    { Section: "Part-2 (તારીખ & કેટેગરી)", Header: "Standard", Label: "હાલનું ધોરણ", Type: "Dropdown", Options: "BV,1,2,3,4,5,6,7,8", Required: "Yes", Access: "Edit" },
+
+    // Part-3: અંગ્રેજી અને ઓળખ (21-31)
+    { Section: "Part-3 (અંગ્રેજી & ઓળખ)", Header: "SURNAME", Label: "SURNAME (English)", Type: "Text", Required: "No", Access: "Edit" },
+    { Section: "Part-3 (અંગ્રેજી & ઓળખ)", Header: "NAME", Label: "NAME (English)", Type: "Text", Required: "No", Access: "Edit" },
+    { Section: "Part-3 (અંગ્રેજી & ઓળખ)", Header: "FATHER_NAME", Label: "FATHER NAME", Type: "Text", Required: "No", Access: "Edit" },
+    { Section: "Part-3 (અંગ્રેજી & ઓળખ)", Header: "GRAND_FATHER_NAME", Label: "GRAND FATHER NAME", Type: "Text", Required: "No", Access: "Edit" },
+    { Section: "Part-3 (અંગ્રેજી & ઓળખ)", Header: "MOTHER_NAME", Label: "MOTHER NAME", Type: "Text", Required: "No", Access: "Edit" },
+    { Section: "Part-3 (અંગ્રેજી & ઓળખ)", Header: "SUBCAST_ENG", Label: "SUBCAST (English)", Type: "Text", Required: "No", Access: "Edit" },
     { Section: "Part-3 (અંગ્રેજી & ઓળખ)", Header: "Mobile_No", Label: "મોબાઈલ નંબર", Type: "Phone", Required: "No", Access: "Edit" },
     { Section: "Part-3 (અંગ્રેજી & ઓળખ)", Header: "Aadhaar_No", Label: "આધારકાર્ડ નંબર", Type: "Text", Required: "No", Access: "Edit" },
-    { Section: "Part-3 (અંગ્રેજી & ઓળખ)", Header: "PEN_No", Label: "PEN NUMBER", Type: "Text", Required: "No", Access: "Edit" },
-    { Section: "Part-3 (અંગ્રેજી & ઓળખ)", Header: "APAAR_No", Label: "APAAR NUMBER", Type: "Text", Required: "No", Access: "Edit" },
-    { Section: "Part-4 (બેંક ડીટેલ)", Header: "Bank_Holder", Label: "ખાતાધારકનું નામ", Type: "Text", Required: "No", Access: "Edit" },
-    { Section: "Part-4 (બેંક ડીટેલ)", Header: "Account_No", Label: "બેંક ખાતા નંબર", Type: "Text", Required: "No", Access: "Edit" },
-    { Section: "Part-4 (બેંક ડીટેલ)", Header: "IFSC", Label: "IFSC Code", Type: "Text", Required: "No", Access: "Edit" },
-    { Section: "Part-5 (LC વિભાગ)", Header: "LC_No", Label: "LC નંબર", Type: "Text", Required: "No", Access: "Edit" },
-    { Section: "Part-5 (LC વિભાગ)", Header: "LC_Date", Label: "LC આપ્યાની તારીખ (DD/MM/YYYY)", Type: "Date", Required: "No", Access: "Edit" },
-    { Section: "Part-5 (LC વિભાગ)", Header: "LC_Reason", Label: "શાળા છોડવાનું કારણ", Type: "Text", Required: "No", Access: "Edit" }
+    { Section: "Part-3 (અંગ્રેજી & ઓળખ)", Header: "NAME_AS_PER_AADHAR", Label: "NAME AS PER AADHAR", Type: "Text", Required: "No", Access: "Edit" },
+    { Section: "Part-3 (અંગ્રેજી & ઓળખ)", Header: "Ration_Card_No", Label: "રેશનકાર્ડ નંબર", Type: "Text", Required: "No", Access: "Edit" },
+    { Section: "Part-3 (અંગ્રેજી & ઓળખ)", Header: "Ration_Type", Label: "APL / BPL / Antyoday", Type: "Dropdown", Options: "APL,BPL,Antyoday,નથી", Required: "No", Access: "Edit" },
+
+    // Part-4A: બાળકની બેંક ડીટેલ (અલગ 5 ખાના)
+    { Section: "Part-4A (બાળકની બેંક ડીટેલ)", Header: "Student_Bank_Holder", Label: "બાળકનું બેંક મુજબ નામ", Type: "Text", Required: "No", Access: "Edit" },
+    { Section: "Part-4A (બાળકની બેંક ડીટેલ)", Header: "Student_Account_No", Label: "બાળકનો ખાતા નંબર", Type: "Text", Required: "No", Access: "Edit" },
+    { Section: "Part-4A (બાળકની બેંક ડીટેલ)", Header: "Student_IFSC", Label: "બાળકની બેંક IFSC", Type: "Text", Required: "No", Access: "Edit" },
+    { Section: "Part-4A (બાળકની બેંક ડીટેલ)", Header: "Student_Bank_Name", Label: "બાળકની બેંકનું નામ", Type: "Text", Required: "No", Access: "Edit" },
+    { Section: "Part-4A (બાળકની બેંક ડીટેલ)", Header: "Student_Bank_Branch", Label: "બાળકની બેંક શાખા", Type: "Text", Required: "No", Access: "Edit" },
+
+    // Part-4B: વાલીની બેંક ડીટેલ (અલગ 5 ખાના)
+    { Section: "Part-4B (વાલીની બેંક ડીટેલ)", Header: "Parent_Bank_Holder", Label: "વાલીનું બેંક મુજબ નામ", Type: "Text", Required: "No", Access: "Edit" },
+    { Section: "Part-4B (વાલીની બેંક ડીટેલ)", Header: "Parent_Account_No", Label: "વાલીનો ખાતા નંબર", Type: "Text", Required: "No", Access: "Edit" },
+    { Section: "Part-4B (વાલીની બેંક ડીટેલ)", Header: "Parent_IFSC", Label: "વાલીની બેંક IFSC", Type: "Text", Required: "No", Access: "Edit" },
+    { Section: "Part-4B (વાલીની બેંક ડીટેલ)", Header: "Parent_Bank_Name", Label: "વાલીની બેંકનું નામ", Type: "Text", Required: "No", Access: "Edit" },
+    { Section: "Part-4B (વાલીની બેંક ડીટેલ)", Header: "Parent_Bank_Branch", Label: "વાલીની બેંક શાખા", Type: "Text", Required: "No", Access: "Edit" },
+
+    // Part-5: સરકારી ID & વર્ષ/પરિણામ સ્થિતિ
+    { Section: "Part-5 (સરકારી ID & સ્થિતિ)", Header: "DISE_UID", Label: "ડાયસ નંબર (UID)", Type: "Text", Required: "No", Access: "Edit" },
+    { Section: "Part-5 (સરકારી ID & સ્થિતિ)", Header: "PEN_NUMBER", Label: "PEN NUMBER", Type: "Text", Required: "No", Access: "Edit" },
+    { Section: "Part-5 (સરકારી ID & સ્થિતિ)", Header: "APAAR_NUMBER", Label: "APAAR NUMBER", Type: "Text", Required: "No", Access: "Edit" },
+    { Section: "Part-5 (સરકારી ID & સ્થિતિ)", Header: "Academic_Year", Label: "શૈક્ષણિક વર્ષ", Type: "Dropdown", Options: "2024-25,2025-26,2026-27,2027-28", Required: "No", Access: "Edit" },
+    { Section: "Part-5 (સરકારી ID & સ્થિતિ)", Header: "Result_Status", Label: "પરિણામ સ્થિતિ (Re-Exam)", Type: "Dropdown", Options: "Pass (પાસ),Re-Exam (પુનઃપરીક્ષા બાકી),Re-Exam Pass (પુનઃપરીક્ષામાં પાસ),Fail / Repeat (નાપાસ)", Required: "No", Access: "Edit" },
+    { Section: "Part-5 (સરકારી ID & સ્થિતિ)", Header: "Status", Label: "છે કે નહિં? (સ્થિતિ)", Type: "Dropdown", Options: "હયાત,ભૂતપૂર્વ,LC લીધું", Required: "Yes", Access: "Edit" },
+
+    // Part-6: LC વિભાગ
+    { Section: "Part-6 (LC વિભાગ)", Header: "LC_No", Label: "LC નંબર", Type: "Text", Required: "No", Access: "Edit" },
+    { Section: "Part-6 (LC વિભાગ)", Header: "LC_Date", Label: "LC આપ્યાની તારીખ (DD/MM/YYYY)", Type: "Date", Required: "No", Access: "Edit" },
+    { Section: "Part-6 (LC વિભાગ)", Header: "LC_Last_Std", Label: "છેલ્લે અભ્યાસ કરેલું ધોરણ", Type: "Text", Required: "No", Access: "Edit" },
+    { Section: "Part-6 (LC વિભાગ)", Header: "LC_Progress", Label: "પ્રગતિ અને વર્તણૂક", Type: "Text", Required: "No", Access: "Edit" },
+    { Section: "Part-6 (LC વિભાગ)", Header: "LC_Reason", Label: "શાળા છોડવાનું કારણ", Type: "Text", Required: "No", Access: "Edit" },
+    { Section: "Part-6 (LC વિભાગ)", Header: "LC_Remark", Label: "નોંધ (Remark)", Type: "Text", Required: "No", Access: "Edit" }
   ];
 
-  let CURRENT_MODE = "new"; // 'new' or 'edit'
+  let CURRENT_MODE = "new";
   let ACTIVE_SECTION = "ALL";
   let FORM_VALUES = {};
+
+  function getActiveUser() {
+    try {
+      return localStorage.getItem("nme_user") || localStorage.getItem("activeUser") || "Admin/Principal";
+    } catch (e) {
+      return "Admin/Principal";
+    }
+  }
 
   function showToast(msg) {
     const t = document.getElementById("toast");
@@ -248,7 +302,6 @@
 
   function pad2(n) { return String(n).padStart(2, "0"); }
 
-  // તારીખ હંમેશા DD/MM/YYYY માં જ સાચવે છે (મોબાઈલના locale પર આધાર રાખતું નથી)
   function parseDDMMYYYY(val) {
     if (!val) return { d: "", m: "", y: "" };
     const s = String(val).trim().replace(/^'/, "");
@@ -265,8 +318,9 @@
     document.getElementById("modeEdit").classList.toggle("active", mode === "edit");
     document.getElementById("editSearchBar").style.display = mode === "edit" ? "flex" : "none";
     document.getElementById("activeRecordBadge").textContent = mode === "new" ? "નવી એન્ટ્રી મોડ" : "એડિટ મોડ";
+    document.getElementById("activeRecordBadge").className = mode === "new" ? "badge badge-info" : "badge badge-ok";
     document.getElementById("modeHint").innerHTML = mode === "new"
-      ? "નવી એન્ટ્રીમાં આગામી GR નંબર આપોઆપ આવી જશે. તારીખ હંમેશા <b>DD/MM/YYYY</b> માં જ સેવ થશે."
+      ? "નવી એન્ટ્રીમાં આગામી GR નંબર આપોઆપ આવી જશે. તારીખ હંમેશા <b>DD/MM/YYYY</b> માં જ સુરક્ષિત રહેશે."
       : "ઉપર GR નંબર નાખીને <b>શોધો & ભરો</b> દબાવો — જૂની બધી માહિતી આપોઆપ ભરાઈ જશે.";
     if (mode === "new") {
       FORM_VALUES = {};
@@ -277,6 +331,7 @@
 
   function selectSection(sec) {
     ACTIVE_SECTION = sec;
+    document.getElementById("btnAllSec").classList.toggle("active", sec === "ALL");
     document.querySelectorAll("#sectionNav .sb-btn").forEach(b => {
       b.classList.toggle("active", b.dataset.sec === sec);
     });
@@ -354,7 +409,7 @@
       if (!fields.length) return;
       const card = document.createElement("div");
       card.className = "card";
-      let html = `<div class="sec-title"><span>${sec}</span><span style="font-size:0.76rem; color:var(--muted);">${fields.length} ખાના</span></div>`;
+      let html = `<div class="sec-title"><span>${sec}</span><span style="font-size:0.75rem; color:var(--muted);">${fields.length} ખાના</span></div>`;
       html += `<div class="form-grid">`;
       fields.forEach(f => {
         const val = FORM_VALUES[f.Header] ?? "";
@@ -394,6 +449,7 @@
   }
 
   async function loadConfig() {
+    document.getElementById("userChip").textContent = "👤 " + getActiveUser();
     document.getElementById("subStatus").textContent = "Sheet માંથી હેડર અને ભાગો લોડ થાય છે...";
     try {
       const res = await apiGet({ action: "grConfig" });
@@ -401,10 +457,10 @@
         FORM_FIELDS = res.fields;
         document.getElementById("subStatus").textContent = "Sheet કનેક્ટેડ • " + FORM_FIELDS.length + " ખાના";
       } else {
-        document.getElementById("subStatus").textContent = "ડિફોલ્ટ માળખું ચાલુ (Sheet માંથી અપડેટ કરી શકાય)";
+        document.getElementById("subStatus").textContent = "પૂરું GR માળખું ચાલુ • " + FORM_FIELDS.length + " ખાના";
       }
     } catch (e) {
-      document.getElementById("subStatus").textContent = "ઓફલાઈન/ડિફોલ્ટ માળખું ચાલુ";
+      document.getElementById("subStatus").textContent = "ઓફલાઈન/પૂરું માળખું ચાલુ • " + FORM_FIELDS.length + " ખાના";
     }
     renderSidebar();
     if (CURRENT_MODE === "new") fetchNextGR();
@@ -431,14 +487,17 @@
       if (res.ok && res.record) {
         FORM_VALUES = res.record;
         document.getElementById("activeRecordBadge").textContent = "એડિટ: GR #" + gr;
-        document.getElementById("saveInfo").textContent = "જૂની માહિતી લોડ થઈ ✓";
+        const meta = [];
+        if (res.record.Entered_By) meta.push("એન્ટ્રી: " + res.record.Entered_By);
+        if (res.record.Updated_At) meta.push("સમય: " + res.record.Updated_At);
+        document.getElementById("saveInfo").textContent = meta.length ? meta.join(" | ") : "જૂની માહિતી લોડ થઈ ✓";
         renderForm();
         showToast("GR #" + gr + " ની માહિતી ભરાઈ ગઈ ✓");
       } else {
         showToast(res.error || "આ GR નંબર મળ્યો નથી.");
       }
     } catch (e) {
-      showToast("ડેટા લાવવામાં ભૂલ આવી.");
+      showToast("ડેટા લાવવામાં ભૂલ આવી. Deploy/New version ચેક કરો.");
     }
   }
 
@@ -449,15 +508,19 @@
     btn.disabled = true;
     btn.innerHTML = '<span class="loader"></span> સેવ થાય છે...';
     try {
-      // દરેક તારીખ DD/MM/YYYY ટેક્સ્ટ તરીકે જ મોકલાય છે (અંદર ' લગાવીને Google Sheet માં ઓટો-ફોર્મેટ અટકાવવા)
       const payloadData = { ...FORM_VALUES };
       FORM_FIELDS.filter(f => f.Type === "Date").forEach(f => {
         if (payloadData[f.Header]) payloadData[f.Header] = String(payloadData[f.Header]).replace(/^'/, "");
       });
-      const res = await apiPost({ action: "saveGR", mode: CURRENT_MODE, record: payloadData });
+      const res = await apiPost({
+        action: "saveGR",
+        mode: CURRENT_MODE,
+        enteredBy: getActiveUser(),
+        record: payloadData
+      });
       if (res.ok) {
         showToast(res.message || "GR ડેટા સુરક્ષિત રીતે સેવ થઈ ગયો ✓");
-        document.getElementById("saveInfo").textContent = "છેલ્લે સેવ: GR #" + grNo;
+        document.getElementById("saveInfo").textContent = "છેલ્લે સેવ: GR #" + grNo + " (" + getActiveUser() + ")";
         if (CURRENT_MODE === "new") {
           FORM_VALUES = {};
           fetchNextGR();
@@ -477,6 +540,7 @@
     FORM_VALUES = {};
     if (CURRENT_MODE === "new") fetchNextGR();
     renderForm();
+    document.getElementById("saveInfo").textContent = "તૈયાર";
     showToast("ફોર્મ રીસેટ થઈ ગયું.");
   }
 
