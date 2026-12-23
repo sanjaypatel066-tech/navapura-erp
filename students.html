@@ -52,7 +52,7 @@
     .topbar {
       background: var(--sidebar);
       color: #fff;
-      padding: 10px 16px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -61,7 +61,7 @@
       z-index: 60;
       box-shadow: 0 4px 14px rgba(0,0,0,0.22);
     }
-    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .topbar-left { display: flex; align-items: center; gap: 10px; }
     .menu-btn {
       background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
       color: #fff; border-radius: 10px; width: 38px; height: 38px;
@@ -74,9 +74,9 @@
       display: flex; align-items: center; justify-content: center;
       font-weight: 800; font-size: 14px; box-shadow: 0 2px 8px rgba(13,148,136,0.4);
     }
-    .brand h1 { font-size: 16px; font-weight: 700; line-height: 1.15; }
+    .brand h1 { font-size: 15.5px; font-weight: 700; line-height: 1.15; }
     .brand p { font-size: 11px; color: #94a3b8; }
-    .topbar-actions { display: flex; gap: 8px; }
+    .topbar-actions { display: flex; gap: 6px; }
     .icon-btn {
       background: rgba(255,255,255,0.09); color: #fff;
       border: 1px solid rgba(255,255,255,0.15); border-radius: 10px;
@@ -84,7 +84,7 @@
       display: flex; align-items: center; justify-content: center; text-decoration: none;
       transition: 0.2s;
     }
-    .icon-btn:hover { background: rgba(255,255,255,0.18); transform: translateY(-1px); }
+    .icon-btn:hover { background: rgba(255,255,255,0.18); }
 
     /* Layout & Sidebar */
     .layout { display: flex; flex: 1; min-height: 0; }
@@ -116,11 +116,12 @@
 
     /* Main Content */
     .main {
-      flex: 1; padding: 16px; max-width: 1180px;
-      margin: 0 auto; width: 100%; padding-bottom: 100px;
+      flex: 1; padding: 14px; max-width: 1180px;
+      margin: 0 auto; width: 100%; padding-bottom: 96px;
     }
 
-    /* Hero Welcome Banner */
+    /* HOME VIEW (Shown ONLY on start or when clicking Back) */
+    #homeView { display: block; }
     .hero-banner {
       background: var(--hero-grad);
       color: #fff;
@@ -128,75 +129,87 @@
       padding: 20px 22px;
       margin-bottom: 16px;
       box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
       position: relative;
       overflow: hidden;
     }
     .hero-banner::after {
       content: ""; position: absolute; right: -40px; top: -40px;
-      width: 160px; height: 160px; border-radius: 50%;
+      width: 150px; height: 150px; border-radius: 50%;
       background: rgba(255,255,255,0.08);
     }
-    .hero-left h2 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
-    .hero-left p { font-size: 13px; color: #ccfbf1; opacity: 0.95; }
-    .hero-badges { display: flex; gap: 8px; flex-wrap: wrap; z-index: 1; }
+    .hero-banner h2 { font-size: 19px; font-weight: 800; margin-bottom: 4px; }
+    .hero-banner p { font-size: 13px; color: #ccfbf1; opacity: 0.95; }
     .hero-chip {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 12px;
       background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.22);
-      backdrop-filter: blur(6px); padding: 6px 12px; border-radius: 99px;
-      font-size: 12.5px; font-weight: 600; display: flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 99px; font-size: 12.5px; font-weight: 600;
     }
 
-    /* Mode Selector Cards */
+    /* 3 Big Mode Cards on Home Screen */
     .mode-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
     }
     .mode-card {
       background: var(--surface); border: 2px solid var(--border);
-      border-radius: var(--radius); padding: 14px 16px; cursor: pointer;
-      display: flex; align-items: center; gap: 12px; transition: 0.2s;
+      border-radius: var(--radius); padding: 18px 16px; cursor: pointer;
+      display: flex; align-items: center; gap: 14px; transition: 0.2s;
       box-shadow: var(--shadow); text-align: left; font-family: inherit;
     }
     .mode-card:hover { transform: translateY(-2px); border-color: #94a3b8; }
-    .mode-card.active.new-mode { border-color: #0d9488; background: linear-gradient(135deg, rgba(13,148,136,0.08), rgba(15,118,110,0.03)); }
-    .mode-card.active.edit-mode { border-color: #2563eb; background: linear-gradient(135deg, rgba(37,99,235,0.08), rgba(29,78,216,0.03)); }
-    .mode-card.active.bulk-mode { border-color: #7c3aed; background: linear-gradient(135deg, rgba(124,58,237,0.08), rgba(109,40,217,0.03)); }
     .mode-icon {
-      width: 44px; height: 44px; border-radius: 12px; color: #fff;
-      display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
+      width: 50px; height: 50px; border-radius: 14px; color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;
     }
     .mode-card.new-mode .mode-icon { background: var(--primary-grad); }
     .mode-card.edit-mode .mode-icon { background: var(--accent-grad); }
     .mode-card.bulk-mode .mode-icon { background: var(--purple-grad); }
-    .mode-info b { display: block; font-size: 15px; color: var(--text); }
-    .mode-info small { font-size: 12px; color: var(--muted); }
+    .mode-info b { display: block; font-size: 16px; color: var(--text); }
+    .mode-info small { font-size: 12.5px; color: var(--muted); }
+
+    /* WORKSPACE VIEW (Shown when a mode is selected - Hides Home!) */
+    #workView { display: none; }
+    .work-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 12px; flex-wrap: wrap;
+    }
+    .back-btn {
+      background: var(--surface); border: 1.5px solid var(--border);
+      color: var(--text); padding: 8px 14px; border-radius: 10px;
+      font-family: inherit; font-size: 14px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: var(--shadow);
+    }
+    .back-btn:hover { background: var(--surface-soft); }
+    .active-mode-pill {
+      padding: 6px 14px; border-radius: 99px; font-size: 13px; font-weight: 700;
+      color: #fff; background: var(--primary-grad);
+    }
+    .active-mode-pill.edit { background: var(--accent-grad); }
+    .active-mode-pill.bulk { background: var(--purple-grad); }
 
     /* Cards & Forms */
     .card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 18px; margin-bottom: 16px;
+      border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
       box-shadow: var(--shadow);
     }
     .section-head {
       display: flex; justify-content: space-between; align-items: center;
-      border-bottom: 2px solid var(--border); padding-bottom: 10px; margin-bottom: 16px;
+      border-bottom: 2px solid var(--border); padding-bottom: 8px; margin-bottom: 14px;
     }
     .section-head h2 {
-      font-size: 16px; font-weight: 800; color: var(--text);
-      display: flex; align-items: center; gap: 8px;
+      font-size: 15.5px; font-weight: 800; color: var(--text);
+      display: flex; align-items: center; gap: 6px;
     }
     .section-head .sec-pill {
-      font-size: 12px; font-weight: 700; color: var(--primary);
+      font-size: 11.5px; font-weight: 700; color: var(--primary);
       background: rgba(13,148,136,0.12); padding: 3px 10px; border-radius: 99px;
     }
 
-    .search-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .search-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .search-row input, .search-row select {
-      flex: 1; min-width: 150px; padding: 11px 14px; border: 1.5px solid var(--border);
-      border-radius: 12px; font-size: 15px; font-family: inherit;
+      flex: 1; min-width: 140px; padding: 10px 12px; border: 1.5px solid var(--border);
+      border-radius: 10px; font-size: 15px; font-family: inherit;
       background: var(--surface-soft); color: var(--text);
     }
     .search-row input:focus, .search-row select:focus {
@@ -204,29 +217,28 @@
     }
 
     .btn {
-      padding: 11px 18px; border-radius: 12px; border: none;
+      padding: 10px 16px; border-radius: 10px; border: none;
       font-family: inherit; font-size: 14px; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       transition: 0.2s;
     }
-    .btn:hover { transform: translateY(-1px); }
     .btn-primary { background: var(--primary-grad); color: #fff; box-shadow: 0 4px 12px rgba(13,148,136,0.3); }
     .btn-accent { background: var(--accent-grad); color: #fff; box-shadow: 0 4px 12px rgba(37,99,235,0.28); }
     .btn-purple { background: var(--purple-grad); color: #fff; box-shadow: 0 4px 12px rgba(124,58,237,0.28); }
     .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text); }
 
     .form-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
     }
-    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
     .field label {
-      font-size: 13px; font-weight: 700; color: var(--text); opacity: 0.9;
+      font-size: 13px; font-weight: 700; color: var(--text); opacity: 0.92;
     }
     .req { color: var(--danger); margin-left: 3px; }
     .field input, .field select {
       width: 100%; padding: 10px 12px; border: 1.5px solid var(--border);
       border-radius: 10px; font-family: inherit; font-size: 14.5px;
-      background: var(--surface-soft); color: var(--text); transition: 0.15s;
+      background: var(--surface-soft); color: var(--text);
     }
     .field input:focus, .field select:focus {
       outline: none; border-color: var(--primary); background: var(--surface);
@@ -240,7 +252,7 @@
 
     /* Bulk Column Picker & Table */
     .col-picker {
-      display: flex; flex-wrap: wrap; gap: 8px; max-height: 155px; overflow-y: auto;
+      display: flex; flex-wrap: wrap; gap: 8px; max-height: 150px; overflow-y: auto;
       padding: 10px; border: 1.5px dashed var(--border); border-radius: 12px;
       background: var(--surface-soft); margin: 12px 0;
     }
@@ -255,20 +267,20 @@
     th { background: var(--sidebar); color: #fff; font-weight: 700; position: sticky; top: 0; z-index: 5; }
     .sticky-1 { position: sticky; left: 0; background: var(--surface-soft); z-index: 4; font-weight: 700; }
 
-    /* Footer */
+    /* Footer (Only shown in workView) */
     .footer-bar {
       position: fixed; bottom: 0; left: 0; right: 0;
       background: var(--surface); border-top: 1px solid var(--border);
-      padding: 10px 18px; display: flex; justify-content: space-between;
+      padding: 10px 16px; display: none; justify-content: space-between;
       align-items: center; z-index: 50; box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
     }
     .save-info { font-size: 13px; font-weight: 600; color: var(--muted); }
-    .footer-actions { display: flex; gap: 10px; }
+    .footer-actions { display: flex; gap: 8px; }
 
     /* Toast */
     .toast {
       position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%);
-      background: #0f172a; color: #fff; padding: 11px 22px;
+      background: #0f172a; color: #fff; padding: 10px 20px;
       border-radius: 99px; font-size: 13.5px; font-weight: 600;
       opacity: 0; pointer-events: none; transition: 0.25s; z-index: 120;
       box-shadow: 0 6px 20px rgba(0,0,0,0.3); max-width: 92%; text-align: center;
@@ -282,9 +294,7 @@
     @media (max-width: 640px) {
       .sidebar { position: fixed; top: 58px; bottom: 0; left: 0; z-index: 70; }
       .form-grid { grid-template-columns: 1fr; }
-      .hero-banner { padding: 16px; }
-      .footer-bar { flex-direction: column; gap: 8px; align-items: stretch; }
-      .footer-actions { justify-content: flex-end; }
+      .hero-banner { padding: 18px; }
     }
   </style>
 </head>
@@ -311,99 +321,100 @@
 
   <div class="layout">
     <!-- Sidebar -->
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar hidden" id="sidebar">
       <div class="sidebar-title">GR ના વિભાગો (નાના ભાગ)</div>
       <div id="sectionNav"></div>
     </aside>
 
     <!-- Main Area -->
     <main class="main">
-      <!-- Attractive Hero Welcome Banner -->
-      <div class="hero-banner">
-        <div class="hero-left">
+
+      <!-- 1. HOME VIEW (Banner + 3 Mode Cards - Auto Hides when entering a mode!) -->
+      <div id="homeView">
+        <div class="hero-banner">
           <h2>📚 જનરલ રજિસ્ટર (GR) સ્માર્ટ મેનેજમેન્ટ</h2>
           <p>એક જ જગ્યાએથી નવી એન્ટ્રી, GR નંબરથી સુધારો અને બલ્ક અપડેટ — ઝડપી અને સુરક્ષિત</p>
+          <span class="hero-chip" id="totalFieldsChip">લોડ થઈ રહ્યું છે...</span>
         </div>
-        <div class="hero-badges">
-          <span class="hero-chip" id="userChip">👤 Principal/Admin</span>
-          <span class="hero-chip" id="activeRecordBadge">✨ નવો મોડ</span>
-          <span class="hero-chip" id="totalFieldsChip">0 ખાના</span>
-        </div>
-      </div>
 
-      <!-- 3 Attractive Mode Cards -->
-      <div class="mode-grid">
-        <button class="mode-card new-mode active" id="tabNew" onclick="setMode('new')">
-          <div class="mode-icon">➕</div>
-          <div class="mode-info">
-            <b>નવી એન્ટ્રી</b>
-            <small>નવા બાળકની વિભાગવાર એન્ટ્રી</small>
-          </div>
-        </button>
-        <button class="mode-card edit-mode" id="tabEdit" onclick="setMode('edit')">
-          <div class="mode-icon">✏️</div>
-          <div class="mode-info">
-            <b>એડિટ એન્ટ્રી (GR થી)</b>
-            <small>GR નંબર નાખી સુધારો કરો</small>
-          </div>
-        </button>
-        <button class="mode-card bulk-mode" id="tabBulk" onclick="setMode('bulk')">
-          <div class="mode-icon">📊</div>
-          <div class="mode-info">
-            <b>બલ્ક એન્ટ્રી (એકસાથે)</b>
-            <small>ધોરણ મુજબ કોલમ અપડેટ કરો</small>
-          </div>
-        </button>
-      </div>
-
-      <!-- Search Card for Single Edit -->
-      <div class="card" id="searchBarCard" style="display:none;">
-        <div class="search-row">
-          <input type="text" id="searchGrInput" inputmode="numeric" placeholder="GR નંબર લખો (દા.ત. 2008)" onkeydown="if(event.key==='Enter') fetchByGR()" />
-          <button class="btn btn-accent" onclick="fetchByGR()">🔍 શોધો & ભરો</button>
+        <div class="mode-grid">
+          <button class="mode-card new-mode" onclick="openMode('new')">
+            <div class="mode-icon">➕</div>
+            <div class="mode-info">
+              <b>નવી એન્ટ્રી</b>
+              <small>નવા બાળકની વિભાગવાર એન્ટ્રી</small>
+            </div>
+          </button>
+          <button class="mode-card edit-mode" onclick="openMode('edit')">
+            <div class="mode-icon">✏️</div>
+            <div class="mode-info">
+              <b>એડિટ એન્ટ્રી (GR થી)</b>
+              <small>GR નંબર નાખી સુધારો કરો</small>
+            </div>
+          </button>
+          <button class="mode-card bulk-mode" onclick="openMode('bulk')">
+            <div class="mode-icon">📊</div>
+            <div class="mode-info">
+              <b>બલ્ક એન્ટ્રી (એકસાથે)</b>
+              <small>ધોરણ મુજબ કોલમ અપડેટ કરો</small>
+            </div>
+          </button>
         </div>
       </div>
 
-      <!-- Entry / Edit Form Container -->
-      <div id="formContainer">
-        <div class="card" style="text-align:center; color:var(--muted); padding:36px;">
-          ✨ ફોર્મ તૈયાર થઈ રહ્યું છે...
+      <!-- 2. WORKSPACE VIEW (Clean full-screen form/table with Back button!) -->
+      <div id="workView">
+        <div class="work-topbar">
+          <button class="back-btn" onclick="goHome()">← મુખ્ય મેનુ</button>
+          <span class="active-mode-pill" id="activeModePill">✨ નવી એન્ટ્રી</span>
         </div>
-      </div>
 
-      <!-- Bulk Entry Container -->
-      <div id="bulkContainer" style="display:none;">
-        <div class="card">
-          <div class="section-head">
-            <h2>📊 બલ્ક એન્ટ્રી (ફિલ્ટર + કોલમ પસંદગી)</h2>
-            <span class="sec-pill">એકસાથે સુધારો</span>
-          </div>
+        <!-- Search Card for Single Edit -->
+        <div class="card" id="searchBarCard" style="display:none;">
           <div class="search-row">
-            <select id="bulkActive">
-              <option value="1">હયાત (1)</option>
-              <option value="0">ભૂતપૂર્વ (0)</option>
-              <option value="">બધા</option>
-            </select>
-            <input type="text" id="bulkStd" placeholder="ધોરણ (ખાલી = બધા)" />
-            <select id="bulkGender">
-              <option value="">જાતિ (બધા)</option>
-              <option value="1">કુમાર (1)</option>
-              <option value="2">કન્યા (2)</option>
-            </select>
-            <button class="btn btn-purple" onclick="loadBulkData()">📥 ડેટા લાવો</button>
+            <input type="text" id="searchGrInput" inputmode="numeric" placeholder="GR નંબર લખો (દા.ત. 2008)" onkeydown="if(event.key==='Enter') fetchByGR()" />
+            <button class="btn btn-accent" onclick="fetchByGR()">🔍 શોધો & ભરો</button>
           </div>
-          <div style="font-size:12.5px; color:var(--muted); margin-top:10px;">જે કોલમ એકસાથે સુધારવા હોય તેને ટીક (✓) કરો:</div>
-          <div id="bulkColPicker" class="col-picker"></div>
-          <div id="bulkTableWrap" class="table-wrap">
-            <div style="padding:20px; text-align:center; color:var(--muted);">કોલમ પસંદ કરીને "ડેટા લાવો" દબાવો.</div>
+        </div>
+
+        <!-- Entry / Edit Form Container -->
+        <div id="formContainer"></div>
+
+        <!-- Bulk Entry Container -->
+        <div id="bulkContainer" style="display:none;">
+          <div class="card">
+            <div class="section-head">
+              <h2>📊 બલ્ક એન્ટ્રી (ફિલ્ટર + કોલમ પસંદગી)</h2>
+              <span class="sec-pill">એકસાથે સુધારો</span>
+            </div>
+            <div class="search-row">
+              <select id="bulkActive">
+                <option value="1">હયાત (1)</option>
+                <option value="0">ભૂતપૂર્વ (0)</option>
+                <option value="">બધા</option>
+              </select>
+              <input type="text" id="bulkStd" placeholder="ધોરણ (ખાલી = બધા)" />
+              <select id="bulkGender">
+                <option value="">જાતિ (બધા)</option>
+                <option value="1">કુમાર (1)</option>
+                <option value="2">કન્યા (2)</option>
+              </select>
+              <button class="btn btn-purple" onclick="loadBulkData()">📥 ડેટા લાવો</button>
+            </div>
+            <div style="font-size:12.5px; color:var(--muted); margin-top:10px;">જે કોલમ એકસાથે સુધારવા હોય તેને ટીક (✓) કરો:</div>
+            <div id="bulkColPicker" class="col-picker"></div>
+            <div id="bulkTableWrap" class="table-wrap">
+              <div style="padding:20px; text-align:center; color:var(--muted);">કોલમ પસંદ કરીને "ડેટા લાવો" દબાવો.</div>
+            </div>
           </div>
         </div>
       </div>
+
     </main>
   </div>
 
-  <!-- Footer -->
-  <footer class="footer-bar">
+  <!-- Footer (Only visible inside a mode) -->
+  <footer class="footer-bar" id="footerBar">
     <div class="save-info" id="saveInfo">તૈયાર</div>
     <div class="footer-actions">
       <button class="btn btn-outline" onclick="resetForm()">↺ રીસેટ</button>
@@ -416,7 +427,7 @@
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbw_4PXIzM-_6xn7EadTf_gc533zO7gJN6NaiUt2LDDdyQlThURQLeNCak71EG-OsInQ/exec";
 
-  let CURRENT_MODE = "new";
+  let CURRENT_MODE = "";
   let ACTIVE_SECTION = "__ALL__";
   let FORM_FIELDS = [];
   let DROPDOWNS = {};
@@ -473,29 +484,45 @@
     return await res.json();
   }
 
-  function setMode(mode) {
+  // Open a Mode (Hides Home Banner & 3 Mode Cards so full screen is free!)
+  function openMode(mode) {
     CURRENT_MODE = mode;
-    document.getElementById("tabNew").classList.toggle("active", mode === "new");
-    document.getElementById("tabEdit").classList.toggle("active", mode === "edit");
-    document.getElementById("tabBulk").classList.toggle("active", mode === "bulk");
+    document.getElementById("homeView").style.display = "none";
+    document.getElementById("workView").style.display = "block";
+    document.getElementById("footerBar").style.display = "flex";
+    window.scrollTo({ top: 0, behavior: "smooth" });
 
+    const pill = document.getElementById("activeModePill");
     document.getElementById("searchBarCard").style.display = mode === "edit" ? "block" : "none";
     document.getElementById("formContainer").style.display = (mode === "new" || mode === "edit") ? "block" : "none";
     document.getElementById("bulkContainer").style.display = mode === "bulk" ? "block" : "none";
 
     if (mode === "new") {
       FORM_VALUES = {};
-      document.getElementById("activeRecordBadge").textContent = "✨ નવો મોડ";
+      pill.textContent = "➕ નવી એન્ટ્રી";
+      pill.className = "active-mode-pill";
       document.getElementById("saveInfo").textContent = "નવી એન્ટ્રી માટે તૈયાર";
       fetchNextGR();
     } else if (mode === "edit") {
-      document.getElementById("activeRecordBadge").textContent = "✏️ એડિટ મોડ";
+      pill.textContent = "✏️ એડિટ એન્ટ્રી";
+      pill.className = "active-mode-pill edit";
       document.getElementById("saveInfo").textContent = "GR નંબરથી શોધો";
       renderForm();
     } else {
-      document.getElementById("activeRecordBadge").textContent = "📊 બલ્ક મોડ";
+      pill.textContent = "📊 બલ્ક એન્ટ્રી";
+      pill.className = "active-mode-pill bulk";
       document.getElementById("saveInfo").textContent = "ફિલ્ટર & કોલમ પસંદ કરો";
     }
+  }
+
+  // Go Back to Home Menu (Shows Banner & 3 Mode Cards again)
+  function goHome() {
+    CURRENT_MODE = "";
+    document.getElementById("workView").style.display = "none";
+    document.getElementById("footerBar").style.display = "none";
+    document.getElementById("homeView").style.display = "block";
+    document.getElementById("sidebar").classList.add("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function resetForm() {
@@ -513,9 +540,7 @@
     showToast("ફોર્મ ખાલી કરી દીધું");
   }
 
-  // Load Config (Handles BOTH old & new GR.gs responses - ZERO 'undefined'!)
   async function loadConfig() {
-    document.getElementById("userChip").textContent = "👤 " + getActiveUser();
     document.getElementById("subStatus").textContent = "Entry of GR ના હેડર લોડ થાય છે...";
     try {
       const res = await apiGet({ action: "grConfig" });
@@ -548,11 +573,10 @@
       }).filter(f => f.Header);
 
       document.getElementById("subStatus").textContent = (res.sheetName || "Entry of GR") + " કનેક્ટેડ • " + FORM_FIELDS.length + " ખાના";
-      document.getElementById("totalFieldsChip").textContent = FORM_FIELDS.length + " ખાના";
+      document.getElementById("totalFieldsChip").textContent = "📋 કુલ " + FORM_FIELDS.length + " ખાના કનેક્ટેડ";
       renderSidebar();
       renderBulkColPicker();
-      if (CURRENT_MODE === "new") fetchNextGR();
-      renderForm();
+      if (CURRENT_MODE === "new" || CURRENT_MODE === "edit") renderForm();
     } catch (e) {
       document.getElementById("subStatus").textContent = "શીટ કનેક્ટ થઈ શકી નથી";
     }
@@ -563,7 +587,7 @@
       const res = await apiGet({ action: "nextGR" });
       if (res.ok && res.nextGr) {
         FORM_VALUES["col_1"] = String(res.nextGr);
-        document.getElementById("activeRecordBadge").textContent = "✨ નવો GR #" + res.nextGr;
+        document.getElementById("activeModePill").textContent = "➕ નવો GR #" + res.nextGr;
       }
     } catch {}
     renderForm();
@@ -578,7 +602,7 @@
       const rec = res.record || res.values || res.data;
       if ((res.ok || res.success) && rec) {
         FORM_VALUES = { ...rec };
-        document.getElementById("activeRecordBadge").textContent = "✏️ એડિટ: GR #" + gr;
+        document.getElementById("activeModePill").textContent = "✏️ એડિટ: GR #" + gr;
         document.getElementById("saveInfo").textContent = "માહિતી લોડ થઈ ✓";
         renderForm();
         showToast("GR #" + gr + " ની બધી માહિતી ભરાઈ ગઈ ✓");
@@ -619,10 +643,10 @@
 
   function selectSection(sec) {
     ACTIVE_SECTION = sec;
-    if (CURRENT_MODE === "bulk") setMode("new");
+    if (CURRENT_MODE !== "new" && CURRENT_MODE !== "edit") openMode("new");
     renderSidebar();
     renderForm();
-    if (window.innerWidth <= 640) toggleSidebar();
+    document.getElementById("sidebar").classList.add("hidden");
   }
 
   function parseDateParts(val) {
