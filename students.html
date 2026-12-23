@@ -24,8 +24,8 @@
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --danger: #ef4444;
-      --success: #10b981;
+      --danger: #dc2626;
+      --success: #059669;
       --verify-bg: #ecfdf5;
       --verify-border: #6ee7b7;
       --verify-text: #065f46;
@@ -102,7 +102,19 @@
     .nav-btn.active { background: var(--primary-grad); color: #fff; font-weight: 700; }
     .badge-cnt { font-size: 11px; background: rgba(255,255,255,0.18); padding: 2px 8px; border-radius: 99px; font-weight: 700; }
 
-    .main { flex: 1; padding: 14px; max-width: 1180px; margin: 0 auto; width: 100%; padding-bottom: 96px; }
+    .main { flex: 1; padding: 14px; max-width: 1180px; margin: 0 auto; width: 100%; padding-bottom: 100px; }
+
+    /* Loading Overlay (No Flicker) */
+    #bootLoader {
+      position: fixed; inset: 0; background: var(--bg); z-index: 200;
+      display: none; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+      font-size: 16px; font-weight: 700; color: var(--primary);
+    }
+    .spinner {
+      width: 42px; height: 42px; border: 4px solid rgba(13,148,136,0.2);
+      border-top-color: var(--primary); border-radius: 50%; animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     #homeView { display: block; }
     .hero-banner {
@@ -146,6 +158,18 @@
     .active-mode-pill.bulk { background: var(--purple-grad); }
     .active-mode-pill.view { background: var(--view-grad); }
 
+    /* Stepper Bar for New Entry */
+    .step-bar {
+      display: none; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px;
+    }
+    .step-pill {
+      padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;
+      border: 1.5px solid var(--border); background: var(--surface); color: var(--muted);
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .step-pill.active { background: var(--primary-grad); color: #fff; border-color: transparent; }
+    .step-pill.done { background: #dcfce7; color: #166534; border-color: #86efac; }
+
     .verify-strip {
       position: sticky; top: 58px; z-index: 45;
       background: var(--verify-bg); border: 1.5px solid var(--verify-border); color: var(--verify-text);
@@ -182,20 +206,25 @@
     .btn-accent { background: var(--accent-grad); color: #fff; }
     .btn-lc { background: var(--lc-grad); color: #fff; }
     .btn-purple { background: var(--purple-grad); color: #fff; }
+    .btn-success { background: linear-gradient(135deg, #10b981 0%, #047857 100%); color: #fff; }
     .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text); }
 
     .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .field { display: flex; flex-direction: column; gap: 4px; }
     .field label { font-size: 13px; font-weight: 700; }
-    .req { color: var(--danger); margin-left: 3px; }
+    .req { color: var(--danger); margin-left: 3px; font-weight: 800; }
     .field input, .field select, .field textarea {
       width: 100%; padding: 10px 12px; border: 1.5px solid var(--border);
       border-radius: 10px; font-family: inherit; font-size: 14.5px;
-      background: var(--surface-soft); color: var(--text);
+      background: var(--surface-soft); color: var(--text); transition: border-color 0.2s;
+    }
+    .field input.invalid, .field select.invalid, .field textarea.invalid {
+      border-color: var(--danger) !important;
+      background: #fef2f2 !important;
+      box-shadow: 0 0 0 3px rgba(220,38,38,0.18);
     }
     .field input[readonly], .field textarea[readonly] { background: #e2e8f0; color: #475569; cursor: not-allowed; font-weight: 700; }
     body.dark .field input[readonly] { background: #1e293b; color: #94a3b8; }
-    .date-triple { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 6px; }
 
     .col-picker {
       display: flex; flex-wrap: wrap; gap: 8px; max-height: 180px; overflow-y: auto;
@@ -214,19 +243,48 @@
       position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface);
       border-top: 1px solid var(--border); padding: 10px 16px;
       display: none; justify-content: space-between; align-items: center; z-index: 50;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.08); gap: 8px; flex-wrap: wrap;
     }
-    .toast {
-      position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%);
-      background: #0f172a; color: #fff; padding: 10px 20px; border-radius: 99px;
-      font-size: 13.5px; font-weight: 600; opacity: 0; pointer-events: none; transition: 0.25s; z-index: 120;
+
+    /* Center Popup Alert Modal */
+    #alertModal {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.55); backdrop-filter: blur(2px);
+      display: none; align-items: center; justify-content: center; z-index: 300; padding: 16px;
     }
-    .toast.show { opacity: 1; bottom: 88px; }
+    .alert-box {
+      background: var(--surface); color: var(--text); width: 100%; max-width: 400px;
+      border-radius: 20px; padding: 22px 20px; text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35); border-top: 6px solid var(--primary);
+      animation: popIn 0.2s ease-out;
+    }
+    .alert-box.error { border-top-color: var(--danger); }
+    .alert-box.success { border-top-color: var(--success); }
+    @keyframes popIn { from { transform: scale(0.88); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .alert-icon { font-size: 40px; margin-bottom: 8px; }
+    .alert-title { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+    .alert-msg { font-size: 14.5px; color: var(--muted); margin-bottom: 16px; line-height: 1.45; white-space: pre-line; }
 
     @media (max-width: 960px) { .form-grid { grid-template-columns: repeat(2, 1fr); } .mode-grid { grid-template-columns: 1fr; } }
     @media (max-width: 640px) { .sidebar { position: fixed; top: 58px; bottom: 0; left: 0; z-index: 70; } .form-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
+
+  <!-- 0-second URL mode loader -->
+  <div id="bootLoader">
+    <div class="spinner"></div>
+    <div id="bootText">⏳ વિભાગ લોડ થઈ રહ્યો છે...</div>
+  </div>
+
+  <!-- Center Alert Modal -->
+  <div id="alertModal" onclick="if(event.target===this) closeAlert()">
+    <div class="alert-box" id="alertBox">
+      <div class="alert-icon" id="alertIcon">✅</div>
+      <div class="alert-title" id="alertTitle">સૂચના</div>
+      <div class="alert-msg" id="alertMsg"></div>
+      <button class="btn btn-primary" id="alertBtn" style="min-width:120px;" onclick="closeAlert()">બરાબર</button>
+    </div>
+  </div>
 
   <header class="topbar">
     <div class="topbar-left">
@@ -294,6 +352,9 @@
           </div>
         </div>
 
+        <!-- Part-by-Part Step Bar (Only visible in New Entry) -->
+        <div class="step-bar" id="stepBar"></div>
+
         <div class="verify-strip" id="verifyStrip">
           <span class="v-main" id="verifyMain">-</span>
           <span class="v-sub" id="verifySub"></span>
@@ -341,20 +402,29 @@
   </div>
 
   <footer class="footer-bar" id="footerBar">
-    <div id="saveInfo" style="font-size:13px;font-weight:600;color:var(--muted);">તૈયાર</div>
-    <div style="display:flex;gap:8px;">
-      <button class="btn btn-outline" onclick="resetForm()">↺ રીસેટ</button>
+    <div id="saveInfo" style="font-size:13px;font-weight:700;color:var(--muted);">તૈયાર</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-outline btn-sm" id="prevPartBtn" style="display:none;" onclick="goPrevPart()">← પાછળ</button>
+      <button class="btn btn-outline btn-sm" id="resetBtn" onclick="resetForm()">↺ રીસેટ</button>
       <button class="btn btn-primary" id="saveBtn" onclick="saveCurrent()">💾 સેવ કરો</button>
     </div>
   </footer>
 
-  <div class="toast" id="toast"></div>
-
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbw_4PXIzM-_6xn7EadTf_gc533zO7gJN6NaiUt2LDDdyQlThURQLeNCak71EG-OsInQ/exec";
 
+  // 0-SECOND FLICKER FIX: Hide homeView immediately if ?mode= is present
+  const INITIAL_URL_MODE = new URLSearchParams(window.location.search).get("mode");
+  if (["new", "edit", "lc", "bulk", "view"].includes(INITIAL_URL_MODE)) {
+    document.getElementById("homeView").style.display = "none";
+    document.getElementById("bootLoader").style.display = "flex";
+  }
+
   let CURRENT_MODE = "";
   let ACTIVE_SECTION = "__ALL__";
+  let SECTION_ORDER = [];
+  let ACTIVE_PART_IDX = 0;
+  let SAVED_PARTS = {};
   let FORM_FIELDS = [];
   let DROPDOWNS = {};
   let FORM_VALUES = {};
@@ -384,12 +454,25 @@
   }
   if (localStorage.getItem("erp_dark") === "1") document.body.classList.add("dark");
 
-  let toastTimer = null;
-  function showToast(msg) {
-    const el = document.getElementById("toast");
-    el.textContent = msg; el.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+  /* Center Popup Alert */
+  let alertCallback = null;
+  function showAlert(title, msg, type = "success", cb = null) {
+    const modal = document.getElementById("alertModal");
+    const box = document.getElementById("alertBox");
+    const icon = document.getElementById("alertIcon");
+    const btn = document.getElementById("alertBtn");
+
+    box.className = "alert-box " + type;
+    icon.textContent = type === "error" ? "⚠️" : (type === "info" ? "ℹ️" : "✅");
+    document.getElementById("alertTitle").textContent = title;
+    document.getElementById("alertMsg").textContent = msg;
+    btn.className = type === "error" ? "btn btn-outline" : (type === "success" ? "btn btn-success" : "btn btn-primary");
+    modal.style.display = "flex";
+    alertCallback = cb;
+  }
+  function closeAlert() {
+    document.getElementById("alertModal").style.display = "none";
+    if (alertCallback) { const fn = alertCallback; alertCallback = null; fn(); }
   }
 
   function setVerifyBar(show, mainText = "", subText = "", isLC = false) {
@@ -422,9 +505,12 @@
   function openMode(mode) {
     CURRENT_MODE = mode;
     document.getElementById("homeView").style.display = "none";
+    document.getElementById("bootLoader").style.display = "none";
     document.getElementById("workView").style.display = "block";
     document.getElementById("footerBar").style.display = mode === "view" ? "none" : "flex";
     document.getElementById("toggleFilterBtn").style.display = "none";
+    document.getElementById("stepBar").style.display = mode === "new" ? "flex" : "none";
+    document.getElementById("prevPartBtn").style.display = "none";
     setVerifyBar(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
 
@@ -436,28 +522,36 @@
 
     const pill = document.getElementById("activeModePill");
     const sBtn = document.getElementById("searchBtn");
-    const saveBtn = document.getElementById("saveBtn");
 
     if (mode === "new") {
-      FORM_VALUES = {};
+      FORM_VALUES = {}; SAVED_PARTS = {}; ACTIVE_PART_IDX = 0;
+      ACTIVE_SECTION = SECTION_ORDER[0] || "__ALL__";
       pill.textContent = "➕ નવી એન્ટ્રી"; pill.className = "active-mode-pill";
-      saveBtn.className = "btn btn-primary";
-      document.getElementById("saveInfo").textContent = "નવી એન્ટ્રી માટે તૈયાર";
       setVerifyBar(true, "⏳ નવો GR નંબર મેળવાઈ રહ્યો છે...", "ઓટોમેટિક");
+      updateNewEntryButtons();
+      renderStepBar();
+      renderSidebar();
       fetchNextGR();
     } else if (mode === "edit") {
+      ACTIVE_SECTION = "__ALL__";
       pill.textContent = "✏️ એડિટ એન્ટ્રી"; pill.className = "active-mode-pill edit";
-      sBtn.className = "btn btn-accent"; saveBtn.className = "btn btn-accent";
+      sBtn.className = "btn btn-accent";
+      document.getElementById("saveBtn").className = "btn btn-accent";
+      document.getElementById("saveBtn").textContent = "💾 સેવ કરો";
       document.getElementById("saveInfo").textContent = "GR નંબરથી શોધો";
+      renderSidebar();
       renderForm();
     } else if (mode === "lc") {
       pill.textContent = "📄 LC / કમી (GR8)"; pill.className = "active-mode-pill lc";
-      sBtn.className = "btn btn-lc"; saveBtn.className = "btn btn-lc";
+      sBtn.className = "btn btn-lc";
+      document.getElementById("saveBtn").className = "btn btn-lc";
+      document.getElementById("saveBtn").textContent = "💾 LC સેવ કરો";
       document.getElementById("saveInfo").textContent = "LC માટે GR નંબર શોધો";
       document.getElementById("lcContainer").innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:24px;">ઉપર GR નંબર નાખીને શોધો.</div>`;
     } else if (mode === "bulk") {
       pill.textContent = "📊 બલ્ક એન્ટ્રી"; pill.className = "active-mode-pill bulk";
-      saveBtn.className = "btn btn-purple";
+      document.getElementById("saveBtn").className = "btn btn-purple";
+      document.getElementById("saveBtn").textContent = "💾 બલ્ક સેવ કરો";
       document.getElementById("bulkFilterCard").style.display = "block";
       document.getElementById("bulkTableCard").style.display = "none";
       document.getElementById("saveInfo").textContent = "ફિલ્ટર & કોલમ પસંદ કરો";
@@ -465,6 +559,49 @@
       pill.textContent = "👁️ View (GR)"; pill.className = "active-mode-pill view";
       loadViewGR();
     }
+  }
+
+  function updateNewEntryButtons() {
+    if (CURRENT_MODE !== "new" || !SECTION_ORDER.length) return;
+    const isLast = ACTIVE_PART_IDX >= SECTION_ORDER.length - 1;
+    const saveBtn = document.getElementById("saveBtn");
+    const prevBtn = document.getElementById("prevPartBtn");
+    prevBtn.style.display = ACTIVE_PART_IDX > 0 ? "inline-flex" : "none";
+
+    if (isLast) {
+      saveBtn.className = "btn btn-success";
+      saveBtn.textContent = "✅ ફાઈનલ સબમિટ";
+    } else {
+      saveBtn.className = "btn btn-primary";
+      saveBtn.textContent = "💾 Save & Next →";
+    }
+    document.getElementById("saveInfo").textContent = `ભાગ ${ACTIVE_PART_IDX + 1} / ${SECTION_ORDER.length}`;
+  }
+
+  function goPrevPart() {
+    if (ACTIVE_PART_IDX > 0) {
+      ACTIVE_PART_IDX--;
+      ACTIVE_SECTION = SECTION_ORDER[ACTIVE_PART_IDX];
+      renderStepBar(); renderSidebar(); renderForm(); updateNewEntryButtons();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  function renderStepBar() {
+    if (CURRENT_MODE !== "new") return;
+    const bar = document.getElementById("stepBar");
+    bar.innerHTML = SECTION_ORDER.map((sec, idx) => {
+      const shortName = sec.split(" ")[0];
+      const cls = idx === ACTIVE_PART_IDX ? "active" : (SAVED_PARTS[sec] ? "done" : "");
+      return `<button class="step-pill ${cls}" onclick="jumpToPart(${idx})">${SAVED_PARTS[sec] ? "✓ " : ""}${shortName}</button>`;
+    }).join("");
+  }
+
+  function jumpToPart(idx) {
+    ACTIVE_PART_IDX = idx;
+    ACTIVE_SECTION = SECTION_ORDER[idx];
+    renderStepBar(); renderSidebar(); renderForm(); updateNewEntryButtons();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function goHome() {
@@ -482,16 +619,16 @@
   }
 
   function resetForm() {
-    FORM_VALUES = {}; LC_VALUES = {}; BULK_CHANGES = {};
-    if (CURRENT_MODE === "new") fetchNextGR();
+    FORM_VALUES = {}; LC_VALUES = {}; BULK_CHANGES = {}; SAVED_PARTS = {};
+    if (CURRENT_MODE === "new") { ACTIVE_PART_IDX = 0; ACTIVE_SECTION = SECTION_ORDER[0] || "__ALL__"; fetchNextGR(); renderStepBar(); updateNewEntryButtons(); }
     else openMode(CURRENT_MODE);
-    showToast("ફોર્મ રીસેટ થયું");
+    showAlert("રીસેટ", "ફોર્મ ખાલી કરી દીધું છે.", "info");
   }
 
   async function loadConfig() {
     document.getElementById("subStatus").textContent = "Entry of GR લોડ થાય છે...";
     try {
-      const res = await apiGet({ action: "grConfig", mode: CURRENT_MODE || "new" });
+      const res = await apiGet({ action: "grConfig", mode: CURRENT_MODE || INITIAL_URL_MODE || "new" });
       if (!res || !res.ok) {
         document.getElementById("subStatus").textContent = (res && res.error) ? res.error : "લોડ ભૂલ";
         return;
@@ -509,6 +646,7 @@
           Access: f.readOnly ? "View" : "Edit"
         };
       });
+      SECTION_ORDER = Array.from(getGroupedSections().keys());
       document.getElementById("subStatus").textContent = (res.sheetName || "Entry of GR") + " • " + FORM_FIELDS.length + " ખાના";
       document.getElementById("totalFieldsChip").textContent = "📋 કુલ " + FORM_FIELDS.length + " ખાના કનેક્ટેડ";
       renderSidebar();
@@ -532,21 +670,20 @@
 
   async function fetchByGR() {
     const gr = document.getElementById("searchGrInput").value.trim();
-    if (!gr) return showToast("GR નંબર નાખો.");
+    if (!gr) return showAlert("જરૂરી", "કૃપા કરીને GR નંબર નાખો.", "error");
 
     if (CURRENT_MODE === "lc") {
-      showToast("GR8 માંથી શોધાઈ રહ્યું છે...");
       const res = await apiGet({ action: "grLCSearch", grNo: gr });
-      if (!res.ok) return showToast(res.error || "GR8 માં મળ્યો નથી");
+      if (!res.ok) return showAlert("મળ્યો નથી", res.error || "GR8 માં મળ્યો નથી", "error");
       LC_VALUES = { ...(res.values || {}) };
       setVerifyBar(true, `GR #${gr} • ${res.surname || ""} ${res.name || ""} ${res.father || ""}`, `ડાયસ: ${res.diseNo || "-"} | ધોરણ: ${res.stdReadOnly || "-"}`, true);
       document.getElementById("lcContainer").innerHTML = `
         <div class="card"><div class="section-head"><h2>📄 LC / કમી વિગત (GR #${gr})</h2></div>
           <div class="form-grid">
-            <div class="field"><label>શાળા છોડ્યાની તારીખ (Q)</label><input type="text" placeholder="dd-mm-yyyy" value="${LC_VALUES[17] || ""}" oninput="LC_VALUES[17]=this.value"/></div>
+            <div class="field"><label>શાળા છોડ્યાની તારીખ (Q)<span class="req">*</span></label><input type="text" placeholder="dd-mm-yyyy" value="${LC_VALUES[17] || ""}" oninput="LC_VALUES[17]=this.value"/></div>
             <div class="field"><label>પ્રગતિ (R)</label><input type="text" value="${LC_VALUES[18] || ""}" oninput="LC_VALUES[18]=this.value"/></div>
             <div class="field"><label>વર્તણૂક (S)</label><input type="text" value="${LC_VALUES[19] || ""}" oninput="LC_VALUES[19]=this.value"/></div>
-            <div class="field"><label>કમીનું કારણ (T)</label><input type="text" value="${LC_VALUES[20] || ""}" oninput="LC_VALUES[20]=this.value"/></div>
+            <div class="field"><label>કમીનું કારણ (T)<span class="req">*</span></label><input type="text" value="${LC_VALUES[20] || ""}" oninput="LC_VALUES[20]=this.value"/></div>
             <div class="field"><label>નોંધ / રીમાર્ક્સ (U)</label><input type="text" value="${LC_VALUES[21] || ""}" oninput="LC_VALUES[21]=this.value"/></div>
             <div class="field"><label>LC આપ્યાની તારીખ (V)</label><input type="text" placeholder="dd-mm-yyyy" value="${LC_VALUES[22] || ""}" oninput="LC_VALUES[22]=this.value"/></div>
             <div class="field"><label>હયાત=1 / કમી=0 (X)</label><select onchange="LC_VALUES[24]=this.value">
@@ -558,7 +695,6 @@
       return;
     }
 
-    showToast("GR #" + gr + " શોધાઈ રહ્યો છે...");
     const res = await apiGet({ action: "getGR", gr });
     const rec = res.record || res.values || res.data;
     if (res.ok && rec) {
@@ -566,8 +702,8 @@
       const fullName = [rec[2], rec[3], rec[4]].filter(Boolean).join(" ") || "-";
       setVerifyBar(true, "GR #" + gr + " • " + fullName, "ધોરણ: " + (res.std || "-"));
       renderForm();
-      showToast("માહિતી ભરાઈ ગઈ ✓");
-    } else showToast(res.error || "GR મળ્યો નથી.");
+      showAlert("મળી ગયો", "GR #" + gr + " ની માહિતી ભરાઈ ગઈ છે.", "success");
+    } else showAlert("મળ્યો નથી", res.error || "GR મળ્યો નથી.", "error");
   }
 
   function getGroupedSections() {
@@ -583,10 +719,16 @@
     const nav = document.getElementById("sectionNav");
     const groups = getGroupedSections();
     let html = "";
+    let idx = 0;
     groups.forEach((fields, secName) => {
-      html += `<button class="nav-btn ${ACTIVE_SECTION === secName ? 'active' : ''}" onclick="ACTIVE_SECTION='${secName.replace(/'/g,"\'")}';renderSidebar();renderForm();toggleSidebar();">
+      const i = idx++;
+      html += `<button class="nav-btn ${ACTIVE_SECTION === secName ? 'active' : ''}" onclick="ACTIVE_SECTION='${secName.replace(/'/g,"\'")}'; ACTIVE_PART_IDX=${i}; renderStepBar(); renderSidebar(); renderForm(); updateNewEntryButtons(); toggleSidebar();">
         <span>📁 ${secName}</span><span class="badge-cnt">${fields.length}</span></button>`;
     });
+    if (CURRENT_MODE === "edit") {
+      html += `<button class="nav-btn ${ACTIVE_SECTION === '__ALL__' ? 'active' : ''}" style="margin-top:8px;" onclick="ACTIVE_SECTION='__ALL__'; renderSidebar(); renderForm(); toggleSidebar();">
+        <span>📋 બધા ભાગ એકસાથે</span><span class="badge-cnt">${FORM_FIELDS.length}</span></button>`;
+    }
     nav.innerHTML = html;
   }
 
@@ -599,33 +741,55 @@
     const groups = getGroupedSections();
     let html = "";
     groups.forEach((fields, secName) => {
-      if (ACTIVE_SECTION !== "__ALL__" && ACTIVE_SECTION !== secName) return;
+      if (CURRENT_MODE === "new" && secName !== ACTIVE_SECTION) return;
+      if (CURRENT_MODE === "edit" && ACTIVE_SECTION !== "__ALL__" && ACTIVE_SECTION !== secName) return;
+
       html += `<div class="card"><div class="section-head"><h2>📂 ${secName}</h2><span class="sec-pill">${fields.length} ખાના</span></div><div class="form-grid">`;
       fields.forEach(f => {
         const key = f.Key;
         const val = FORM_VALUES[key] !== undefined ? String(FORM_VALUES[key]) : (FORM_VALUES[f.colNo] !== undefined ? String(FORM_VALUES[f.colNo]) : "");
-        const isView = f.Access === "View";
+        // IMPORTANT: In New Entry, NEVER lock any field (only Edit locks Row 1 fields)
+        const isView = (CURRENT_MODE !== "new") && (f.Access === "View");
         const opts = DROPDOWNS[key] || DROPDOWNS[f.Header] || [];
 
         html += `<div class="field"><label>${f.Label}${f.Required === "Yes" ? '<span class="req">*</span>' : ''}</label>`;
         if (opts.length > 0) {
-          html += `<select ${isView ? "disabled" : ""} onchange="FORM_VALUES['${key}']=this.value"><option value="">-- પસંદ કરો --</option>`;
+          html += `<select id="inp_${key}" ${isView ? "disabled" : ""} onchange="FORM_VALUES['${key}']=this.value; this.classList.remove('invalid')"><option value="">-- પસંદ કરો --</option>`;
           opts.forEach(o => { html += `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`; });
           html += `</select>`;
         } else if (f.Type === "textarea") {
-          html += `<textarea rows="2" ${isView ? "readonly" : ""} oninput="FORM_VALUES['${key}']=this.value">${val}</textarea>`;
+          html += `<textarea id="inp_${key}" rows="2" ${isView ? "readonly" : ""} oninput="FORM_VALUES['${key}']=this.value; this.classList.remove('invalid')">${val}</textarea>`;
         } else if (f.Type === "number" || f.Type === "text_numeric" || f.Type === "mobile") {
-          html += `<input type="text" inputmode="numeric" value="${val.replace(/"/g,"&quot;")}" ${isView ? "readonly" : ""} oninput="FORM_VALUES['${key}']=this.value"/>`;
+          html += `<input id="inp_${key}" type="text" inputmode="numeric" value="${val.replace(/"/g,"&quot;")}" ${isView ? "readonly" : ""} oninput="FORM_VALUES['${key}']=this.value; this.classList.remove('invalid')"/>`;
         } else if (f.Type === "uppercase") {
-          html += `<input type="text" style="text-transform:uppercase;" value="${val.replace(/"/g,"&quot;")}" ${isView ? "readonly" : ""} oninput="this.value=this.value.toUpperCase();FORM_VALUES['${key}']=this.value"/>`;
+          html += `<input id="inp_${key}" type="text" style="text-transform:uppercase;" value="${val.replace(/"/g,"&quot;")}" ${isView ? "readonly" : ""} oninput="this.value=this.value.toUpperCase(); FORM_VALUES['${key}']=this.value; this.classList.remove('invalid')"/>`;
         } else {
-          html += `<input type="text" value="${val.replace(/"/g,"&quot;")}" ${isView ? "readonly" : ""} oninput="FORM_VALUES['${key}']=this.value"/>`;
+          html += `<input id="inp_${key}" type="text" value="${val.replace(/"/g,"&quot;")}" ${isView ? "readonly" : ""} oninput="FORM_VALUES['${key}']=this.value; this.classList.remove('invalid')"/>`;
         }
         html += `</div>`;
       });
       html += `</div></div>`;
     });
     container.innerHTML = html;
+  }
+
+  function validateMandatoryForSection(secName) {
+    const missing = [];
+    let firstEl = null;
+    FORM_FIELDS.forEach(f => {
+      if (secName && f.Section !== secName) return;
+      if (f.Required !== "Yes") return;
+      const val = String(FORM_VALUES[f.Key] || FORM_VALUES[f.colNo] || "").trim();
+      const el = document.getElementById("inp_" + f.Key);
+      if (!val) {
+        missing.push(f.Label);
+        if (el) { el.classList.add("invalid"); if (!firstEl) firstEl = el; }
+      } else if (el) {
+        el.classList.remove("invalid");
+      }
+    });
+    if (firstEl) firstEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    return missing;
   }
 
   function renderBulkColPicker() {
@@ -636,7 +800,7 @@
 
   async function loadBulkData() {
     const cols = Array.from(document.querySelectorAll(".bulk-cb:checked")).map(c => Number(c.value));
-    if (!cols.length) return showToast("ઓછામાં ઓછો ૧ કોલમ પસંદ કરો!");
+    if (!cols.length) return showAlert("પસંદગી", "ઓછામાં ઓછો ૧ કોલમ પસંદ કરો!", "error");
     BULK_CHANGES = {};
     toggleBulkFilter(false);
     document.getElementById("bulkTableCard").style.display = "block";
@@ -682,39 +846,97 @@
 
   async function saveCurrent() {
     const btn = document.getElementById("saveBtn");
-    btn.disabled = true; btn.textContent = "સેવ થાય છે...";
-    try {
-      if (CURRENT_MODE === "lc") {
-        const grNo = document.getElementById("searchGrInput").value.trim();
-        const res = await apiPost({ action: "grLCSave", grNo, payload: LC_VALUES });
-        showToast(res.ok ? res.message : res.error);
-      } else if (CURRENT_MODE === "bulk") {
-        const changes = Object.values(BULK_CHANGES);
-        if (!changes.length) return showToast("કોઈ ફેરફાર કર્યો નથી.");
-        const res = await apiPost({ action: "grBulkSave", changes, editorName: getActiveUser() });
-        if (res.ok) { BULK_CHANGES = {}; showToast(res.message); } else showToast(res.error);
-      } else {
-        const grNo = CURRENT_MODE === "edit" ? document.getElementById("searchGrInput").value.trim() : "";
-        const res = await apiPost({ action: "saveGR", mode: CURRENT_MODE, grNo, payload: FORM_VALUES, editor: getActiveUser() });
-        if (res.ok) {
-          showToast(res.message);
-          if (CURRENT_MODE === "new") { FORM_VALUES = {}; fetchNextGR(); }
-        } else showToast(res.error);
+
+    // 1. NEW ENTRY: Part-by-Part Mandatory Check + Save & Next / Final Submit
+    if (CURRENT_MODE === "new") {
+      const missing = validateMandatoryForSection(ACTIVE_SECTION);
+      if (missing.length > 0) {
+        return showAlert("ફરજિયાત ખાના બાકી!", "આ ભાગના નીચેના ફરજિયાત (*) ખાના ભરો:
+
+• " + missing.join("
+• "), "error");
       }
-    } finally {
-      btn.disabled = false; btn.textContent = "💾 સેવ કરો";
+
+      const isLast = ACTIVE_PART_IDX >= SECTION_ORDER.length - 1;
+      SAVED_PARTS[ACTIVE_SECTION] = true;
+
+      if (!isLast) {
+        ACTIVE_PART_IDX++;
+        ACTIVE_SECTION = SECTION_ORDER[ACTIVE_PART_IDX];
+        renderStepBar(); renderSidebar(); renderForm(); updateNewEntryButtons();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return showAlert("આગળનો ભાગ", "આ ભાગની વિગત સાચવી લીધી છે. હવે આગળનો ભાગ ભરો.", "success");
+      }
+
+      // Final Submit on Last Part
+      btn.disabled = true; btn.textContent = "સેવ થાય છે...";
+      try {
+        const res = await apiPost({ action: "saveGR", mode: "new", payload: FORM_VALUES, editor: getActiveUser() });
+        if (res.ok) {
+          showAlert("સફળતાપૂર્વક સેવ!", res.message || "નવો GR સેવ થઈ ગયો છે.", "success", () => {
+            FORM_VALUES = {}; SAVED_PARTS = {}; ACTIVE_PART_IDX = 0; ACTIVE_SECTION = SECTION_ORDER[0];
+            fetchNextGR(); renderStepBar(); renderSidebar(); updateNewEntryButtons();
+          });
+        } else {
+          showAlert("ભૂલ", res.error || "સેવ કરવામાં ભૂલ આવી.", "error");
+        }
+      } finally {
+        btn.disabled = false; updateNewEntryButtons();
+      }
+      return;
+    }
+
+    // 2. EDIT MODE: Direct save without checking other parts
+    if (CURRENT_MODE === "edit") {
+      const grNo = document.getElementById("searchGrInput").value.trim();
+      if (!grNo) return showAlert("જરૂરી", "પહેલા GR નંબર નાખીને શોધો.", "error");
+      btn.disabled = true; btn.textContent = "સેવ થાય છે...";
+      try {
+        const res = await apiPost({ action: "saveGR", mode: "edit", grNo, payload: FORM_VALUES, editor: getActiveUser() });
+        showAlert(res.ok ? "સુધારો સેવ થયો!" : "ભૂલ", res.ok ? res.message : res.error, res.ok ? "success" : "error");
+      } finally {
+        btn.disabled = false; btn.textContent = "💾 સેવ કરો";
+      }
+      return;
+    }
+
+    // 3. LC MODE
+    if (CURRENT_MODE === "lc") {
+      const grNo = document.getElementById("searchGrInput").value.trim();
+      if (!grNo) return showAlert("જરૂરી", "પહેલા GR નંબર નાખીને શોધો.", "error");
+      btn.disabled = true; btn.textContent = "સેવ થાય છે...";
+      try {
+        const res = await apiPost({ action: "grLCSave", grNo, payload: LC_VALUES });
+        showAlert(res.ok ? "LC સેવ થયું!" : "ભૂલ", res.ok ? res.message : res.error, res.ok ? "success" : "error");
+      } finally {
+        btn.disabled = false; btn.textContent = "💾 LC સેવ કરો";
+      }
+      return;
+    }
+
+    // 4. BULK MODE
+    if (CURRENT_MODE === "bulk") {
+      const changes = Object.values(BULK_CHANGES);
+      if (!changes.length) return showAlert("ફેરફાર નથી", "કોઈ ખાનામાં ફેરફાર કર્યો નથી.", "info");
+      btn.disabled = true; btn.textContent = "સેવ થાય છે...";
+      try {
+        const res = await apiPost({ action: "grBulkSave", changes, editorName: getActiveUser() });
+        if (res.ok) { BULK_CHANGES = {}; showAlert("બલ્ક સેવ થયું!", res.message, "success"); }
+        else showAlert("ભૂલ", res.error, "error");
+      } finally {
+        btn.disabled = false; btn.textContent = "💾 બલ્ક સેવ કરો";
+      }
     }
   }
 
   loadConfig().then(() => {
-    const urlMode = new URLSearchParams(window.location.search).get("mode");
-    if (["new", "edit", "lc", "bulk", "view"].includes(urlMode)) {
-      openMode(urlMode);
+    if (["new", "edit", "lc", "bulk", "view"].includes(INITIAL_URL_MODE)) {
+      openMode(INITIAL_URL_MODE);
+    } else {
+      document.getElementById("bootLoader").style.display = "none";
+      document.getElementById("homeView").style.display = "block";
     }
   });
 </script>
 </body>
 </html>
-```
-
-બસ, આખી **`students.html`** આનાથી બદલીને સેવ કરી દો — હવે બધા `?mode=` અલગ-અલગ જ ખુલશે.
