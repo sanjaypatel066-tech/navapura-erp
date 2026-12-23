@@ -223,6 +223,7 @@
       background: #fef2f2 !important;
       box-shadow: 0 0 0 3px rgba(220,38,38,0.18);
     }
+    .date-triple { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 6px; }
     .field input[readonly], .field textarea[readonly] { background: #e2e8f0; color: #475569; cursor: not-allowed; font-weight: 700; }
     body.dark .field input[readonly] { background: #1e293b; color: #94a3b8; }
 
@@ -440,6 +441,15 @@
     if (colNo >= 37 && colNo <= 41) return "Part-5B (વાલીની બેંક ડીટેલ)";
     if (colNo >= 42 && colNo <= 44) return "Part-6 (સરકારી ID)";
     return "વધારાના કોલમ (45–60)";
+  }
+
+  function updateDateField(key, part, val) {
+    const cur = String(FORM_VALUES[key] || "").trim().match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{4})$/);
+    const p = { d: cur ? cur[1].padStart(2, "0") : "", m: cur ? cur[2].padStart(2, "0") : "", y: cur ? cur[3] : "" };
+    p[part] = val;
+    FORM_VALUES[key] = (!p.d && !p.m && !p.y) ? "" : `${p.d}-${p.m}-${p.y}`;
+    const el = document.getElementById("inp_" + key);
+    if (el) el.classList.remove("invalid");
   }
 
   function getActiveUser() {
@@ -757,6 +767,21 @@
           html += `<select id="inp_${key}" ${isView ? "disabled" : ""} onchange="FORM_VALUES['${key}']=this.value; this.classList.remove('invalid')"><option value="">-- પસંદ કરો --</option>`;
           opts.forEach(o => { html += `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`; });
           html += `</select>`;
+        } else if (f.Type === "date" || /તારીખ|date|dob/i.test(f.Label)) {
+          const parts = String(val || "").trim().match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{4})$/);
+          const dVal = parts ? parts[1].padStart(2, "0") : "";
+          const mVal = parts ? parts[2].padStart(2, "0") : "";
+          const yVal = parts ? parts[3] : "";
+          let dOpts = `<option value="">દિ.</option>`, mOpts = `<option value="">મ.</option>`, yOpts = `<option value="">વર્ષ</option>`;
+          for (let i = 1; i <= 31; i++) { const dd = String(i).padStart(2, "0"); dOpts += `<option value="${dd}" ${dVal === dd ? "selected" : ""}>${dd}</option>`; }
+          for (let i = 1; i <= 12; i++) { const mm = String(i).padStart(2, "0"); mOpts += `<option value="${mm}" ${mVal === mm ? "selected" : ""}>${mm}</option>`; }
+          const curY = new Date().getFullYear();
+          for (let y = curY + 1; y >= 1990; y--) { yOpts += `<option value="${y}" ${yVal === String(y) ? "selected" : ""}>${y}</option>`; }
+          html += `<div class="date-triple" id="inp_${key}">
+            <select ${isView ? "disabled" : ""} onchange="updateDateField('${key}','d',this.value)">${dOpts}</select>
+            <select ${isView ? "disabled" : ""} onchange="updateDateField('${key}','m',this.value)">${mOpts}</select>
+            <select ${isView ? "disabled" : ""} onchange="updateDateField('${key}','y',this.value)">${yOpts}</select>
+          </div>`;
         } else if (f.Type === "textarea") {
           html += `<textarea id="inp_${key}" rows="2" ${isView ? "readonly" : ""} oninput="FORM_VALUES['${key}']=this.value; this.classList.remove('invalid')">${val}</textarea>`;
         } else if (f.Type === "number" || f.Type === "text_numeric" || f.Type === "mobile") {
