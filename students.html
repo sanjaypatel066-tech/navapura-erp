@@ -429,6 +429,7 @@
   let FORM_FIELDS = [];
   let DROPDOWNS = {};
   let FORM_VALUES = {};
+  let EDIT_ORIGINAL_VALUES = {};
   let BULK_CHANGES = {};
   let LC_VALUES = {};
 
@@ -714,6 +715,7 @@
     const rec = res.record || res.values || res.data;
     if (res.ok && rec) {
       FORM_VALUES = { ...rec };
+      EDIT_ORIGINAL_VALUES = { ...rec };
       const fullName = [rec[2], rec[3], rec[4]].filter(Boolean).join(" ") || "-";
       setVerifyBar(true, "GR #" + gr + " • " + fullName, "ધોરણ: " + (res.std || "-"));
       renderForm();
@@ -913,14 +915,34 @@
       return;
     }
 
-    // 2. EDIT MODE: Direct save without checking other parts
+    // 2. EDIT MODE: Direct save — send ONLY actually changed fields (clean col_X keys)
     if (CURRENT_MODE === "edit") {
       const grNo = document.getElementById("searchGrInput").value.trim();
       if (!grNo) return showAlert("જરૂરી", "પહેલા GR નંબર નાખીને શોધો.", "error");
+
+      const changedPayload = {};
+      FORM_FIELDS.forEach(f => {
+        const key = f.Key;
+        const oldVal = String(EDIT_ORIGINAL_VALUES[key] !== undefined ? EDIT_ORIGINAL_VALUES[key] : (EDIT_ORIGINAL_VALUES[f.colNo] || "")).trim();
+        const newVal = String(FORM_VALUES[key] !== undefined ? FORM_VALUES[key] : (FORM_VALUES[f.colNo] || "")).trim();
+        if (newVal !== oldVal) {
+          changedPayload[key] = newVal;
+        }
+      });
+
+      if (Object.keys(changedPayload).length === 0) {
+        return showAlert("ફેરફાર નથી", "તમે કોઈ ખાનામાં ફેરફાર કર્યો નથી.", "info");
+      }
+
       btn.disabled = true; btn.textContent = "સેવ થાય છે...";
       try {
-        const res = await apiPost({ action: "saveGR", mode: "edit", grNo, payload: FORM_VALUES, editor: getActiveUser() });
-        showAlert(res.ok ? "સુધારો સેવ થયો!" : "ભૂલ", res.ok ? res.message : res.error, res.ok ? "success" : "error");
+        const res = await apiPost({ action: "saveGR", mode: "edit", grNo, payload: changedPayload, editor: getActiveUser() });
+        if (res.ok) {
+          EDIT_ORIGINAL_VALUES = { ...FORM_VALUES };
+          showAlert("સુધારો સેવ થયો!", res.message + "\n(" + Object.keys(changedPayload).length + " ખાના અપડેટ થયા)", "success");
+        } else {
+          showAlert("ભૂલ", res.error || "સેવ કરવામાં ભૂલ આવી.", "error");
+        }
       } finally {
         btn.disabled = false; btn.textContent = "💾 સેવ કરો";
       }
