@@ -851,10 +851,7 @@
     if (CURRENT_MODE === "new") {
       const missing = validateMandatoryForSection(ACTIVE_SECTION);
       if (missing.length > 0) {
-        return showAlert("ફરજિયાત ખાના બાકી!", "આ ભાગના નીચેના ફરજિયાત (*) ખાના ભરો:
-
-• " + missing.join("
-• "), "error");
+        return showAlert("ફરજિયાત ખાના બાકી!", "આ ભાગના નીચેના ફરજિયાત (*) ખાના ભરો:\n\n• " + missing.join("\n• "), "error");
       }
 
       const isLast = ACTIVE_PART_IDX >= SECTION_ORDER.length - 1;
