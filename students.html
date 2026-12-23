@@ -444,8 +444,13 @@
   }
 
   function updateDateField(key, part, val) {
-    const cur = String(FORM_VALUES[key] || "").trim().match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{4})$/);
-    const p = { d: cur ? cur[1].padStart(2, "0") : "", m: cur ? cur[2].padStart(2, "0") : "", y: cur ? cur[3] : "" };
+    const raw = String(FORM_VALUES[key] || "").trim();
+    const parts = raw ? raw.split(/[-\/\.]/) : ["", "", ""];
+    const p = {
+      d: parts[0] ? parts[0].padStart(2, "0") : "",
+      m: parts[1] ? parts[1].padStart(2, "0") : "",
+      y: parts[2] || ""
+    };
     p[part] = val;
     FORM_VALUES[key] = (!p.d && !p.m && !p.y) ? "" : `${p.d}-${p.m}-${p.y}`;
     const el = document.getElementById("inp_" + key);
@@ -768,10 +773,10 @@
           opts.forEach(o => { html += `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`; });
           html += `</select>`;
         } else if (f.Type === "date" || /તારીખ|date|dob/i.test(f.Label)) {
-          const parts = String(val || "").trim().match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{4})$/);
-          const dVal = parts ? parts[1].padStart(2, "0") : "";
-          const mVal = parts ? parts[2].padStart(2, "0") : "";
-          const yVal = parts ? parts[3] : "";
+          const parts = String(val || "").trim() ? String(val || "").trim().split(/[-\/\.]/) : ["", "", ""];
+          const dVal = parts[0] ? parts[0].padStart(2, "0") : "";
+          const mVal = parts[1] ? parts[1].padStart(2, "0") : "";
+          const yVal = parts[2] || "";
           let dOpts = `<option value="">દિ.</option>`, mOpts = `<option value="">મ.</option>`, yOpts = `<option value="">વર્ષ</option>`;
           for (let i = 1; i <= 31; i++) { const dd = String(i).padStart(2, "0"); dOpts += `<option value="${dd}" ${dVal === dd ? "selected" : ""}>${dd}</option>`; }
           for (let i = 1; i <= 12; i++) { const mm = String(i).padStart(2, "0"); mOpts += `<option value="${mm}" ${mVal === mm ? "selected" : ""}>${mm}</option>`; }
