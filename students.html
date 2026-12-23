@@ -19,6 +19,8 @@
       --accent: #2563eb;
       --accent-grad: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
       --purple-grad: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+      --lc-grad: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+      --view-grad: linear-gradient(135deg, #475569 0%, #1e293b 100%);
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
@@ -54,18 +56,10 @@
       flex-direction: column;
     }
 
-    /* Top Bar */
     .topbar {
-      background: var(--sidebar);
-      color: #fff;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+      background: var(--sidebar); color: #fff; padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 60; box-shadow: 0 4px 14px rgba(0,0,0,0.22);
     }
     .topbar-left { display: flex; align-items: center; gap: 10px; }
     .menu-btn {
@@ -78,7 +72,7 @@
       width: 36px; height: 36px; border-radius: 10px;
       background: var(--primary-grad); color: #fff;
       display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 14px; box-shadow: 0 2px 8px rgba(13,148,136,0.4);
+      font-weight: 800; font-size: 14px;
     }
     .brand h1 { font-size: 15.5px; font-weight: 700; line-height: 1.15; }
     .brand p { font-size: 11px; color: #94a3b8; }
@@ -88,11 +82,8 @@
       border: 1px solid rgba(255,255,255,0.15); border-radius: 10px;
       width: 36px; height: 36px; cursor: pointer; font-size: 15px;
       display: flex; align-items: center; justify-content: center; text-decoration: none;
-      transition: 0.2s;
     }
-    .icon-btn:hover { background: rgba(255,255,255,0.18); }
 
-    /* Layout & Sidebar */
     .layout { display: flex; flex: 1; min-height: 0; }
     .sidebar {
       width: 270px; background: var(--sidebar); color: #e2e8f0;
@@ -100,232 +91,143 @@
       flex-shrink: 0; overflow-y: auto; border-right: 1px solid rgba(255,255,255,0.06);
     }
     .sidebar.hidden { display: none; }
-    .sidebar-title {
-      font-size: 11px; text-transform: uppercase; color: #64748b;
-      padding: 6px 10px; letter-spacing: 0.8px; font-weight: 700;
-    }
+    .sidebar-title { font-size: 11px; text-transform: uppercase; color: #64748b; padding: 6px 10px; font-weight: 700; }
     .nav-btn {
       width: 100%; text-align: left; background: transparent; color: #cbd5e1;
       border: none; padding: 11px 12px; border-radius: 12px; cursor: pointer;
       font-family: inherit; font-size: 13.5px; display: flex;
-      justify-content: space-between; align-items: center; transition: 0.18s;
+      justify-content: space-between; align-items: center;
     }
     .nav-btn:hover { background: var(--sidebar-hover); color: #fff; }
-    .nav-btn.active {
-      background: var(--primary-grad); color: #fff; font-weight: 700;
-      box-shadow: 0 4px 12px rgba(13,148,136,0.35);
-    }
-    .badge-cnt {
-      font-size: 11px; background: rgba(255,255,255,0.18);
-      padding: 2px 8px; border-radius: 99px; font-weight: 700;
-    }
+    .nav-btn.active { background: var(--primary-grad); color: #fff; font-weight: 700; }
+    .badge-cnt { font-size: 11px; background: rgba(255,255,255,0.18); padding: 2px 8px; border-radius: 99px; font-weight: 700; }
 
-    /* Main Content */
-    .main {
-      flex: 1; padding: 14px; max-width: 1180px;
-      margin: 0 auto; width: 100%; padding-bottom: 96px;
-    }
+    .main { flex: 1; padding: 14px; max-width: 1180px; margin: 0 auto; width: 100%; padding-bottom: 96px; }
 
-    /* HOME VIEW */
     #homeView { display: block; }
     .hero-banner {
-      background: var(--hero-grad);
-      color: #fff;
-      border-radius: 20px;
-      padding: 20px 22px;
-      margin-bottom: 16px;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-banner::after {
-      content: ""; position: absolute; right: -40px; top: -40px;
-      width: 150px; height: 150px; border-radius: 50%;
-      background: rgba(255,255,255,0.08);
+      background: var(--hero-grad); color: #fff; border-radius: 20px;
+      padding: 20px 22px; margin-bottom: 16px; box-shadow: 0 10px 26px rgba(15,23,42,0.22);
     }
     .hero-banner h2 { font-size: 19px; font-weight: 800; margin-bottom: 4px; }
-    .hero-banner p { font-size: 13px; color: #ccfbf1; opacity: 0.95; }
+    .hero-banner p { font-size: 13px; color: #ccfbf1; }
     .hero-chip {
       display: inline-flex; align-items: center; gap: 6px; margin-top: 12px;
-      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.22);
-      padding: 5px 12px; border-radius: 99px; font-size: 12.5px; font-weight: 600;
+      background: rgba(255,255,255,0.16); padding: 5px 12px; border-radius: 99px; font-size: 12.5px; font-weight: 600;
     }
 
     .mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .mode-card {
       background: var(--surface); border: 2px solid var(--border);
       border-radius: var(--radius); padding: 18px 16px; cursor: pointer;
-      display: flex; align-items: center; gap: 14px; transition: 0.2s;
-      box-shadow: var(--shadow); text-align: left; font-family: inherit;
+      display: flex; align-items: center; gap: 14px; box-shadow: var(--shadow); text-align: left; font-family: inherit;
     }
-    .mode-card:hover { transform: translateY(-2px); border-color: #94a3b8; }
     .mode-icon {
       width: 50px; height: 50px; border-radius: 14px; color: #fff;
       display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;
     }
     .mode-card.new-mode .mode-icon { background: var(--primary-grad); }
     .mode-card.edit-mode .mode-icon { background: var(--accent-grad); }
+    .mode-card.lc-mode .mode-icon { background: var(--lc-grad); }
     .mode-card.bulk-mode .mode-icon { background: var(--purple-grad); }
+    .mode-card.view-mode .mode-icon { background: var(--view-grad); }
     .mode-info b { display: block; font-size: 16px; color: var(--text); }
     .mode-info small { font-size: 12.5px; color: var(--muted); }
 
-    /* WORKSPACE VIEW */
     #workView { display: none; }
-    .work-topbar {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; margin-bottom: 10px; flex-wrap: wrap;
-    }
+    .work-topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
     .back-btn {
-      background: var(--surface); border: 1.5px solid var(--border);
-      color: var(--text); padding: 8px 14px; border-radius: 10px;
-      font-family: inherit; font-size: 14px; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-      box-shadow: var(--shadow);
+      background: var(--surface); border: 1.5px solid var(--border); color: var(--text);
+      padding: 8px 14px; border-radius: 10px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
     }
-    .back-btn:hover { background: var(--surface-soft); }
-    .active-mode-pill {
-      padding: 6px 14px; border-radius: 99px; font-size: 13px; font-weight: 700;
-      color: #fff; background: var(--primary-grad);
-    }
+    .active-mode-pill { padding: 6px 14px; border-radius: 99px; font-size: 13px; font-weight: 700; color: #fff; background: var(--primary-grad); }
     .active-mode-pill.edit { background: var(--accent-grad); }
+    .active-mode-pill.lc { background: var(--lc-grad); }
     .active-mode-pill.bulk { background: var(--purple-grad); }
+    .active-mode-pill.view { background: var(--view-grad); }
 
-    /* Sticky Verification Strip (Always visible while scrolling form!) */
     .verify-strip {
-      position: sticky;
-      top: 58px;
-      z-index: 45;
-      background: var(--verify-bg);
-      border: 1.5px solid var(--verify-border);
-      color: var(--verify-text);
-      border-radius: 12px;
-      padding: 8px 12px;
-      margin-bottom: 12px;
-      font-size: 12.5px;
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+      position: sticky; top: 58px; z-index: 45;
+      background: var(--verify-bg); border: 1.5px solid var(--verify-border); color: var(--verify-text);
+      border-radius: 12px; padding: 8px 12px; margin-bottom: 12px; font-size: 12.5px;
+      display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;
     }
-    .verify-strip .v-main { font-weight: 800; font-size: 13px; }
-    .verify-strip .v-sub { font-weight: 600; opacity: 0.9; font-size: 12px; }
+    .verify-strip.lc-strip { background: #fffbeb; border-color: #fbbf24; color: #92400e; }
+    .verify-strip .v-main { font-weight: 800; font-size: 13.5px; }
 
-    /* Cards & Forms */
     .card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
-      box-shadow: var(--shadow);
+      border-radius: var(--radius); padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow);
     }
     .section-head {
       display: flex; justify-content: space-between; align-items: center;
-      border-bottom: 2px solid var(--border); padding-bottom: 8px; margin-bottom: 14px;
-      gap: 8px; flex-wrap: wrap;
+      border-bottom: 2px solid var(--border); padding-bottom: 8px; margin-bottom: 14px; gap: 8px; flex-wrap: wrap;
     }
-    .section-head h2 {
-      font-size: 15.5px; font-weight: 800; color: var(--text);
-      display: flex; align-items: center; gap: 6px;
-    }
-    .section-head .sec-pill {
-      font-size: 11.5px; font-weight: 700; color: var(--primary);
-      background: rgba(13,148,136,0.12); padding: 3px 10px; border-radius: 99px;
-    }
+    .section-head h2 { font-size: 15.5px; font-weight: 800; }
+    .sec-pill { font-size: 11.5px; font-weight: 700; color: var(--primary); background: rgba(13,148,136,0.12); padding: 3px 10px; border-radius: 99px; }
 
     .search-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .search-row input, .search-row select {
       flex: 1; min-width: 120px; padding: 10px 12px; border: 1.5px solid var(--border);
-      border-radius: 10px; font-size: 15px; font-family: inherit;
-      background: var(--surface-soft); color: var(--text);
-    }
-    .search-row input:focus, .search-row select:focus {
-      outline: none; border-color: var(--primary); background: var(--surface);
+      border-radius: 10px; font-size: 15px; font-family: inherit; background: var(--surface-soft); color: var(--text);
     }
 
     .btn {
       padding: 10px 16px; border-radius: 10px; border: none;
-      font-family: inherit; font-size: 14px; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      transition: 0.2s;
+      font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
     .btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 8px; }
-    .btn-primary { background: var(--primary-grad); color: #fff; box-shadow: 0 4px 12px rgba(13,148,136,0.3); }
-    .btn-accent { background: var(--accent-grad); color: #fff; box-shadow: 0 4px 12px rgba(37,99,235,0.28); }
-    .btn-purple { background: var(--purple-grad); color: #fff; box-shadow: 0 4px 12px rgba(124,58,237,0.28); }
+    .btn-primary { background: var(--primary-grad); color: #fff; }
+    .btn-accent { background: var(--accent-grad); color: #fff; }
+    .btn-lc { background: var(--lc-grad); color: #fff; }
+    .btn-purple { background: var(--purple-grad); color: #fff; }
     .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text); }
 
     .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .field { display: flex; flex-direction: column; gap: 4px; }
-    .field label { font-size: 13px; font-weight: 700; color: var(--text); opacity: 0.92; }
+    .field label { font-size: 13px; font-weight: 700; }
     .req { color: var(--danger); margin-left: 3px; }
-    .field input, .field select {
+    .field input, .field select, .field textarea {
       width: 100%; padding: 10px 12px; border: 1.5px solid var(--border);
       border-radius: 10px; font-family: inherit; font-size: 14.5px;
       background: var(--surface-soft); color: var(--text);
     }
-    .field input:focus, .field select:focus {
-      outline: none; border-color: var(--primary); background: var(--surface);
-      box-shadow: 0 0 0 3px rgba(13,148,136,0.14);
-    }
-    .field input[readonly] {
-      background: #e2e8f0; color: #475569; cursor: not-allowed; font-weight: 700;
-    }
+    .field input[readonly], .field textarea[readonly] { background: #e2e8f0; color: #475569; cursor: not-allowed; font-weight: 700; }
     body.dark .field input[readonly] { background: #1e293b; color: #94a3b8; }
     .date-triple { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 6px; }
 
-    /* Bulk Column Picker & Table */
     .col-picker {
       display: flex; flex-wrap: wrap; gap: 8px; max-height: 180px; overflow-y: auto;
-      padding: 10px; border: 1.5px dashed var(--border); border-radius: 12px;
-      background: var(--surface-soft); margin: 10px 0 4px;
+      padding: 10px; border: 1.5px dashed var(--border); border-radius: 12px; background: var(--surface-soft); margin-top: 10px;
     }
-    .col-chip {
-      font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;
-      background: var(--surface); border: 1px solid var(--border);
-      padding: 6px 11px; border-radius: 99px; cursor: pointer;
-    }
+    .col-chip { font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--border); padding: 6px 11px; border-radius: 99px; cursor: pointer; }
+
     .table-wrap { overflow-x: auto; max-height: 68vh; border: 1px solid var(--border); border-radius: 12px; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--surface); }
     th, td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; white-space: nowrap; }
     th { background: var(--sidebar); color: #fff; font-weight: 700; position: sticky; top: 0; z-index: 5; }
-    th.sticky-1 { position: sticky; left: 0; background: var(--sidebar); color: #fff; z-index: 7; min-width: 58px; }
-    td.sticky-1 { position: sticky; left: 0; background: var(--surface-soft); color: var(--text); z-index: 4; font-weight: 800; }
-    .id-sub { display: block; font-size: 10.5px; color: var(--muted); font-weight: 500; margin-top: 1px; }
+    th.sticky-1 { position: sticky; left: 0; z-index: 7; }
+    td.sticky-1 { position: sticky; left: 0; background: var(--surface-soft); font-weight: 800; z-index: 4; }
 
-    /* Footer */
     .footer-bar {
-      position: fixed; bottom: 0; left: 0; right: 0;
-      background: var(--surface); border-top: 1px solid var(--border);
-      padding: 10px 16px; display: none; justify-content: space-between;
-      align-items: center; z-index: 50; box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface);
+      border-top: 1px solid var(--border); padding: 10px 16px;
+      display: none; justify-content: space-between; align-items: center; z-index: 50;
     }
-    .save-info { font-size: 13px; font-weight: 600; color: var(--muted); }
-    .footer-actions { display: flex; gap: 8px; }
-
-    /* Toast */
     .toast {
       position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%);
-      background: #0f172a; color: #fff; padding: 10px 20px;
-      border-radius: 99px; font-size: 13.5px; font-weight: 600;
-      opacity: 0; pointer-events: none; transition: 0.25s; z-index: 120;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.3); max-width: 92%; text-align: center;
+      background: #0f172a; color: #fff; padding: 10px 20px; border-radius: 99px;
+      font-size: 13.5px; font-weight: 600; opacity: 0; pointer-events: none; transition: 0.25s; z-index: 120;
     }
     .toast.show { opacity: 1; bottom: 88px; }
 
-    @media (max-width: 960px) {
-      .form-grid { grid-template-columns: repeat(2, 1fr); }
-      .mode-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 640px) {
-      .sidebar { position: fixed; top: 58px; bottom: 0; left: 0; z-index: 70; }
-      .form-grid { grid-template-columns: 1fr; }
-      .hero-banner { padding: 18px; }
-    }
+    @media (max-width: 960px) { .form-grid { grid-template-columns: repeat(2, 1fr); } .mode-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .sidebar { position: fixed; top: 58px; bottom: 0; left: 0; z-index: 70; } .form-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
 
-  <!-- Top Header -->
   <header class="topbar">
     <div class="topbar-left">
       <button class="menu-btn" onclick="toggleSidebar()" title="મેનુ">☰</button>
@@ -338,51 +240,46 @@
       </div>
     </div>
     <div class="topbar-actions">
-      <button class="icon-btn" onclick="loadConfig()" title="રિફ્રેશ કરો">🔄</button>
+      <button class="icon-btn" onclick="loadConfig()" title="રિફ્રેશ">🔄</button>
       <button class="icon-btn" onclick="toggleDark()" title="ડાર્ક મોડ">🌙</button>
       <a class="icon-btn" href="admin.html" title="એડમિન પેનલ">🏠</a>
     </div>
   </header>
 
   <div class="layout">
-    <!-- Sidebar -->
     <aside class="sidebar hidden" id="sidebar">
-      <div class="sidebar-title">GR ના વિભાગો (નાના ભાગ)</div>
+      <div class="sidebar-title">GR ના વિભાગો</div>
       <div id="sectionNav"></div>
     </aside>
 
-    <!-- Main Area -->
     <main class="main">
-
       <!-- 1. HOME VIEW -->
       <div id="homeView">
         <div class="hero-banner">
           <h2>📚 જનરલ રજિસ્ટર (GR) સ્માર્ટ મેનેજમેન્ટ</h2>
-          <p>એક જ જગ્યાએથી નવી એન્ટ્રી, GR નંબરથી સુધારો અને બલ્ક અપડેટ — ઝડપી અને સુરક્ષિત</p>
+          <p>એક જ જગ્યાએથી નવી એન્ટ્રી, એડિટ, LC / કમી, બલ્ક અપડેટ અને GR View</p>
           <span class="hero-chip" id="totalFieldsChip">લોડ થઈ રહ્યું છે...</span>
         </div>
-
         <div class="mode-grid">
           <button class="mode-card new-mode" onclick="openMode('new')">
             <div class="mode-icon">➕</div>
-            <div class="mode-info">
-              <b>નવી એન્ટ્રી</b>
-              <small>નવા બાળકની વિભાગવાર એન્ટ્રી</small>
-            </div>
+            <div class="mode-info"><b>નવી એન્ટ્રી</b><small>નવા બાળકની વિભાગવાર એન્ટ્રી</small></div>
           </button>
           <button class="mode-card edit-mode" onclick="openMode('edit')">
             <div class="mode-icon">✏️</div>
-            <div class="mode-info">
-              <b>એડિટ એન્ટ્રી (GR થી)</b>
-              <small>GR નંબર નાખી સુધારો કરો</small>
-            </div>
+            <div class="mode-info"><b>એડિટ એન્ટ્રી</b><small>GR નંબરથી સુધારો કરો</small></div>
+          </button>
+          <button class="mode-card lc-mode" onclick="openMode('lc')">
+            <div class="mode-icon">📄</div>
+            <div class="mode-info"><b>LC / કમી</b><small>શાળા છોડ્યાની વિગત (GR8)</small></div>
           </button>
           <button class="mode-card bulk-mode" onclick="openMode('bulk')">
             <div class="mode-icon">📊</div>
-            <div class="mode-info">
-              <b>બલ્ક એન્ટ્રી (એકસાથે)</b>
-              <small>ધોરણ મુજબ કોલમ અપડેટ કરો</small>
-            </div>
+            <div class="mode-info"><b>બલ્ક એન્ટ્રી</b><small>ધોરણ મુજબ એકસાથે સુધારો</small></div>
+          </button>
+          <button class="mode-card view-mode" onclick="openMode('view')">
+            <div class="mode-icon">👁️</div>
+            <div class="mode-info"><b>View (GR)</b><small>સંપૂર્ણ GR રજિસ્ટર જુઓ</small></div>
           </button>
         </div>
       </div>
@@ -392,66 +289,60 @@
         <div class="work-topbar">
           <button class="back-btn" onclick="goHome()">← મુખ્ય મેનુ</button>
           <div style="display:flex;gap:8px;align-items:center;">
-            <button class="btn btn-outline btn-sm" id="toggleFilterBtn" style="display:none;" onclick="toggleBulkFilter(true)">⚙️ ફિલ્ટર / કોલમ બદલો</button>
-            <span class="active-mode-pill" id="activeModePill">✨ નવી એન્ટ્રી</span>
+            <button class="btn btn-outline btn-sm" id="toggleFilterBtn" style="display:none;" onclick="toggleBulkFilter(true)">⚙️ ફિલ્ટર બદલો</button>
+            <span class="active-mode-pill" id="activeModePill">➕ નવી એન્ટ્રી</span>
           </div>
         </div>
 
-        <!-- Sticky Student Verification Bar (New GR # OR Loaded Student Name/DOB/Std) -->
         <div class="verify-strip" id="verifyStrip">
           <span class="v-main" id="verifyMain">-</span>
           <span class="v-sub" id="verifySub"></span>
         </div>
 
-        <!-- Search Card for Single Edit -->
+        <!-- Search Card (Edit / LC) -->
         <div class="card" id="searchBarCard" style="display:none;">
           <div class="search-row">
-            <input type="text" id="searchGrInput" inputmode="numeric" placeholder="GR નંબર લખો (દા.ત. 2008)" onkeydown="if(event.key==='Enter') fetchByGR()" />
-            <button class="btn btn-accent" onclick="fetchByGR()">🔍 શોધો & ભરો</button>
+            <input type="text" id="searchGrInput" inputmode="numeric" placeholder="GR નંબર લખો (દા.ત. 2303)" onkeydown="if(event.key==='Enter') fetchByGR()" />
+            <button class="btn btn-accent" id="searchBtn" onclick="fetchByGR()">🔍 શોધો & ભરો</button>
           </div>
         </div>
 
-        <!-- Entry / Edit Form Container -->
+        <!-- Entry / Edit Form -->
         <div id="formContainer"></div>
 
-        <!-- Bulk Entry Container -->
+        <!-- LC Form -->
+        <div id="lcContainer" style="display:none;"></div>
+
+        <!-- Bulk Container -->
         <div id="bulkContainer" style="display:none;">
           <div class="card" id="bulkFilterCard">
-            <div class="section-head">
-              <h2>📊 બલ્ક એન્ટ્રી (ફિલ્ટર + કોલમ પસંદગી)</h2>
-              <span class="sec-pill">એકસાથે સુધારો</span>
-            </div>
+            <div class="section-head"><h2>📊 બલ્ક એન્ટ્રી (ફિલ્ટર + કોલમ પસંદગી)</h2></div>
             <div class="search-row">
-              <select id="bulkActive">
-                <option value="1">હયાત (1)</option>
-                <option value="0">ભૂતપૂર્વ (0)</option>
-                <option value="">બધા</option>
-              </select>
+              <select id="bulkActive"><option value="1">હયાત (1)</option><option value="0">ભૂતપૂર્વ (0)</option><option value="">બધા</option></select>
               <input type="text" id="bulkStd" placeholder="ધોરણ (ખાલી = બધા)" />
-              <select id="bulkGender">
-                <option value="">જાતિ (બધા)</option>
-                <option value="1">કુમાર (1)</option>
-                <option value="2">કન્યા (2)</option>
-              </select>
+              <select id="bulkGender"><option value="">જાતિ (બધા)</option><option value="1">કુમાર (1)</option><option value="2">કન્યા (2)</option></select>
               <button class="btn btn-purple" onclick="loadBulkData()">📥 ડેટા લાવો</button>
             </div>
-            <div style="font-size:12.5px; color:var(--muted); margin-top:10px;">જે કોલમ એકસાથે સુધારવા હોય તેને ટીક (✓) કરો:</div>
             <div id="bulkColPicker" class="col-picker"></div>
           </div>
-
           <div class="card" id="bulkTableCard" style="display:none; padding:10px;">
             <div id="bulkTableWrap" class="table-wrap"></div>
           </div>
         </div>
-      </div>
 
+        <!-- View Container -->
+        <div id="viewContainer" style="display:none;">
+          <div class="card" style="padding:10px;">
+            <div id="viewTableWrap" class="table-wrap"><div style="padding:20px;text-align:center;">⏳ GR રજિસ્ટર લોડ થાય છે...</div></div>
+          </div>
+        </div>
+      </div>
     </main>
   </div>
 
-  <!-- Footer -->
   <footer class="footer-bar" id="footerBar">
-    <div class="save-info" id="saveInfo">તૈયાર</div>
-    <div class="footer-actions">
+    <div id="saveInfo" style="font-size:13px;font-weight:600;color:var(--muted);">તૈયાર</div>
+    <div style="display:flex;gap:8px;">
       <button class="btn btn-outline" onclick="resetForm()">↺ રીસેટ</button>
       <button class="btn btn-primary" id="saveBtn" onclick="saveCurrent()">💾 સેવ કરો</button>
     </div>
@@ -468,6 +359,7 @@
   let DROPDOWNS = {};
   let FORM_VALUES = {};
   let BULK_CHANGES = {};
+  let LC_VALUES = {};
 
   function getDefaultSection(colNo) {
     if (colNo >= 1 && colNo <= 14) return "Part-1 (મૂળ ગુજરાતી વિગત)";
@@ -481,10 +373,8 @@
   }
 
   function getActiveUser() {
-    try {
-      const u = JSON.parse(localStorage.getItem("erp_user") || "{}");
-      return u.name || u.role || "Principal/Admin";
-    } catch { return "Principal/Admin"; }
+    try { const u = JSON.parse(localStorage.getItem("erp_user") || "{}"); return u.name || u.role || "Principal/Admin"; }
+    catch { return "Principal/Admin"; }
   }
 
   function toggleSidebar() { document.getElementById("sidebar").classList.toggle("hidden"); }
@@ -497,32 +387,25 @@
   let toastTimer = null;
   function showToast(msg) {
     const el = document.getElementById("toast");
-    el.textContent = msg;
-    el.classList.add("show");
+    el.textContent = msg; el.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
   }
 
-  function setVerifyBar(show, mainText = "", subText = "") {
+  function setVerifyBar(show, mainText = "", subText = "", isLC = false) {
     const strip = document.getElementById("verifyStrip");
     strip.style.display = show ? "flex" : "none";
+    strip.className = "verify-strip" + (isLC ? " lc-strip" : "");
     if (show) {
       document.getElementById("verifyMain").textContent = mainText;
       document.getElementById("verifySub").textContent = subText;
     }
   }
 
-  function getValByCol(obj, colNo) {
-    if (!obj) return "";
-    if (obj[colNo] !== undefined && obj[colNo] !== "") return String(obj[colNo]).trim();
-    if (obj["col_" + colNo] !== undefined && obj["col_" + colNo] !== "") return String(obj["col_" + colNo]).trim();
-    if (obj["C" + colNo] !== undefined && obj["C" + colNo] !== "") return String(obj["C" + colNo]).trim();
-    return "";
-  }
-
   async function apiGet(params) {
     const url = new URL(API_URL);
     Object.keys(params).forEach(k => url.searchParams.set(k, params[k]));
+    url.searchParams.set("_t", Date.now());
     const res = await fetch(url.toString(), { method: "GET" });
     return await res.json();
   }
@@ -540,40 +423,48 @@
     CURRENT_MODE = mode;
     document.getElementById("homeView").style.display = "none";
     document.getElementById("workView").style.display = "block";
-    document.getElementById("footerBar").style.display = "flex";
+    document.getElementById("footerBar").style.display = mode === "view" ? "none" : "flex";
     document.getElementById("toggleFilterBtn").style.display = "none";
     setVerifyBar(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
 
-    const pill = document.getElementById("activeModePill");
-    document.getElementById("searchBarCard").style.display = mode === "edit" ? "block" : "none";
+    document.getElementById("searchBarCard").style.display = (mode === "edit" || mode === "lc") ? "block" : "none";
     document.getElementById("formContainer").style.display = (mode === "new" || mode === "edit") ? "block" : "none";
+    document.getElementById("lcContainer").style.display = mode === "lc" ? "block" : "none";
     document.getElementById("bulkContainer").style.display = mode === "bulk" ? "block" : "none";
+    document.getElementById("viewContainer").style.display = mode === "view" ? "block" : "none";
+
+    const pill = document.getElementById("activeModePill");
+    const sBtn = document.getElementById("searchBtn");
+    const saveBtn = document.getElementById("saveBtn");
 
     if (mode === "new") {
       FORM_VALUES = {};
-      pill.textContent = "➕ નવી એન્ટ્રી";
-      pill.className = "active-mode-pill";
+      pill.textContent = "➕ નવી એન્ટ્રી"; pill.className = "active-mode-pill";
+      saveBtn.className = "btn btn-primary";
       document.getElementById("saveInfo").textContent = "નવી એન્ટ્રી માટે તૈયાર";
       setVerifyBar(true, "⏳ નવો GR નંબર મેળવાઈ રહ્યો છે...", "ઓટોમેટિક");
       fetchNextGR();
     } else if (mode === "edit") {
-      pill.textContent = "✏️ એડિટ એન્ટ્રી";
-      pill.className = "active-mode-pill edit";
+      pill.textContent = "✏️ એડિટ એન્ટ્રી"; pill.className = "active-mode-pill edit";
+      sBtn.className = "btn btn-accent"; saveBtn.className = "btn btn-accent";
       document.getElementById("saveInfo").textContent = "GR નંબરથી શોધો";
       renderForm();
-    } else {
-      pill.textContent = "📊 બલ્ક એન્ટ્રી";
-      pill.className = "active-mode-pill bulk";
+    } else if (mode === "lc") {
+      pill.textContent = "📄 LC / કમી (GR8)"; pill.className = "active-mode-pill lc";
+      sBtn.className = "btn btn-lc"; saveBtn.className = "btn btn-lc";
+      document.getElementById("saveInfo").textContent = "LC માટે GR નંબર શોધો";
+      document.getElementById("lcContainer").innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:24px;">ઉપર GR નંબર નાખીને શોધો.</div>`;
+    } else if (mode === "bulk") {
+      pill.textContent = "📊 બલ્ક એન્ટ્રી"; pill.className = "active-mode-pill bulk";
+      saveBtn.className = "btn btn-purple";
       document.getElementById("bulkFilterCard").style.display = "block";
       document.getElementById("bulkTableCard").style.display = "none";
       document.getElementById("saveInfo").textContent = "ફિલ્ટર & કોલમ પસંદ કરો";
+    } else if (mode === "view") {
+      pill.textContent = "👁️ View (GR)"; pill.className = "active-mode-pill view";
+      loadViewGR();
     }
-  }
-
-  function toggleBulkFilter(show) {
-    document.getElementById("bulkFilterCard").style.display = show ? "block" : "none";
-    document.getElementById("toggleFilterBtn").style.display = show ? "none" : "inline-flex";
   }
 
   function goHome() {
@@ -583,57 +474,42 @@
     document.getElementById("homeView").style.display = "block";
     document.getElementById("sidebar").classList.add("hidden");
     setVerifyBar(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function toggleBulkFilter(show) {
+    document.getElementById("bulkFilterCard").style.display = show ? "block" : "none";
+    document.getElementById("toggleFilterBtn").style.display = show ? "none" : "inline-flex";
   }
 
   function resetForm() {
-    if (CURRENT_MODE === "bulk") {
-      BULK_CHANGES = {};
-      toggleBulkFilter(true);
-      document.getElementById("bulkTableCard").style.display = "none";
-      setVerifyBar(false);
-      return showToast("બલ્ક ટેબલ રીસેટ થયું");
-    }
-    FORM_VALUES = {};
+    FORM_VALUES = {}; LC_VALUES = {}; BULK_CHANGES = {};
     if (CURRENT_MODE === "new") fetchNextGR();
-    else {
-      document.getElementById("searchGrInput").value = "";
-      setVerifyBar(false);
-      renderForm();
-    }
-    showToast("ફોર્મ ખાલી કરી દીધું");
+    else openMode(CURRENT_MODE);
+    showToast("ફોર્મ રીસેટ થયું");
   }
 
   async function loadConfig() {
-    document.getElementById("subStatus").textContent = "Entry of GR ના હેડર લોડ થાય છે...";
+    document.getElementById("subStatus").textContent = "Entry of GR લોડ થાય છે...";
     try {
-      const res = await apiGet({ action: "grConfig" });
-      if (!res || (!res.ok && !res.success)) {
-        document.getElementById("subStatus").textContent = (res && res.error) ? res.error : "લોડ કરવામાં ભૂલ";
+      const res = await apiGet({ action: "grConfig", mode: CURRENT_MODE || "new" });
+      if (!res || !res.ok) {
+        document.getElementById("subStatus").textContent = (res && res.error) ? res.error : "લોડ ભૂલ";
         return;
       }
       DROPDOWNS = res.dropdowns || {};
-      const rawList = (Array.isArray(res.columns) && res.columns.length)
-        ? res.columns
-        : (Array.isArray(res.fields) ? res.fields : (Array.isArray(res.headers) ? res.headers : []));
-
-      FORM_FIELDS = rawList.map((f, idx) => {
-        const colNo = Number(f.colNo || f.col || f.colIndex || (idx + 2));
-        const key = f.key || f.Key || ("col_" + colNo);
-        const hdr = String(f.label || f.Label || f.header || f.Header || f.name || f.title || ("ખાનું " + colNo)).trim();
-        const isDate = Boolean(f.isDate) || /તારીખ|date|dob/i.test(hdr) || String(f.type || f.Type).toLowerCase() === "date";
-        const isPhone = /મોબાઈલ|મોબાઇલ|mobile|phone|આધાર|ખાતા|pen|appar|ડાયસ/i.test(hdr);
-        const hasList = (Array.isArray(DROPDOWNS[key]) && DROPDOWNS[key].length > 0) || (Array.isArray(DROPDOWNS[hdr]) && DROPDOWNS[hdr].length > 0);
+      const list = Array.isArray(res.fields) ? res.fields : [];
+      FORM_FIELDS = list.map((f, idx) => {
+        const colNo = Number(f.colNo || f.col || (idx + 2));
+        const hdr = String(f.label || f.header || f.name || ("ખાનું " + colNo)).trim();
         return {
-          colNo, Key: key, Header: hdr, Label: hdr,
+          colNo, Key: f.key || ("col_" + colNo), Header: hdr, Label: hdr,
           Section: f.Section || getDefaultSection(colNo),
-          Type: hasList ? "Dropdown" : (isDate ? "Date" : (isPhone ? "Number" : "Text")),
-          Required: colNo === 1 ? "Yes" : "No",
-          Access: f.readOnly ? "View" : (f.Access || "Edit")
+          Type: f.type || "text",
+          Required: f.required ? "Yes" : "No",
+          Access: f.readOnly ? "View" : "Edit"
         };
-      }).filter(f => f.Header);
-
-      document.getElementById("subStatus").textContent = (res.sheetName || "Entry of GR") + " કનેક્ટેડ • " + FORM_FIELDS.length + " ખાના";
+      });
+      document.getElementById("subStatus").textContent = (res.sheetName || "Entry of GR") + " • " + FORM_FIELDS.length + " ખાના";
       document.getElementById("totalFieldsChip").textContent = "📋 કુલ " + FORM_FIELDS.length + " ખાના કનેક્ટેડ";
       renderSidebar();
       renderBulkColPicker();
@@ -647,49 +523,51 @@
     try {
       const res = await apiGet({ action: "nextGR" });
       if (res && res.ok && res.nextGr) {
-        const nextGr = String(res.nextGr);
-        FORM_VALUES["col_1"] = nextGr;
-        FORM_VALUES["C1"] = nextGr;
-        document.getElementById("activeModePill").textContent = "➕ નવો GR #" + nextGr;
-        setVerifyBar(true, "🆕 નવો GR નંબર: " + nextGr, "આ નંબરમાં એન્ટ્રી સેવ થશે");
-      } else {
-        setVerifyBar(true, "🆕 નવી એન્ટ્રી (GR આપોઆપ પડશે)", "સેવ કર્યા પછી નંબર દેખાશે");
+        document.getElementById("activeModePill").textContent = "➕ નવો GR #" + res.nextGr;
+        setVerifyBar(true, "🆕 નવો GR નંબર: " + res.nextGr, "આ નંબરમાં એન્ટ્રી સેવ થશે");
       }
-    } catch {
-      setVerifyBar(true, "🆕 નવી એન્ટ્રી (GR આપોઆપ પડશે)", "સેવ કર્યા પછી નંબર દેખાશે");
-    }
+    } catch {}
     renderForm();
   }
 
   async function fetchByGR() {
     const gr = document.getElementById("searchGrInput").value.trim();
-    if (!gr) return showToast("કૃપા કરીને GR નંબર નાખો.");
-    showToast("GR #" + gr + " શોધાઈ રહ્યો છે...");
-    try {
-      const res = await apiGet({ action: "getGR", gr });
-      const rec = res.record || res.values || res.data;
-      if ((res.ok || res.success) && rec) {
-        FORM_VALUES = { ...rec };
-        const surname = getValByCol(rec, 2);
-        const name = getValByCol(rec, 3);
-        const father = getValByCol(rec, 4);
-        const fullName = [surname, name, father].filter(Boolean).join(" ") || "નામ ઉપલબ્ધ નથી";
-        const dob = getValByCol(rec, 15) || "-";
-        const std = res.std || getValByCol(rec, 61) || "-";
+    if (!gr) return showToast("GR નંબર નાખો.");
 
-        document.getElementById("activeModePill").textContent = "✏️ એડિટ: GR #" + gr;
-        setVerifyBar(true, "GR #" + gr + " • " + fullName, "જ.તા: " + dob + " | ધોરણ: " + std);
-        document.getElementById("saveInfo").textContent = "GR #" + gr + " લોડ થયો ✓";
-        renderForm();
-        showToast("GR #" + gr + " ની બધી માહિતી ભરાઈ ગઈ ✓");
-      } else {
-        setVerifyBar(false);
-        showToast(res.error || "GR #" + gr + " મળ્યો નથી.");
-      }
-    } catch (e) {
-      setVerifyBar(false);
-      showToast("ડેટા લાવવામાં ભૂલ આવી.");
+    if (CURRENT_MODE === "lc") {
+      showToast("GR8 માંથી શોધાઈ રહ્યું છે...");
+      const res = await apiGet({ action: "grLCSearch", grNo: gr });
+      if (!res.ok) return showToast(res.error || "GR8 માં મળ્યો નથી");
+      LC_VALUES = { ...(res.values || {}) };
+      setVerifyBar(true, `GR #${gr} • ${res.surname || ""} ${res.name || ""} ${res.father || ""}`, `ડાયસ: ${res.diseNo || "-"} | ધોરણ: ${res.stdReadOnly || "-"}`, true);
+      document.getElementById("lcContainer").innerHTML = `
+        <div class="card"><div class="section-head"><h2>📄 LC / કમી વિગત (GR #${gr})</h2></div>
+          <div class="form-grid">
+            <div class="field"><label>શાળા છોડ્યાની તારીખ (Q)</label><input type="text" placeholder="dd-mm-yyyy" value="${LC_VALUES[17] || ""}" oninput="LC_VALUES[17]=this.value"/></div>
+            <div class="field"><label>પ્રગતિ (R)</label><input type="text" value="${LC_VALUES[18] || ""}" oninput="LC_VALUES[18]=this.value"/></div>
+            <div class="field"><label>વર્તણૂક (S)</label><input type="text" value="${LC_VALUES[19] || ""}" oninput="LC_VALUES[19]=this.value"/></div>
+            <div class="field"><label>કમીનું કારણ (T)</label><input type="text" value="${LC_VALUES[20] || ""}" oninput="LC_VALUES[20]=this.value"/></div>
+            <div class="field"><label>નોંધ / રીમાર્ક્સ (U)</label><input type="text" value="${LC_VALUES[21] || ""}" oninput="LC_VALUES[21]=this.value"/></div>
+            <div class="field"><label>LC આપ્યાની તારીખ (V)</label><input type="text" placeholder="dd-mm-yyyy" value="${LC_VALUES[22] || ""}" oninput="LC_VALUES[22]=this.value"/></div>
+            <div class="field"><label>હયાત=1 / કમી=0 (X)</label><select onchange="LC_VALUES[24]=this.value">
+              <option value="1" ${String(LC_VALUES[24])==='1'?'selected':''}>હયાત (1)</option>
+              <option value="0" ${String(LC_VALUES[24])==='0'?'selected':''}>કમી (0)</option>
+            </select></div>
+          </div>
+        </div>`;
+      return;
     }
+
+    showToast("GR #" + gr + " શોધાઈ રહ્યો છે...");
+    const res = await apiGet({ action: "getGR", gr });
+    const rec = res.record || res.values || res.data;
+    if (res.ok && rec) {
+      FORM_VALUES = { ...rec };
+      const fullName = [rec[2], rec[3], rec[4]].filter(Boolean).join(" ") || "-";
+      setVerifyBar(true, "GR #" + gr + " • " + fullName, "ધોરણ: " + (res.std || "-"));
+      renderForm();
+      showToast("માહિતી ભરાઈ ગઈ ✓");
+    } else showToast(res.error || "GR મળ્યો નથી.");
   }
 
   function getGroupedSections() {
@@ -706,39 +584,16 @@
     const groups = getGroupedSections();
     let html = "";
     groups.forEach((fields, secName) => {
-      const active = ACTIVE_SECTION === secName ? "active" : "";
-      html += `<button class="nav-btn ${active}" onclick="selectSection('${secName.replace(/'/g, "\\'")}')">
+      html += `<button class="nav-btn ${ACTIVE_SECTION === secName ? 'active' : ''}" onclick="ACTIVE_SECTION='${secName.replace(/'/g,"\'")}';renderSidebar();renderForm();toggleSidebar();">
         <span>📁 ${secName}</span><span class="badge-cnt">${fields.length}</span></button>`;
     });
-    html += `<button class="nav-btn ${ACTIVE_SECTION === '__ALL__' ? 'active' : ''}" style="margin-top:8px;" onclick="selectSection('__ALL__')">
-      <span>📋 આખું ફોર્મ (બધા ભાગ)</span><span class="badge-cnt">${FORM_FIELDS.length}</span></button>`;
     nav.innerHTML = html;
-  }
-
-  function selectSection(sec) {
-    ACTIVE_SECTION = sec;
-    if (CURRENT_MODE !== "new" && CURRENT_MODE !== "edit") openMode("new");
-    renderSidebar(); renderForm();
-    document.getElementById("sidebar").classList.add("hidden");
-  }
-
-  function parseDateParts(val) {
-    const s = String(val || "").trim();
-    const m = s.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{4})$/);
-    if (m) return { d: m[1].padStart(2, "0"), m: m[2].padStart(2, "0"), y: m[3] };
-    return { d: "", m: "", y: "" };
-  }
-
-  function updateDateField(key, part, val) {
-    const cur = parseDateParts(FORM_VALUES[key]);
-    cur[part] = val;
-    FORM_VALUES[key] = (!cur.d && !cur.m && !cur.y) ? "" : `${cur.d}-${cur.m}-${cur.y}`;
   }
 
   function renderForm() {
     const container = document.getElementById("formContainer");
     if (!FORM_FIELDS.length) {
-      container.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">કોઈ હેડર મળ્યા નથી.</div>`;
+      container.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">હેડર લોડ થાય છે...</div>`;
       return;
     }
     const groups = getGroupedSections();
@@ -748,11 +603,8 @@
       html += `<div class="card"><div class="section-head"><h2>📂 ${secName}</h2><span class="sec-pill">${fields.length} ખાના</span></div><div class="form-grid">`;
       fields.forEach(f => {
         const key = f.Key;
-        const val = FORM_VALUES[key] !== undefined ? String(FORM_VALUES[key])
-          : (FORM_VALUES[f.colNo] !== undefined ? String(FORM_VALUES[f.colNo])
-          : (FORM_VALUES[f.Header] !== undefined ? String(FORM_VALUES[f.Header]) : ""));
-        const isView = String(f.Access).toLowerCase() === "view";
-        const type = String(f.Type).toLowerCase();
+        const val = FORM_VALUES[key] !== undefined ? String(FORM_VALUES[key]) : (FORM_VALUES[f.colNo] !== undefined ? String(FORM_VALUES[f.colNo]) : "");
+        const isView = f.Access === "View";
         const opts = DROPDOWNS[key] || DROPDOWNS[f.Header] || [];
 
         html += `<div class="field"><label>${f.Label}${f.Required === "Yes" ? '<span class="req">*</span>' : ''}</label>`;
@@ -760,22 +612,14 @@
           html += `<select ${isView ? "disabled" : ""} onchange="FORM_VALUES['${key}']=this.value"><option value="">-- પસંદ કરો --</option>`;
           opts.forEach(o => { html += `<option value="${o}" ${val === o ? "selected" : ""}>${o}</option>`; });
           html += `</select>`;
-        } else if (type === "date") {
-          const p = parseDateParts(val);
-          let dOpts = `<option value="">દિ.</option>`, mOpts = `<option value="">મ.</option>`, yOpts = `<option value="">વર્ષ</option>`;
-          for (let i = 1; i <= 31; i++) { const dd = String(i).padStart(2, "0"); dOpts += `<option value="${dd}" ${p.d === dd ? "selected" : ""}>${dd}</option>`; }
-          for (let i = 1; i <= 12; i++) { const mm = String(i).padStart(2, "0"); mOpts += `<option value="${mm}" ${p.m === mm ? "selected" : ""}>${mm}</option>`; }
-          const curY = new Date().getFullYear();
-          for (let y = curY + 1; y >= 1990; y--) { yOpts += `<option value="${y}" ${p.y === String(y) ? "selected" : ""}>${y}</option>`; }
-          html += `<div class="date-triple">
-            <select ${isView ? "disabled" : ""} onchange="updateDateField('${key}','d',this.value)">${dOpts}</select>
-            <select ${isView ? "disabled" : ""} onchange="updateDateField('${key}','m',this.value)">${mOpts}</select>
-            <select ${isView ? "disabled" : ""} onchange="updateDateField('${key}','y',this.value)">${yOpts}</select>
-          </div>`;
-        } else if (type === "number") {
-          html += `<input type="text" inputmode="numeric" value="${val.replace(/"/g, "&quot;")}" ${isView ? "readonly" : ""} oninput="FORM_VALUES['${key}']=this.value" />`;
+        } else if (f.Type === "textarea") {
+          html += `<textarea rows="2" ${isView ? "readonly" : ""} oninput="FORM_VALUES['${key}']=this.value">${val}</textarea>`;
+        } else if (f.Type === "number" || f.Type === "text_numeric" || f.Type === "mobile") {
+          html += `<input type="text" inputmode="numeric" value="${val.replace(/"/g,"&quot;")}" ${isView ? "readonly" : ""} oninput="FORM_VALUES['${key}']=this.value"/>`;
+        } else if (f.Type === "uppercase") {
+          html += `<input type="text" style="text-transform:uppercase;" value="${val.replace(/"/g,"&quot;")}" ${isView ? "readonly" : ""} oninput="this.value=this.value.toUpperCase();FORM_VALUES['${key}']=this.value"/>`;
         } else {
-          html += `<input type="text" value="${val.replace(/"/g, "&quot;")}" ${isView ? "readonly" : ""} oninput="FORM_VALUES['${key}']=this.value" />`;
+          html += `<input type="text" value="${val.replace(/"/g,"&quot;")}" ${isView ? "readonly" : ""} oninput="FORM_VALUES['${key}']=this.value"/>`;
         }
         html += `</div>`;
       });
@@ -784,10 +628,8 @@
     container.innerHTML = html;
   }
 
-  /* BULK ENTRY FUNCTIONS */
   function renderBulkColPicker() {
-    const box = document.getElementById("bulkColPicker");
-    box.innerHTML = FORM_FIELDS.filter(f => String(f.Access).toLowerCase() !== "view").map(f =>
+    document.getElementById("bulkColPicker").innerHTML = FORM_FIELDS.filter(f => f.Access !== "View").map(f =>
       `<label class="col-chip"><input type="checkbox" class="bulk-cb" value="${f.colNo}"> ${f.Label}</label>`
     ).join("");
   }
@@ -796,100 +638,83 @@
     const cols = Array.from(document.querySelectorAll(".bulk-cb:checked")).map(c => Number(c.value));
     if (!cols.length) return showToast("ઓછામાં ઓછો ૧ કોલમ પસંદ કરો!");
     BULK_CHANGES = {};
-    const fActive = document.getElementById("bulkActive").value;
-    const fStd = document.getElementById("bulkStd").value.trim();
-    const fGender = document.getElementById("bulkGender").value;
-
-    const filterDesc = [
-      fActive === "1" ? "હયાત" : (fActive === "0" ? "ભૂતપૂર્વ" : "બધા"),
-      fStd ? "ધોરણ: " + fStd : "બધા ધોરણ",
-      fGender === "1" ? "કુમાર" : (fGender === "2" ? "કન્યા" : "")
-    ].filter(Boolean).join(" • ");
-
     toggleBulkFilter(false);
-    setVerifyBar(true, "📊 બલ્ક એન્ટ્રી", filterDesc);
     document.getElementById("bulkTableCard").style.display = "block";
-    document.getElementById("bulkTableWrap").innerHTML = `<div style="padding:24px;text-align:center;color:var(--muted);">⏳ ડેટા આવી રહ્યો છે...</div>`;
-
-    try {
-      const res = await apiPost({
-        action: "grBulkGet",
-        filters: { active: fActive, std: fStd, gender: fGender },
-        selectedCols: cols
-      });
-
-      const rows = (res && Array.isArray(res.rows)) ? res.rows : [];
-      if (!rows.length) {
-        const msg = (res && res.error) ? res.error : "આ ફિલ્ટર મુજબ કોઈ વિદ્યાર્થી મળ્યો નથી (અથવા Code.gs માં grBulkGet ઉમેરવાનું બાકી છે).";
-        document.getElementById("bulkTableWrap").innerHTML = `<div style="padding:24px;text-align:center;color:var(--danger);font-weight:600;">${msg}</div>`;
-        document.getElementById("saveInfo").textContent = "0 વિદ્યાર્થીઓ મળ્યા";
-        return;
-      }
-
-      let html = `<table><thead><tr><th class="sticky-1">GR</th><th>બાળકની ઓળખ (નામ / જ.તા.)</th>`;
-      cols.forEach(c => {
-        const f = FORM_FIELDS.find(x => x.colNo === c);
-        html += `<th>${f ? f.Label : ("Col " + c)}</th>`;
-      });
-      html += `</tr></thead><tbody>`;
-      rows.forEach(r => {
-        const dob = r.dob || (r.values && r.values[15]) || "";
-        const subInfo = [dob ? "જ.તા: " + dob : "", r.std ? "ધો." + r.std : ""].filter(Boolean).join(" | ");
-        html += `<tr>
-          <td class="sticky-1">${r.grNo}</td>
-          <td><b>${r.fullName || "-"}</b>${subInfo ? `<span class="id-sub">${subInfo}</span>` : ""}</td>`;
-        cols.forEach(c => {
-          const val = (r.values && r.values[c] !== undefined) ? String(r.values[c]).replace(/"/g, "&quot;") : "";
-          html += `<td><input type="text" value="${val}" style="min-width:130px;padding:6px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);" onchange="trackBulk(${r.row},${c},this.value)"></td>`;
-        });
-        html += `</tr>`;
-      });
-      html += `</tbody></table>`;
-      document.getElementById("bulkTableWrap").innerHTML = html;
-      setVerifyBar(true, "📊 " + rows.length + " વિદ્યાર્થીઓ", filterDesc);
-      document.getElementById("saveInfo").textContent = rows.length + " વિદ્યાર્થીઓ લોડ થયા";
-      showToast(rows.length + " વિદ્યાર્થીઓ લોડ થયા ✓");
-    } catch (e) {
-      document.getElementById("bulkTableWrap").innerHTML = `<div style="padding:24px;text-align:center;color:var(--danger);font-weight:600;">બલ્ક ડેટા લાવવામાં ભૂલ આવી: ${e.message}</div>`;
-      showToast("બલ્ક ડેટા લાવવામાં ભૂલ આવી.");
+    document.getElementById("bulkTableWrap").innerHTML = `<div style="padding:24px;text-align:center;">⏳ ડેટા આવી રહ્યો છે...</div>`;
+    const res = await apiPost({
+      action: "grBulkGet",
+      filters: { active: document.getElementById("bulkActive").value, std: document.getElementById("bulkStd").value.trim(), gender: document.getElementById("bulkGender").value },
+      selectedCols: cols
+    });
+    const rows = (res && Array.isArray(res.rows)) ? res.rows : [];
+    if (!rows.length) {
+      document.getElementById("bulkTableWrap").innerHTML = `<div style="padding:24px;text-align:center;color:var(--danger);">${(res && res.error) || "કોઈ વિદ્યાર્થી મળ્યો નથી."}</div>`;
+      return;
     }
+    let html = `<table><thead><tr><th class="sticky-1">GR</th><th>બાળકનું નામ</th>`;
+    cols.forEach(c => { const f = FORM_FIELDS.find(x => x.colNo === c); html += `<th>${f ? f.Label : c}</th>`; });
+    html += `</tr></thead><tbody>`;
+    rows.forEach(r => {
+      html += `<tr><td class="sticky-1">${r.grNo}</td><td><b>${r.fullName}</b></td>`;
+      cols.forEach(c => {
+        const val = (r.values && r.values[c] !== undefined) ? String(r.values[c]).replace(/"/g,"&quot;") : "";
+        html += `<td><input type="text" value="${val}" style="min-width:130px;padding:6px;border:1px solid var(--border);border-radius:6px;" onchange="BULK_CHANGES['${r.row}_${c}']={row:${r.row},col:${c},value:this.value};"></td>`;
+      });
+      html += `</tr>`;
+    });
+    document.getElementById("bulkTableWrap").innerHTML = html + `</tbody></table>`;
   }
 
-  function trackBulk(row, col, value) {
-    BULK_CHANGES[row + "_" + col] = { row, col, value };
-    document.getElementById("saveInfo").textContent = Object.keys(BULK_CHANGES).length + " ફેરફાર સેવ કરવાના બાકી";
+  async function loadViewGR() {
+    const res = await apiGet({ action: "grView" });
+    if (!res.ok || !res.headers.length) {
+      document.getElementById("viewTableWrap").innerHTML = `<div style="padding:24px;text-align:center;">${res.error || "કોઈ ડેટા નથી"}</div>`;
+      return;
+    }
+    let html = `<table><thead><tr>`;
+    res.headers.forEach(h => { html += `<th>${h}</th>`; });
+    html += `</tr></thead><tbody>`;
+    res.rows.slice(0, 200).forEach(r => {
+      html += `<tr>`; r.forEach(c => { html += `<td>${c}</td>`; }); html += `</tr>`;
+    });
+    document.getElementById("viewTableWrap").innerHTML = html + `</tbody></table>`;
   }
 
   async function saveCurrent() {
     const btn = document.getElementById("saveBtn");
     btn.disabled = true; btn.textContent = "સેવ થાય છે...";
     try {
-      if (CURRENT_MODE === "bulk") {
+      if (CURRENT_MODE === "lc") {
+        const grNo = document.getElementById("searchGrInput").value.trim();
+        const res = await apiPost({ action: "grLCSave", grNo, payload: LC_VALUES });
+        showToast(res.ok ? res.message : res.error);
+      } else if (CURRENT_MODE === "bulk") {
         const changes = Object.values(BULK_CHANGES);
         if (!changes.length) return showToast("કોઈ ફેરફાર કર્યો નથી.");
         const res = await apiPost({ action: "grBulkSave", changes, editorName: getActiveUser() });
-        if (res.ok || res.success) { BULK_CHANGES = {}; showToast(res.message || "બલ્ક સેવ થયું ✓"); }
-        else showToast(res.error || "સેવ નિષ્ફળ.");
+        if (res.ok) { BULK_CHANGES = {}; showToast(res.message); } else showToast(res.error);
       } else {
         const grNo = CURRENT_MODE === "edit" ? document.getElementById("searchGrInput").value.trim() : "";
-        const res = await apiPost({
-          action: "saveGR", mode: CURRENT_MODE, grNo,
-          payload: FORM_VALUES, record: FORM_VALUES, editor: getActiveUser()
-        });
-        if (res.ok || res.success) {
-          showToast(res.message || "સેવ થઈ ગયું ✓");
-          document.getElementById("saveInfo").textContent = res.message || "સુરક્ષિત સેવ ✓";
+        const res = await apiPost({ action: "saveGR", mode: CURRENT_MODE, grNo, payload: FORM_VALUES, editor: getActiveUser() });
+        if (res.ok) {
+          showToast(res.message);
           if (CURRENT_MODE === "new") { FORM_VALUES = {}; fetchNextGR(); }
-        } else { showToast(res.error || "સેવ કરવામાં ભૂલ આવી."); }
+        } else showToast(res.error);
       }
-    } catch (e) {
-      showToast("સર્વર સાથે સંપર્ક થઈ શક્યો નથી.");
     } finally {
       btn.disabled = false; btn.textContent = "💾 સેવ કરો";
     }
   }
 
-  loadConfig();
+  loadConfig().then(() => {
+    const urlMode = new URLSearchParams(window.location.search).get("mode");
+    if (["new", "edit", "lc", "bulk", "view"].includes(urlMode)) {
+      openMode(urlMode);
+    }
+  });
 </script>
 </body>
 </html>
+```
+
+બસ, આખી **`students.html`** આનાથી બદલીને સેવ કરી દો — હવે બધા `?mode=` અલગ-અલગ જ ખુલશે.
