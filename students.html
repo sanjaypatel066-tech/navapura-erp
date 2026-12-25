@@ -277,6 +277,28 @@
     <div id="bootText">⏳ વિભાગ લોડ થઈ રહ્યો છે...</div>
   </div>
 
+  
+  <!-- Drive Folder Settings Modal -->
+  <div id="driveModal" onclick="if(event.target===this) closeDriveSettings()" style="position:fixed;inset:0;background:rgba(15,23,42,0.55);backdrop-filter:blur(2px);display:none;align-items:center;justify-content:center;z-index:300;padding:16px;">
+    <div class="alert-box" style="max-width:440px;text-align:left;">
+      <div class="section-head" style="margin-bottom:10px;">
+        <h2 style="font-size:16px;">📁 Google Drive ફોલ્ડર સેટિંગ્સ</h2>
+        <button class="btn btn-outline btn-sm" onclick="closeDriveSettings()">✕</button>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;line-height:1.45;">
+        અહીંથી તમે Google Drive નો <b>Folder ID</b> અથવા <b>URL</b> બદલી શકો છો. ફાઈલો <code>Entry of GR / 2024-25</code> (જૂન–મે) મુજબ સેવ થશે.
+      </p>
+      <div class="field" style="margin-bottom:12px;">
+        <label>Drive Folder ID અથવા Link</label>
+        <input type="text" id="driveFolderIdInput" placeholder="https://drive.google.com/drive/folders/..." />
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button class="btn btn-outline btn-sm" onclick="closeDriveSettings()">રદ કરો</button>
+        <button class="btn btn-primary btn-sm" id="saveDriveBtn" onclick="saveDriveSettings()">💾 સેવ કરો</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Center Alert Modal -->
   <div id="alertModal" onclick="if(event.target===this) closeAlert()">
     <div class="alert-box" id="alertBox">
@@ -299,6 +321,7 @@
       </div>
     </div>
     <div class="topbar-actions">
+      <button class="icon-btn" onclick="openDriveSettings()" title="Drive ફોલ્ડર સેટિંગ્સ">📁</button>
       <button class="icon-btn" onclick="loadConfig()" title="રિફ્રેશ">🔄</button>
       <button class="icon-btn" onclick="toggleDark()" title="ડાર્ક મોડ">🌙</button>
       <a class="icon-btn" href="admin.html" title="એડમિન પેનલ">🏠</a>
@@ -383,6 +406,7 @@
               <select id="bulkActive"><option value="1">હયાત (1)</option><option value="0">ભૂતપૂર્વ (0)</option><option value="">બધા</option></select>
               <input type="text" id="bulkStd" placeholder="ધોરણ (ખાલી = બધા)" />
               <select id="bulkGender"><option value="">જાતિ (બધા)</option><option value="1">કુમાર (1)</option><option value="2">કન્યા (2)</option></select>
+              <input type="text" id="bulkGrList" placeholder="GR નંબર (દા.ત. 2301 2305 2310)" style="min-width:190px;" />
               <button class="btn btn-purple" onclick="loadBulkData()">📥 ડેટા લાવો</button>
             </div>
             <div id="bulkColPicker" class="col-picker"></div>
@@ -469,6 +493,98 @@
     localStorage.setItem("erp_dark", document.body.classList.contains("dark") ? "1" : "0");
   }
   if (localStorage.getItem("erp_dark") === "1") document.body.classList.add("dark");
+
+  
+  /* Drive Folder Settings */
+  async function openDriveSettings() {
+    document.getElementById("driveModal").style.display = "flex";
+    const inp = document.getElementById("driveFolderIdInput");
+    inp.value = "લોડ થાય છે...";
+    try {
+      const res = await apiGet({ action: "grDriveConfigGet" });
+      inp.value = (res && res.ok) ? (res.folderId || "") : "";
+    } catch { inp.value = ""; }
+  }
+  function closeDriveSettings() {
+    document.getElementById("driveModal").style.display = "none";
+  }
+  async function saveDriveSettings() {
+    const val = document.getElementById("driveFolderIdInput").value.trim();
+    if (!val) return showAlert("જરૂરી", "કૃપા કરીને Folder ID અથવા Drive URL નાખો.", "error");
+    const btn = document.getElementById("saveDriveBtn");
+    btn.disabled = true; btn.textContent = "સેવ થાય છે...";
+    try {
+      const res = await apiPost({ action: "grDriveConfigSave", folderId: val });
+      if (res.ok) {
+        closeDriveSettings();
+        showAlert("સેવ થયું!", res.message || "નવો Drive Folder ID સેવ થઈ ગયો છે.", "success");
+      } else {
+        showAlert("ભૂલ", res.error || "Folder ID સેવ થઈ શક્યો નથી.", "error");
+      }
+    } finally {
+      btn.disabled = false; btn.textContent = "💾 સેવ કરો";
+    }
+  }
+
+  /* File Upload Helpers (Data Types 10-14 & Comma-mix e.g. 10,11) */
+  function isFileType(typeStr) {
+    const t = String(typeStr || "").toLowerCase();
+    return /image|pdf|word|excel|ppt/.test(t);
+  }
+  function getAcceptAttr(typeStr) {
+    const map = {
+      image: "image/*,.jpg,.jpeg,.png,.webp",
+      pdf: ".pdf,application/pdf",
+      word: ".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      excel: ".xls,.xlsx,.csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      ppt: ".ppt,.pptx,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation"
+    };
+    return String(typeStr || "").split(",").map(x => map[x.trim().toLowerCase()] || "").filter(Boolean).join(",");
+  }
+  function getAdmissionDateValue() {
+    // Column 16 (col_16) = શાળા દાખલ તારીખ
+    return FORM_VALUES["col_16"] || FORM_VALUES[16] || FORM_VALUES["col_15"] || FORM_VALUES[15] || "";
+  }
+  async function handleFileSelect(input, key, colNo, header) {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const grNo = (CURRENT_MODE === "edit")
+      ? document.getElementById("searchGrInput").value.trim()
+      : (document.getElementById("activeModePill").textContent.match(/\d+/) || [""])[0];
+    if (!grNo) {
+      input.value = "";
+      return showAlert("GR નંબર જરૂરી", "ફાઈલ અપલોડ કરવા માટે પહેલા GR નંબર હોવો જરૂરી છે.", "error");
+    }
+    const statusEl = document.getElementById("fstat_" + key);
+    if (statusEl) statusEl.textContent = "⏳ અપલોડ થાય છે...";
+    const reader = new FileReader();
+    reader.onload = async function(ev) {
+      try {
+        const base64 = String(ev.target.result || "").split(",")[1] || "";
+        const res = await apiPost({
+          action: "grFileUpload",
+          grNo: grNo,
+          header: header,
+          admissionDate: getAdmissionDateValue(),
+          fileName: file.name,
+          mimeType: file.type || "application/octet-stream",
+          base64: base64
+        });
+        if (res.ok) {
+          FORM_VALUES[key] = res.url;
+          if (statusEl) statusEl.innerHTML = `✅ <a href="${res.url}" target="_blank" style="color:var(--primary);font-weight:700;">${res.fileName} (${res.academicYear}) જુઓ</a>`;
+          const el = document.getElementById("inp_" + key);
+          if (el) el.classList.remove("invalid");
+        } else {
+          if (statusEl) statusEl.textContent = "❌ " + (res.error || "અપલોડ નિષ્ફળ");
+          showAlert("અપલોડ ભૂલ", res.error || "ફાઈલ અપલોડ થઈ શકી નથી.", "error");
+        }
+      } catch (e) {
+        if (statusEl) statusEl.textContent = "❌ ભૂલ આવી";
+      }
+    };
+    reader.readAsDataURL(file);
+  }
 
   /* Center Popup Alert */
   let alertCallback = null;
@@ -789,6 +905,15 @@
             <select ${isView ? "disabled" : ""} onchange="updateDateField('${key}','m',this.value)">${mOpts}</select>
             <select ${isView ? "disabled" : ""} onchange="updateDateField('${key}','y',this.value)">${yOpts}</select>
           </div>`;
+        } else if (isFileType(f.Type)) {
+          const acc = getAcceptAttr(f.Type);
+          const linkHtml = val && /^https?:\/\//i.test(val)
+            ? `<a href="${val}" target="_blank" style="color:var(--primary);font-weight:700;">🔗 હાલની ફાઈલ જુઓ</a>`
+            : (val ? `<span>${val}</span>` : `<span style="color:var(--muted);">કોઈ ફાઈલ પસંદ નથી</span>`);
+          html += `<div id="inp_${key}" style="display:flex;flex-direction:column;gap:5px;padding:8px;border:1.5px dashed var(--border);border-radius:10px;background:var(--surface-soft);">
+            <input type="file" accept="${acc}" ${isView ? "disabled" : ""} onchange="handleFileSelect(this,'${key}',${f.colNo},'${f.Header.replace(/'/g,"\'")}')"/>
+            <div id="fstat_${key}" style="font-size:12px;">${linkHtml}</div>
+          </div>`;
         } else if (f.Type === "textarea") {
           html += `<textarea id="inp_${key}" rows="2" ${isView ? "readonly" : ""} oninput="FORM_VALUES['${key}']=this.value; this.classList.remove('invalid')">${val}</textarea>`;
         } else if (f.Type === "number" || f.Type === "text_numeric" || f.Type === "mobile") {
@@ -839,7 +964,7 @@
     document.getElementById("bulkTableWrap").innerHTML = `<div style="padding:24px;text-align:center;">⏳ ડેટા આવી રહ્યો છે...</div>`;
     const res = await apiPost({
       action: "grBulkGet",
-      filters: { active: document.getElementById("bulkActive").value, std: document.getElementById("bulkStd").value.trim(), gender: document.getElementById("bulkGender").value },
+      filters: { active: document.getElementById("bulkActive").value, std: document.getElementById("bulkStd").value.trim(), gender: document.getElementById("bulkGender").value, grList: document.getElementById("bulkGrList").value.trim() },
       selectedCols: cols
     });
     const rows = (res && Array.isArray(res.rows)) ? res.rows : [];
