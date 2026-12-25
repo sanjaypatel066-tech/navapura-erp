@@ -325,7 +325,7 @@
     <section id="page-permMgr" class="page">
       <div class="page-title">
         <span>🛡️ વિભાગવાર પરમિશન કંટ્રોલ</span>
-        <button class="btn btn-navy btn-sm" onclick="syncGRPerms()">🔄 GR કોલમ Sync કરો</button>
+        <button class="btn btn-navy btn-sm" id="dynamicSyncBtn" onclick="syncCurrentSection()">🔄 GR કોલમ Sync કરો</button>
       </div>
       <div class="tabs" id="permTabs"></div>
       <div class="card">
@@ -336,10 +336,22 @@
           <div class="field">
             <label>ડેટા ટાઈપ</label>
             <select id="pType">
-              <option>Text</option><option>Number</option><option>Date</option>
-              <option>Dropdown</option><option>Phone</option><option>Long Number</option><option>IFSC</option>
-              <option>Image</option><option>PDF</option><option>Word</option><option>Excel</option><option>PPT</option>
-              <option>Image/PDF</option>
+              <option value="Number">1 - Number (ફક્ત આંકડા)</option>
+              <option value="Text" selected>2 - Text (સાદું લખાણ)</option>
+              <option value="Date">3 - Date (તારીખ dd-mm-yyyy)</option>
+              <option value="Dropdown">4 - Dropdown (પસંદગી યાદી)</option>
+              <option value="Long Number">5 - Long Number (આધાર/બેંક નંબર)</option>
+              <option value="IFSC">6 - IFSC / Uppercase (મોટા અક્ષર)</option>
+              <option value="Textarea">7 - Textarea (સરનામું / લાંબુ લખાણ)</option>
+              <option value="Phone">8 - Phone (મોબાઈલ નંબર)</option>
+              <option value="Email">9 - Email (ઈમેલ ID)</option>
+              <option value="Image">10 - Image (ફક્ત ફોટો)</option>
+              <option value="PDF">11 - PDF (ફક્ત PDF)</option>
+              <option value="Word">12 - Word (DOC/DOCX)</option>
+              <option value="Excel">13 - Excel (XLS/XLSX)</option>
+              <option value="PPT">14 - PPT (PPT/PPTX)</option>
+              <option value="Image/PDF">10,11 - Image / PDF (બંને)</option>
+              <option value="Office">12,13,14 - Word / Excel / PPT</option>
             </select>
           </div>
           <div class="field">
@@ -425,7 +437,24 @@
 
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbw_4PXIzM-_6xn7EadTf_gc533zO7gJN6NaiUt2LDDdyQlThURQLeNCak71EG-OsInQ/exec";
-  const DATA_TYPES = ["Text", "Number", "Date", "Dropdown", "Phone", "Long Number", "IFSC", "Image", "PDF", "Word", "Excel", "PPT", "Image/PDF"];
+  const DATA_TYPES = [
+    { v: "Number", l: "1 - Number (આંકડા)" },
+    { v: "Text", l: "2 - Text (સાદું લખાણ)" },
+    { v: "Date", l: "3 - Date (તારીખ)" },
+    { v: "Dropdown", l: "4 - Dropdown (યાદી)" },
+    { v: "Long Number", l: "5 - Long Number (આધાર/બેંક)" },
+    { v: "IFSC", l: "6 - IFSC (મોટા અક્ષર)" },
+    { v: "Textarea", l: "7 - Textarea (સરનામું/લાંબુ)" },
+    { v: "Phone", l: "8 - Phone (મોબાઈલ)" },
+    { v: "Email", l: "9 - Email (ઈમેલ)" },
+    { v: "Image", l: "10 - Image (ફોટો)" },
+    { v: "PDF", l: "11 - PDF" },
+    { v: "Word", l: "12 - Word" },
+    { v: "Excel", l: "13 - Excel" },
+    { v: "PPT", l: "14 - PPT" },
+    { v: "Image/PDF", l: "10,11 - Image / PDF" },
+    { v: "Office", l: "12,13,14 - Office (W/E/P)" }
+  ];
 
   let APP_DATA = { menus: [], permissions: [], pending: [], audit: [], kpis: {} };
   let CURRENT_PERM_TAB = "";
@@ -677,6 +706,11 @@
       CURRENT_PERM_TAB = sections[0];
     }
 
+    const syncBtn = document.getElementById("dynamicSyncBtn");
+    if (syncBtn) {
+      syncBtn.textContent = "🔄 " + CURRENT_PERM_TAB + " Sync કરો";
+    }
+
     const tabs = document.getElementById("permTabs");
     tabs.innerHTML = "";
     sections.forEach(sec => {
@@ -690,7 +724,7 @@
     const tb = document.getElementById("permTableBody");
     tb.innerHTML = "";
     perms.filter(p => p.Section_Name === CURRENT_PERM_TAB).forEach(p => {
-      const typeOpts = DATA_TYPES.map(t => `<option value="${t}" ${p.Data_Type===t?'selected':''}>${t}</option>`).join("");
+      const typeOpts = DATA_TYPES.map(t => `<option value="${t.v}" ${p.Data_Type===t.v?'selected':''}>${t.l}</option>`).join("");
       const tr = document.createElement("tr");
       tr.innerHTML = `
         <td>${p.Section_Name}</td>
@@ -717,6 +751,13 @@
     const res = await apiPost({ action: "savePermission", perm: { Section_Name: sec, Column_Header: col, Data_Type: type, Teacher_Access: access, Notes: notes } });
     if (res.ok) showToast(col + " અપડેટ થયું ✓");
     else showToast(res.error || "અપડેટમાં ભૂલ આવી");
+  }
+
+  async function syncCurrentSection() {
+    if (CURRENT_PERM_TAB === "GR વિભાગ") {
+      return syncGRPerms();
+    }
+    showToast(CURRENT_PERM_TAB + " નું Auto-Sync હજુ બેકએન્ડમાં ઉમેરાયું નથી.");
   }
 
   async function syncGRPerms() {
