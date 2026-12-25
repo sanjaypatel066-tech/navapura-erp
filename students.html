@@ -482,6 +482,35 @@
     if (el) el.classList.remove("invalid");
   }
 
+  function updateLCDateField(colNo, part, val) {
+    const raw = String(LC_VALUES[colNo] || "").trim();
+    const parts = raw ? raw.split(/[-\/\.]/) : ["", "", ""];
+    const p = {
+      d: parts[0] ? parts[0].padStart(2, "0") : "",
+      m: parts[1] ? parts[1].padStart(2, "0") : "",
+      y: parts[2] || ""
+    };
+    p[part] = val;
+    LC_VALUES[colNo] = (!p.d && !p.m && !p.y) ? "" : `${p.d}-${p.m}-${p.y}`;
+  }
+
+  function buildLCDateTriple(colNo, val) {
+    const parts = String(val || "").trim() ? String(val || "").trim().split(/[-\/\.]/) : ["", "", ""];
+    const dVal = parts[0] ? parts[0].padStart(2, "0") : "";
+    const mVal = parts[1] ? parts[1].padStart(2, "0") : "";
+    const yVal = parts[2] || "";
+    let dOpts = `<option value="">દિ.</option>`, mOpts = `<option value="">મ.</option>`, yOpts = `<option value="">વર્ષ</option>`;
+    for (let i = 1; i <= 31; i++) { const dd = String(i).padStart(2, "0"); dOpts += `<option value="${dd}" ${dVal === dd ? "selected" : ""}>${dd}</option>`; }
+    for (let i = 1; i <= 12; i++) { const mm = String(i).padStart(2, "0"); mOpts += `<option value="${mm}" ${mVal === mm ? "selected" : ""}>${mm}</option>`; }
+    const curY = new Date().getFullYear();
+    for (let y = curY + 1; y >= 1990; y--) { yOpts += `<option value="${y}" ${yVal === String(y) ? "selected" : ""}>${y}</option>`; }
+    return `<div class="date-triple">
+      <select onchange="updateLCDateField(${colNo},'d',this.value)">${dOpts}</select>
+      <select onchange="updateLCDateField(${colNo},'m',this.value)">${mOpts}</select>
+      <select onchange="updateLCDateField(${colNo},'y',this.value)">${yOpts}</select>
+    </div>`;
+  }
+
   function getActiveUser() {
     try { const u = JSON.parse(localStorage.getItem("erp_user") || "{}"); return u.name || u.role || "Principal/Admin"; }
     catch { return "Principal/Admin"; }
@@ -812,12 +841,12 @@
       document.getElementById("lcContainer").innerHTML = `
         <div class="card"><div class="section-head"><h2>📄 LC / કમી વિગત (GR #${gr})</h2></div>
           <div class="form-grid">
-            <div class="field"><label>શાળા છોડ્યાની તારીખ (Q)<span class="req">*</span></label><input type="text" placeholder="dd-mm-yyyy" value="${LC_VALUES[17] || ""}" oninput="LC_VALUES[17]=this.value"/></div>
-            <div class="field"><label>પ્રગતિ (R)</label><input type="text" value="${LC_VALUES[18] || ""}" oninput="LC_VALUES[18]=this.value"/></div>
-            <div class="field"><label>વર્તણૂક (S)</label><input type="text" value="${LC_VALUES[19] || ""}" oninput="LC_VALUES[19]=this.value"/></div>
-            <div class="field"><label>કમીનું કારણ (T)<span class="req">*</span></label><input type="text" value="${LC_VALUES[20] || ""}" oninput="LC_VALUES[20]=this.value"/></div>
-            <div class="field"><label>નોંધ / રીમાર્ક્સ (U)</label><input type="text" value="${LC_VALUES[21] || ""}" oninput="LC_VALUES[21]=this.value"/></div>
-            <div class="field"><label>LC આપ્યાની તારીખ (V)</label><input type="text" placeholder="dd-mm-yyyy" value="${LC_VALUES[22] || ""}" oninput="LC_VALUES[22]=this.value"/></div>
+            <div class="field"><label>શાળા છોડ્યાની તારીખ (Q)<span class="req">*</span></label>${buildLCDateTriple(17, LC_VALUES[17])}</div>
+            <div class="field"><label>પ્રગતિ (R)</label><input type="text" value="${String(LC_VALUES[18] || "").replace(/"/g,"&quot;")}" oninput="LC_VALUES[18]=this.value"/></div>
+            <div class="field"><label>વર્તણૂક (S)</label><input type="text" value="${String(LC_VALUES[19] || "").replace(/"/g,"&quot;")}" oninput="LC_VALUES[19]=this.value"/></div>
+            <div class="field"><label>કમીનું કારણ (T)<span class="req">*</span></label><input type="text" value="${String(LC_VALUES[20] || "").replace(/"/g,"&quot;")}" oninput="LC_VALUES[20]=this.value"/></div>
+            <div class="field"><label>નોંધ / રીમાર્ક્સ (U)</label><input type="text" value="${String(LC_VALUES[21] || "").replace(/"/g,"&quot;")}" oninput="LC_VALUES[21]=this.value"/></div>
+            <div class="field"><label>LC આપ્યાની તારીખ (V)</label>${buildLCDateTriple(22, LC_VALUES[22])}</div>
             <div class="field"><label>હયાત=1 / કમી=0 (X)</label><select onchange="LC_VALUES[24]=this.value">
               <option value="1" ${String(LC_VALUES[24])==='1'?'selected':''}>હયાત (1)</option>
               <option value="0" ${String(LC_VALUES[24])==='0'?'selected':''}>કમી (0)</option>
@@ -972,11 +1001,19 @@
       document.getElementById("bulkTableWrap").innerHTML = `<div style="padding:24px;text-align:center;color:var(--danger);">${(res && res.error) || "કોઈ વિદ્યાર્થી મળ્યો નથી."}</div>`;
       return;
     }
-    let html = `<table><thead><tr><th class="sticky-1">GR</th><th>બાળકનું નામ</th>`;
+    let html = `<table><thead><tr><th class="sticky-1" style="min-width:120px;max-width:140px;">GR • ધો. • નામ</th>`;
     cols.forEach(c => { const f = FORM_FIELDS.find(x => x.colNo === c); html += `<th>${f ? f.Label : c}</th>`; });
     html += `</tr></thead><tbody>`;
     rows.forEach(r => {
-      html += `<tr><td class="sticky-1">${r.grNo}</td><td><b>${r.fullName}</b></td>`;
+      const nameParts = String(r.fullName || "").trim().split(/\s+/);
+      const line1 = nameParts[0] || "";
+      const line2 = nameParts.slice(1).join(" ");
+      const stdBadge = r.std ? `<span style="font-size:10px;background:#0f766e;color:#fff;padding:1px 5px;border-radius:4px;margin-left:4px;">ધો.${r.std}</span>` : "";
+      html += `<tr><td class="sticky-1" style="white-space:normal;line-height:1.15;min-width:120px;max-width:140px;padding:6px 7px;">
+        <div style="font-size:12px;font-weight:800;">#${r.grNo}${stdBadge}</div>
+        <div style="font-size:11px;font-weight:700;color:var(--text);margin-top:2px;">${line1}</div>
+        <div style="font-size:10.5px;font-weight:500;color:var(--muted);">${line2}</div>
+      </td>`;
       cols.forEach(c => {
         const val = (r.values && r.values[c] !== undefined) ? String(r.values[c]).replace(/"/g,"&quot;") : "";
         html += `<td><input type="text" value="${val}" style="min-width:130px;padding:6px;border:1px solid var(--border);border-radius:6px;" onchange="BULK_CHANGES['${r.row}_${c}']={row:${r.row},col:${c},value:this.value};"></td>`;

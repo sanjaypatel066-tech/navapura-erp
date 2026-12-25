@@ -142,6 +142,10 @@
     table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
     th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
     th { background: rgba(15,23,42,0.06); font-weight: 700; }
+    td select {
+      padding: 5px 7px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 0.82rem; font-weight: 600;
+    }
     .badge { padding: 3px 8px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; }
     .badge-on { background: #dcfce7; color: #166534; }
     .badge-off { background: #fee2e2; color: #991b1b; }
@@ -286,8 +290,16 @@
           <div class="field"><label>Google Sheet ID અથવા URL (ખાલી=NME)</label><input id="mSheet" placeholder="ખાલી રાખશો તો NME શીટ" /></div>
           <div class="field"><label>Tab Name</label><input id="mTab" placeholder="દા.ત. GR_Master" /></div>
           <div class="field">
-            <label>સ્થિતિ (Status)</label>
+            <label>આચાર્ય માટે સ્થિતિ (Status)</label>
             <select id="mStatus"><option value="ચાલુ">ચાલુ</option><option value="બંધ">બંધ</option></select>
+          </div>
+          <div class="field">
+            <label>શિક્ષક પેનલ માટે (Teacher_Mode)</label>
+            <select id="mTeacherMode">
+              <option value="Edit">Edit (જોઈ & સુધારી શકે)</option>
+              <option value="View">View (ફક્ત જોઈ શકે)</option>
+              <option value="Hidden">Hidden (શિક્ષકને ન દેખાય)</option>
+            </select>
           </div>
           <div class="field"><label>ક્રમ (Sort Order)</label><input id="mOrder" type="number" value="1" /></div>
         </div>
@@ -301,7 +313,7 @@
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>ક્રમ</th><th>મુખ્ય વિભાગ</th><th>પેટા-વિભાગ</th><th>HTML ફાઈલ</th><th>Tab</th><th>સ્થિતિ</th><th>એક્શન</th></tr>
+              <tr><th>ક્રમ</th><th>મુખ્ય વિભાગ</th><th>પેટા-વિભાગ</th><th>HTML ફાઈલ</th><th>Tab</th><th>આચાર્ય</th><th>શિક્ષક</th><th>એક્શન</th></tr>
             </thead>
             <tbody id="menuTableBody"></tbody>
           </table>
@@ -309,9 +321,12 @@
       </div>
     </section>
 
-    <!-- 3. Central Permission Control -->
+    <!-- 3. Central Permission Control (Section-wise Modular Tabs) -->
     <section id="page-permMgr" class="page">
-      <div class="page-title"><span>🛡️ સેન્ટ્રલ પરમિશન કંટ્રોલ (Permissions_Config)</span></div>
+      <div class="page-title">
+        <span>🛡️ વિભાગવાર પરમિશન કંટ્રોલ</span>
+        <button class="btn btn-navy btn-sm" onclick="syncGRPerms()">🔄 GR કોલમ Sync કરો</button>
+      </div>
       <div class="tabs" id="permTabs"></div>
       <div class="card">
         <h4 style="margin-bottom:10px;">નવી કોલમ / પરમિશન ઉમેરો</h4>
@@ -323,6 +338,8 @@
             <select id="pType">
               <option>Text</option><option>Number</option><option>Date</option>
               <option>Dropdown</option><option>Phone</option><option>Long Number</option><option>IFSC</option>
+              <option>Image</option><option>PDF</option><option>Word</option><option>Excel</option><option>PPT</option>
+              <option>Image/PDF</option>
             </select>
           </div>
           <div class="field">
@@ -340,7 +357,7 @@
       <div class="card">
         <div class="table-wrap">
           <table>
-            <thead><tr><th>વિભાગ</th><th>કોલમ</th><th>ટાઈપ</th><th>શિક્ષક પરમિશન</th><th>નોંધ</th></tr></thead>
+            <thead><tr><th>વિભાગ</th><th>કોલમ</th><th>ટાઈપ (Dropdown)</th><th>શિક્ષક પરમિશન</th><th>નોંધ</th></tr></thead>
             <tbody id="permTableBody"></tbody>
           </table>
         </div>
@@ -408,9 +425,10 @@
 
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbw_4PXIzM-_6xn7EadTf_gc533zO7gJN6NaiUt2LDDdyQlThURQLeNCak71EG-OsInQ/exec";
+  const DATA_TYPES = ["Text", "Number", "Date", "Dropdown", "Phone", "Long Number", "IFSC", "Image", "PDF", "Word", "Excel", "PPT", "Image/PDF"];
 
   let APP_DATA = { menus: [], permissions: [], pending: [], audit: [], kpis: {} };
-  let CURRENT_PERM_TAB = "ALL";
+  let CURRENT_PERM_TAB = "";
 
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
@@ -582,6 +600,8 @@
       const sheetLink = m.Sheet_ID_or_URL
         ? (m.Sheet_ID_or_URL.startsWith("http") ? m.Sheet_ID_or_URL : `https://docs.google.com/spreadsheets/d/${m.Sheet_ID_or_URL}/edit`)
         : (APP_DATA.sheetUrl || "#");
+      const tMode = m.Teacher_Mode || "Edit";
+      const tBadge = tMode === "Hidden" ? "badge-off" : (tMode === "View" ? "badge-warn" : "badge-on");
       const tr = document.createElement("tr");
       tr.innerHTML = `
         <td>${m.Sort_Order}</td>
@@ -590,6 +610,7 @@
         <td>${m.HTML_File || "-"}</td>
         <td>${m.Tab_Name || "-"}</td>
         <td><span class="badge ${m.Status === 'ચાલુ' ? 'badge-on' : 'badge-off'}">${m.Status}</span></td>
+        <td><span class="badge ${tBadge}">${tMode}</span></td>
         <td>
           <button class="btn btn-outline btn-sm" onclick='editMenu(${JSON.stringify(m).replace(/'/g,"&#39;")})'>✏️</button>
           <a class="btn btn-outline btn-sm" href="${sheetLink}" target="_blank" style="text-decoration:none;">Sheet ↗</a>
@@ -608,6 +629,7 @@
     document.getElementById("mSheet").value = m.Sheet_ID_or_URL || "";
     document.getElementById("mTab").value = m.Tab_Name || "";
     document.getElementById("mStatus").value = m.Status || "ચાલુ";
+    document.getElementById("mTeacherMode").value = m.Teacher_Mode || "Edit";
     document.getElementById("mOrder").value = m.Sort_Order || 1;
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -615,6 +637,7 @@
   function clearMenuForm() {
     ["mId","mMain","mSub","mFile","mSheet","mTab"].forEach(id => document.getElementById(id).value = "");
     document.getElementById("mStatus").value = "ચાલુ";
+    document.getElementById("mTeacherMode").value = "Edit";
     document.getElementById("mOrder").value = (APP_DATA.menus.length + 1);
   }
 
@@ -627,6 +650,7 @@
       Sheet_ID_or_URL: document.getElementById("mSheet").value,
       Tab_Name: document.getElementById("mTab").value,
       Status: document.getElementById("mStatus").value,
+      Teacher_Mode: document.getElementById("mTeacherMode").value,
       Sort_Order: document.getElementById("mOrder").value
     };
     if (!item.Main_Section || !item.Sub_Section) return showToast("મુખ્ય અને પેટા વિભાગનું નામ લખો.");
@@ -643,27 +667,41 @@
 
   function renderPermissions() {
     const perms = APP_DATA.permissions || [];
-    const sections = ["ALL", ...new Set(perms.map(p => p.Section_Name).filter(Boolean))];
+    const sections = [...new Set(perms.map(p => p.Section_Name).filter(Boolean))];
+    if (!sections.length) {
+      document.getElementById("permTabs").innerHTML = "";
+      document.getElementById("permTableBody").innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);">કોઈ પરમિશન નથી</td></tr>`;
+      return;
+    }
+    if (!CURRENT_PERM_TAB || sections.indexOf(CURRENT_PERM_TAB) === -1) {
+      CURRENT_PERM_TAB = sections[0];
+    }
+
     const tabs = document.getElementById("permTabs");
     tabs.innerHTML = "";
     sections.forEach(sec => {
       const b = document.createElement("button");
       b.className = "tab-btn" + (CURRENT_PERM_TAB === sec ? " active" : "");
-      b.textContent = sec === "ALL" ? "બધા" : sec;
+      b.textContent = sec;
       b.onclick = () => { CURRENT_PERM_TAB = sec; renderPermissions(); };
       tabs.appendChild(b);
     });
 
     const tb = document.getElementById("permTableBody");
     tb.innerHTML = "";
-    perms.filter(p => CURRENT_PERM_TAB === "ALL" || p.Section_Name === CURRENT_PERM_TAB).forEach(p => {
+    perms.filter(p => p.Section_Name === CURRENT_PERM_TAB).forEach(p => {
+      const typeOpts = DATA_TYPES.map(t => `<option value="${t}" ${p.Data_Type===t?'selected':''}>${t}</option>`).join("");
       const tr = document.createElement("tr");
       tr.innerHTML = `
         <td>${p.Section_Name}</td>
         <td><b>${p.Column_Header}</b></td>
-        <td>${p.Data_Type}</td>
         <td>
-          <select onchange="quickUpdatePerm('${p.Section_Name}','${p.Column_Header}','${p.Data_Type}', this.value, '${p.Notes || ''}')">
+          <select id="pt_${p.Column_Header}" onchange="quickUpdatePerm('${p.Section_Name}','${p.Column_Header}', this.value, document.getElementById('pa_${p.Column_Header}').value, '${(p.Notes || '').replace(/'/g,"")}')">
+            ${typeOpts}
+          </select>
+        </td>
+        <td>
+          <select id="pa_${p.Column_Header}" onchange="quickUpdatePerm('${p.Section_Name}','${p.Column_Header}', document.getElementById('pt_${p.Column_Header}').value, this.value, '${(p.Notes || '').replace(/'/g,"")}')">
             <option value="Read-Only" ${p.Teacher_Access==='Read-Only'?'selected':''}>Read-Only</option>
             <option value="Edit" ${p.Teacher_Access==='Edit'?'selected':''}>Edit</option>
             <option value="Hidden" ${p.Teacher_Access==='Hidden'?'selected':''}>Hidden</option>
@@ -677,7 +715,15 @@
 
   async function quickUpdatePerm(sec, col, type, access, notes) {
     const res = await apiPost({ action: "savePermission", perm: { Section_Name: sec, Column_Header: col, Data_Type: type, Teacher_Access: access, Notes: notes } });
-    if (res.ok) showToast("પરમિશન અપડેટ થઈ ✓");
+    if (res.ok) showToast(col + " અપડેટ થયું ✓");
+    else showToast(res.error || "અપડેટમાં ભૂલ આવી");
+  }
+
+  async function syncGRPerms() {
+    showToast("GR કોલમ Sync થઈ રહ્યા છે...");
+    const res = await apiPost({ action: "syncGRPermissions" });
+    if (res.ok) { showToast(res.message || "GR Sync પૂરું ✓"); refreshData(); }
+    else showToast(res.error || "Sync માં ભૂલ આવી");
   }
 
   async function savePermission() {
